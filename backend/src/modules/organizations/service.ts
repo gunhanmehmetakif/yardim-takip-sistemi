@@ -30,6 +30,31 @@ export async function listOrganizations(input: ListOrgInput) {
   return { organizations, total, page: input.page, limit: input.limit };
 }
 
+export async function getOrganization(id: string) {
+  const org = await prisma.organization.findUnique({
+    where: { id },
+    include: {
+      _count: { select: { users: true } },
+      users: {
+        select: {
+          id: true,
+          userCode: true,
+          name: true,
+          role: true,
+          isActive: true,
+          createdAt: true,
+          scope: true,
+          il: true,
+          ilce: true,
+        },
+        orderBy: [{ role: 'asc' }, { createdAt: 'desc' }],
+      },
+    },
+  });
+  if (!org) throw new AppError(404, 'Kurum bulunamadı');
+  return org;
+}
+
 export async function createOrganization(input: CreateOrgInput) {
   const existing = await prisma.organization.findUnique({ where: { slug: input.slug } });
   if (existing) throw new AppError(409, 'Bu slug zaten kullanımda');

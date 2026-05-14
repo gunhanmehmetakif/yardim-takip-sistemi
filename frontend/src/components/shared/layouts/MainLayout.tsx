@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { Outlet } from 'react-router-dom';
-import { LayoutDashboard, Settings, Menu, X, LogOut } from 'lucide-react';
+import { Home, Settings, Menu, X, LogOut, Building2 } from 'lucide-react';
 import SidebarNav, { type NavItem } from '../sidebar/SidebarNav';
 import { useAuthContext } from '../../../features/auth/AuthContext';
 
 const NAV_ITEMS: NavItem[] = [
-  { to: '/', label: 'Dashboard', Icon: LayoutDashboard, end: true },
+  { to: '/', label: 'Ana Sayfa', Icon: Home, end: true },
   { to: '/settings', label: 'Ayarlar', Icon: Settings },
 ];
 
@@ -16,6 +16,8 @@ export default function MainLayout() {
   function closeSidebar() {
     setSidebarOpen(false);
   }
+
+  const orgName = user?.organization?.name;
 
   return (
     <div className="flex h-screen overflow-hidden bg-background">
@@ -28,13 +30,14 @@ export default function MainLayout() {
 
       <aside
         className={[
-          'fixed inset-y-0 left-0 z-30 flex w-60 flex-col border-r bg-card transition-transform duration-200',
+          'fixed inset-y-0 left-0 z-30 flex w-64 flex-col border-r bg-card transition-transform duration-200',
           'md:static md:translate-x-0',
           sidebarOpen ? 'translate-x-0' : '-translate-x-full',
         ].join(' ')}
       >
-        <div className="flex h-14 items-center border-b px-4">
-          <span className="text-base font-bold">SaaS App</span>
+        <div className="flex h-14 items-center gap-2 border-b px-4">
+          <Building2 size={18} className="text-primary shrink-0" />
+          <span className="text-sm font-semibold truncate">{orgName ?? 'Panel'}</span>
         </div>
 
         <nav className="flex-1 overflow-y-auto p-3">
@@ -42,15 +45,15 @@ export default function MainLayout() {
         </nav>
 
         <div className="border-t p-3">
-          <div className="mb-2 px-3 py-1">
-            <p className="truncate text-sm font-medium">{user?.name ?? user?.userCode}</p>
-            <p className="truncate text-xs text-muted-foreground">Kod: {user?.userCode}</p>
+          <div className="mb-2 rounded-md bg-muted/50 px-3 py-2">
+            <p className="truncate text-sm font-medium">{user?.name ?? '—'}</p>
+            <p className="truncate text-xs text-muted-foreground font-mono">{user?.userCode}</p>
           </div>
           <button
             onClick={logout}
-            className="flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+            className="flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive"
           >
-            <LogOut size={18} />
+            <LogOut size={16} />
             Çıkış Yap
           </button>
         </div>
@@ -60,15 +63,15 @@ export default function MainLayout() {
         <header className="flex h-14 items-center border-b bg-card px-4 md:hidden">
           <button
             onClick={() => setSidebarOpen((v) => !v)}
-            className="rounded-md p-2 text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+            className="rounded-md p-2 text-muted-foreground hover:bg-accent"
             aria-label="Menüyü aç"
           >
             {sidebarOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
-          <span className="ml-3 text-base font-bold">SaaS App</span>
+          <span className="ml-3 text-sm font-semibold">{orgName ?? 'Panel'}</span>
         </header>
 
-        <main className="flex-1 overflow-y-auto">
+        <main className="flex-1 overflow-y-auto bg-muted/20">
           <Outlet />
         </main>
       </div>

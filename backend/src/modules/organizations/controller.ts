@@ -2,6 +2,15 @@ import { Request, Response, NextFunction } from 'express';
 import * as orgService from './service';
 import { createOrgSchema, updateOrgSchema, listOrgSchema, createOrgAdminSchema } from './schema';
 
+export async function getOrgHandler(req: Request, res: Response, next: NextFunction) {
+  try {
+    const org = await orgService.getOrganization(req.params.id);
+    res.json({ organization: org });
+  } catch (err) {
+    next(err);
+  }
+}
+
 export async function listOrgsHandler(req: Request, res: Response, next: NextFunction) {
   try {
     const input = listOrgSchema.parse(req.query);

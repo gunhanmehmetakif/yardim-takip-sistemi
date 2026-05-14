@@ -3,7 +3,6 @@ import type { User } from '../../../types';
 
 export interface UpdateProfilePayload {
   name?: string;
-  email?: string;
 }
 
 export interface ChangePasswordPayload {

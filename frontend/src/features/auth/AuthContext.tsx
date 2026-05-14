@@ -14,7 +14,7 @@ import {
   saveTokens,
   clearTokens,
 } from './services/authService';
-import { setAccessToken, refreshAccessToken } from '../../services/api';
+import { refreshAccessToken } from '../../services/api';
 
 interface AuthContextValue {
   user: User | null;

@@ -11,9 +11,13 @@ const userSelect = {
   isActive: true,
   createdAt: true,
   organizationId: true,
+  organization: { select: { id: true, name: true, slug: true } },
   scope: true,
   il: true,
   ilce: true,
+  permissions: {
+    select: { page: true, canView: true, canCreate: true, canEdit: true, canDelete: true },
+  },
 };
 
 export async function getMe(userId: string) {
@@ -23,11 +27,7 @@ export async function getMe(userId: string) {
 }
 
 export async function updateProfile(userId: string, input: UpdateProfileInput) {
-  return prisma.user.update({
-    where: { id: userId },
-    data: input,
-    select: userSelect,
-  });
+  return prisma.user.update({ where: { id: userId }, data: input, select: userSelect });
 }
 
 export async function changePassword(userId: string, input: ChangePasswordInput) {

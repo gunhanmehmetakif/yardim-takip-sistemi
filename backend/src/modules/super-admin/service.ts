@@ -12,6 +12,7 @@ const userSelect = {
   createdAt: true,
   updatedAt: true,
   organizationId: true,
+  organization: { select: { id: true, name: true } },
   scope: true,
   il: true,
   ilce: true,

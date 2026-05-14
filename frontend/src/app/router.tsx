@@ -4,6 +4,7 @@ import SettingsPage from '../features/settings/SettingsPage';
 import SuperAdminDashboardPage from '../features/super-admin/SuperAdminDashboardPage';
 import UsersPage from '../features/super-admin/UsersPage';
 import OrganizationsPage from '../features/super-admin/OrganizationsPage';
+import OrgDetailPage from '../features/super-admin/OrgDetailPage';
 import OrgAdminDashboardPage from '../features/org-admin/OrgAdminDashboardPage';
 import OrgUsersPage from '../features/org-admin/OrgUsersPage';
 import LoginPage from '../features/auth/components/LoginPage';
@@ -39,6 +40,7 @@ const router = createBrowserRouter([
               { path: '/super-admin', element: <SuperAdminDashboardPage /> },
               { path: '/super-admin/users', element: <UsersPage /> },
               { path: '/super-admin/organizations', element: <OrganizationsPage /> },
+              { path: '/super-admin/organizations/:id', element: <OrgDetailPage /> },
             ],
           },
         ],

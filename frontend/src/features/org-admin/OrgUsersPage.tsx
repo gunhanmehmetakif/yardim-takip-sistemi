@@ -17,8 +17,6 @@ const PAGES = [
   { key: 'raporlar', label: 'Raporlar' },
 ];
 
-const defaultPerms = (): UserPermission[] =>
-  PAGES.map((p) => ({ page: p.key, canView: false, canCreate: false, canEdit: false, canDelete: false }));
 
 export default function OrgUsersPage() {
   const qc = useQueryClient();
@@ -147,7 +145,7 @@ export default function OrgUsersPage() {
       )}
 
       {/* Kullanıcı Oluştur Modal */}
-      <Modal isOpen={showCreate} onClose={() => { setShowCreate(false); setCreatedCode(''); }} title="Yeni Kullanıcı Oluştur">
+      <Modal open={showCreate} onClose={() => { setShowCreate(false); setCreatedCode(''); }} title="Yeni Kullanıcı Oluştur">
         {createdCode ? (
           <div className="space-y-3 text-center">
             <p className="text-sm text-muted-foreground">Kullanıcı oluşturuldu. Kodu not alın:</p>
@@ -212,7 +210,7 @@ export default function OrgUsersPage() {
       </Modal>
 
       {/* Düzenle Modal */}
-      <Modal isOpen={!!editUser} onClose={() => setEditUser(null)} title="Kullanıcı Düzenle">
+      <Modal open={!!editUser} onClose={() => setEditUser(null)} title="Kullanıcı Düzenle">
         {editUser && (
           <div className="space-y-3">
             {error && <p className="text-sm text-destructive">{error}</p>}
@@ -245,7 +243,7 @@ export default function OrgUsersPage() {
       </Modal>
 
       {/* Yetki Modal */}
-      <Modal isOpen={!!permUser} onClose={() => setPermUser(null)} title={`Yetkiler — ${permUser?.name ?? permUser?.userCode}`}>
+      <Modal open={!!permUser} onClose={() => setPermUser(null)} title={`Yetkiler — ${permUser?.name ?? permUser?.userCode}`}>
         {permUser && (
           <div className="space-y-4">
             <table className="w-full text-sm">

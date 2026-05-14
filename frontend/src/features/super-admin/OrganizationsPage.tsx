@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { Building2, Plus, Users, ToggleLeft, ToggleRight, Trash2 } from 'lucide-react';
+import { Building2, Plus, Users, ToggleLeft, ToggleRight, Trash2, ChevronRight } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import {
   listOrganizations,
   createOrganization,
@@ -11,15 +12,31 @@ import {
 import type { Organization } from '../../types';
 import Modal from '../../components/shared/Modal';
 
+function toSlug(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/ş/g, 's').replace(/ı/g, 'i').replace(/ö/g, 'o')
+    .replace(/ü/g, 'u').replace(/ç/g, 'c').replace(/ğ/g, 'g')
+    .replace(/İ/g, 'i').replace(/Ş/g, 's').replace(/Ö/g, 'o')
+    .replace(/Ü/g, 'u').replace(/Ç/g, 'c').replace(/Ğ/g, 'g')
+    .replace(/[^a-z0-9\s-]/g, '')
+    .trim()
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-');
+}
+
 export default function OrganizationsPage() {
   const qc = useQueryClient();
+  const navigate = useNavigate();
   const [search, setSearch] = useState('');
   const [showCreateOrg, setShowCreateOrg] = useState(false);
   const [showCreateAdmin, setShowCreateAdmin] = useState<Organization | null>(null);
-  const [newOrg, setNewOrg] = useState({ name: '', slug: '' });
+  const [orgName, setOrgName] = useState('');
   const [newAdmin, setNewAdmin] = useState({ name: '', password: '' });
   const [error, setError] = useState('');
   const [createdCode, setCreatedCode] = useState('');
+
+  const slug = toSlug(orgName);
 
   const { data, isLoading } = useQuery({
     queryKey: ['organizations', search],
@@ -28,7 +45,12 @@ export default function OrganizationsPage() {
 
   const createOrgMut = useMutation({
     mutationFn: createOrganization,
-    onSuccess: () => { qc.invalidateQueries({ queryKey: ['organizations'] }); setShowCreateOrg(false); setNewOrg({ name: '', slug: '' }); setError(''); },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ['organizations'] });
+      setShowCreateOrg(false);
+      setOrgName('');
+      setError('');
+    },
     onError: (e: { response?: { data?: { message?: string } } }) => setError(e.response?.data?.message ?? 'Hata oluştu'),
   });
 
@@ -92,7 +114,7 @@ export default function OrganizationsPage() {
               {data?.organizations.map((org) => (
                 <tr key={org.id} className="border-b last:border-0 hover:bg-muted/30">
                   <td className="px-4 py-3 font-medium">{org.name}</td>
-                  <td className="px-4 py-3 text-muted-foreground">{org.slug}</td>
+                  <td className="px-4 py-3 font-mono text-muted-foreground text-xs">{org.slug}</td>
                   <td className="px-4 py-3">
                     <span className="flex items-center gap-1"><Users size={14} /> {org._count?.users ?? 0}</span>
                   </td>
@@ -103,6 +125,13 @@ export default function OrganizationsPage() {
                   </td>
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-2">
+                      <button
+                        title="Detay"
+                        onClick={() => navigate(`/super-admin/organizations/${org.id}`)}
+                        className="rounded p-1 text-muted-foreground hover:bg-accent hover:text-foreground"
+                      >
+                        <ChevronRight size={15} />
+                      </button>
                       <button
                         title="Yönetici Ekle"
                         onClick={() => { setShowCreateAdmin(org); setCreatedCode(''); setError(''); }}
@@ -137,24 +166,27 @@ export default function OrganizationsPage() {
       )}
 
       {/* Kurum Oluştur Modal */}
-      <Modal isOpen={showCreateOrg} onClose={() => setShowCreateOrg(false)} title="Yeni Kurum Oluştur">
+      <Modal open={showCreateOrg} onClose={() => { setShowCreateOrg(false); setOrgName(''); }} title="Yeni Kurum Oluştur">
         <div className="space-y-3">
           {error && <p className="text-sm text-destructive">{error}</p>}
           <div className="space-y-1">
             <label className="text-sm font-medium">Kurum Adı</label>
-            <input value={newOrg.name} onChange={(e) => setNewOrg((p) => ({ ...p, name: e.target.value }))}
+            <input
+              value={orgName}
+              onChange={(e) => setOrgName(e.target.value)}
               className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-ring"
-              placeholder="Türkiye Diyanet Vakfı" />
+              placeholder="Türkiye Diyanet Vakfı"
+            />
           </div>
-          <div className="space-y-1">
-            <label className="text-sm font-medium">Slug (URL dostu)</label>
-            <input value={newOrg.slug} onChange={(e) => setNewOrg((p) => ({ ...p, slug: e.target.value.toLowerCase().replace(/\s+/g, '-') }))}
-              className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-ring"
-              placeholder="turkiye-diyanet-vakfi" />
-          </div>
+          {orgName && (
+            <div className="space-y-1">
+              <label className="text-xs text-muted-foreground">Slug (otomatik)</label>
+              <p className="rounded-md bg-muted px-3 py-2 text-sm font-mono text-muted-foreground">{slug}</p>
+            </div>
+          )}
           <button
-            onClick={() => createOrgMut.mutate(newOrg)}
-            disabled={createOrgMut.isPending || !newOrg.name || !newOrg.slug}
+            onClick={() => createOrgMut.mutate({ name: orgName, slug })}
+            disabled={createOrgMut.isPending || !orgName || !slug}
             className="w-full rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90 disabled:opacity-50"
           >
             {createOrgMut.isPending ? 'Oluşturuluyor…' : 'Oluştur'}
@@ -163,7 +195,7 @@ export default function OrganizationsPage() {
       </Modal>
 
       {/* Yönetici Oluştur Modal */}
-      <Modal isOpen={!!showCreateAdmin} onClose={() => { setShowCreateAdmin(null); setCreatedCode(''); }} title={`Yönetici Ekle — ${showCreateAdmin?.name}`}>
+      <Modal open={!!showCreateAdmin} onClose={() => { setShowCreateAdmin(null); setCreatedCode(''); }} title={`Yönetici Ekle — ${showCreateAdmin?.name}`}>
         {createdCode ? (
           <div className="space-y-3 text-center">
             <p className="text-sm text-muted-foreground">Yönetici oluşturuldu. Kullanıcı kodunu not alın:</p>

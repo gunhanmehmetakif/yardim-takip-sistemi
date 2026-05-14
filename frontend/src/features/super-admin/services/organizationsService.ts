@@ -32,6 +32,11 @@ export async function createOrgAdmin(orgId: string, payload: { name: string; pas
   return data.user;
 }
 
+export async function getOrganization(id: string): Promise<Organization & { _count: { users: number }; users: User[] }> {
+  const { data } = await api.get(`/super-admin/organizations/${id}`);
+  return data.organization;
+}
+
 export async function listOrgUsers(orgId: string): Promise<User[]> {
   const { data } = await api.get(`/super-admin/organizations/${orgId}/users`);
   return data.users;

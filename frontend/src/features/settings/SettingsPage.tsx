@@ -8,11 +8,8 @@ import { updateProfile, changePassword } from './services/settingsService';
 const inputClass =
   'w-full rounded-md border border-input bg-background px-3 py-2 text-sm outline-none ring-offset-background placeholder:text-muted-foreground focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:opacity-50 aria-invalid:border-destructive';
 
-// ─── Profile Form ────────────────────────────────────────────────────────────
-
 const profileSchema = z.object({
   name: z.string().optional(),
-  email: z.string().email('Geçerli bir e-posta girin'),
 });
 type ProfileValues = z.infer<typeof profileSchema>;
 
@@ -23,15 +20,15 @@ function ProfileForm() {
   const {
     register,
     handleSubmit,
-    formState: { errors, isSubmitting, isDirty },
+    formState: { isSubmitting, isDirty },
   } = useForm<ProfileValues>({
     resolver: zodResolver(profileSchema),
-    defaultValues: { name: user?.name ?? '', email: user?.email ?? '' },
+    defaultValues: { name: user?.name ?? '' },
   });
 
   async function onSubmit(values: ProfileValues) {
     try {
-      const updated = await updateProfile({ name: values.name || undefined, email: values.email });
+      const updated = await updateProfile({ name: values.name || undefined });
       updateUser(updated);
       toast('Profil güncellendi.', 'success');
     } catch (err: unknown) {
@@ -45,6 +42,11 @@ function ProfileForm() {
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
       <div className="space-y-1">
+        <label className="text-sm font-medium text-muted-foreground">Kullanıcı Kodu</label>
+        <p className="font-mono text-base font-bold">{user?.userCode}</p>
+      </div>
+
+      <div className="space-y-1">
         <label htmlFor="name" className="text-sm font-medium">Ad Soyad</label>
         <input
           id="name"
@@ -53,18 +55,6 @@ function ProfileForm() {
           className={inputClass}
           placeholder="Ahmet Yılmaz"
         />
-      </div>
-
-      <div className="space-y-1">
-        <label htmlFor="email" className="text-sm font-medium">E-posta</label>
-        <input
-          id="email"
-          type="email"
-          aria-invalid={!!errors.email}
-          {...register('email')}
-          className={inputClass}
-        />
-        {errors.email && <p className="text-xs text-destructive">{errors.email.message}</p>}
       </div>
 
       <div className="flex justify-end">
@@ -79,8 +69,6 @@ function ProfileForm() {
     </form>
   );
 }
-
-// ─── Password Form ────────────────────────────────────────────────────────────
 
 const passwordSchema = z
   .object({
@@ -121,60 +109,37 @@ function PasswordForm() {
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
       <div className="space-y-1">
         <label htmlFor="currentPassword" className="text-sm font-medium">Mevcut Şifre</label>
-        <input
-          id="currentPassword"
-          type="password"
-          autoComplete="current-password"
-          aria-invalid={!!errors.currentPassword}
-          {...register('currentPassword')}
-          className={inputClass}
-          placeholder="••••••••"
-        />
+        <input id="currentPassword" type="password" autoComplete="current-password"
+          aria-invalid={!!errors.currentPassword} {...register('currentPassword')}
+          className={inputClass} placeholder="••••••••" />
         {errors.currentPassword && <p className="text-xs text-destructive">{errors.currentPassword.message}</p>}
       </div>
 
       <div className="space-y-1">
         <label htmlFor="newPassword" className="text-sm font-medium">Yeni Şifre</label>
-        <input
-          id="newPassword"
-          type="password"
-          autoComplete="new-password"
-          aria-invalid={!!errors.newPassword}
-          {...register('newPassword')}
-          className={inputClass}
-          placeholder="Minimum 8 karakter"
-        />
+        <input id="newPassword" type="password" autoComplete="new-password"
+          aria-invalid={!!errors.newPassword} {...register('newPassword')}
+          className={inputClass} placeholder="Minimum 8 karakter" />
         {errors.newPassword && <p className="text-xs text-destructive">{errors.newPassword.message}</p>}
       </div>
 
       <div className="space-y-1">
         <label htmlFor="confirm" className="text-sm font-medium">Yeni Şifre (Tekrar)</label>
-        <input
-          id="confirm"
-          type="password"
-          autoComplete="new-password"
-          aria-invalid={!!errors.confirm}
-          {...register('confirm')}
-          className={inputClass}
-          placeholder="••••••••"
-        />
+        <input id="confirm" type="password" autoComplete="new-password"
+          aria-invalid={!!errors.confirm} {...register('confirm')}
+          className={inputClass} placeholder="••••••••" />
         {errors.confirm && <p className="text-xs text-destructive">{errors.confirm.message}</p>}
       </div>
 
       <div className="flex justify-end">
-        <button
-          type="submit"
-          disabled={isSubmitting}
-          className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
-        >
+        <button type="submit" disabled={isSubmitting}
+          className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50">
           {isSubmitting ? 'Değiştiriliyor…' : 'Şifreyi Değiştir'}
         </button>
       </div>
     </form>
   );
 }
-
-// ─── Page ─────────────────────────────────────────────────────────────────────
 
 export default function SettingsPage() {
   return (

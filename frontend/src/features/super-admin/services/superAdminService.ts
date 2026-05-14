@@ -16,22 +16,9 @@ export interface ListUsersResponse {
   limit: number;
 }
 
-export interface CreateUserPayload {
-  email: string;
-  password: string;
-  name?: string;
-  role?: Role;
-}
-
 export interface UpdateUserPayload {
   name?: string;
-  email?: string;
   role?: Role;
-}
-
-export async function createUser(payload: CreateUserPayload): Promise<User> {
-  const { data } = await api.post<{ user: User }>('/super-admin/users', payload);
-  return data.user;
 }
 
 export async function listUsers(params: ListUsersParams): Promise<ListUsersResponse> {

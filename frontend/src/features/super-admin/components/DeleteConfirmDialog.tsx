@@ -38,7 +38,7 @@ export default function DeleteConfirmDialog({ user, onClose, onSuccess }: Delete
     <Modal open={user !== null} onClose={onClose} title="Kullanıcıyı Sil">
       <div className="space-y-4">
         <p className="text-sm text-muted-foreground">
-          <span className="font-medium text-foreground">{user?.name ?? user?.email}</span> adlı
+          <span className="font-medium text-foreground">{user?.name ?? user?.userCode}</span> adlı
           kullanıcıyı silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.
         </p>
         <div className="flex justify-end gap-2">

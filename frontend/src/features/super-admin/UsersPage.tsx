@@ -1,24 +1,23 @@
 import { useState, useEffect, useCallback } from 'react';
-import { Pencil, Trash2, ToggleLeft, ToggleRight, Search, ChevronLeft, ChevronRight, Users, UserPlus } from 'lucide-react';
+import { Pencil, Trash2, ToggleLeft, ToggleRight, Search, ChevronLeft, ChevronRight, Users } from 'lucide-react';
 import { SkeletonRow } from '../../components/shared/Skeleton';
 import EmptyState from '../../components/shared/EmptyState';
 import { useToast } from '../../components/shared/toast/ToastContext';
 import { listUsers, toggleActivation } from './services/superAdminService';
 import EditUserModal from './components/EditUserModal';
 import DeleteConfirmDialog from './components/DeleteConfirmDialog';
-import CreateUserModal from './components/CreateUserModal';
 import type { User, Role } from '../../types';
 import { cn } from '../../lib/utils';
 
 const ROLE_LABELS: Record<Role, string> = {
-  USER: 'Kullanıcı',
-  ADMIN: 'Admin',
+  ORG_USER: 'Kullanıcı',
+  ORG_ADMIN: 'Kurum Yöneticisi',
   SUPER_ADMIN: 'Süper Admin',
 };
 
 const ROLE_BADGE: Record<Role, string> = {
-  USER: 'bg-slate-100 text-slate-700',
-  ADMIN: 'bg-blue-100 text-blue-700',
+  ORG_USER: 'bg-slate-100 text-slate-700',
+  ORG_ADMIN: 'bg-blue-100 text-blue-700',
   SUPER_ADMIN: 'bg-indigo-100 text-indigo-700',
 };
 
@@ -29,7 +28,7 @@ type ActiveFilter = 'ALL' | 'ACTIVE' | 'INACTIVE';
 
 function getInitials(user: User) {
   if (user.name) return user.name.split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase();
-  return user.email[0].toUpperCase();
+  return user.userCode.slice(0, 2);
 }
 
 export default function UsersPage() {
@@ -47,7 +46,6 @@ export default function UsersPage() {
 
   const [editingUser, setEditingUser] = useState<User | null>(null);
   const [deletingUser, setDeletingUser] = useState<User | null>(null);
-  const [isCreating, setIsCreating] = useState(false);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -96,18 +94,14 @@ export default function UsersPage() {
   return (
     <div className="space-y-4 p-6 md:p-8">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-slate-100">Kullanıcı Yönetimi</h1>
-        <div className="flex items-center gap-3">
-          <span className="text-sm text-slate-400">{total} kullanıcı</span>
-          <button
-            onClick={() => setIsCreating(true)}
-            className="flex items-center gap-1.5 rounded-md bg-indigo-600 px-3 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90"
-          >
-            <UserPlus size={15} />
-            Kullanıcı Oluştur
-          </button>
-        </div>
+        <h1 className="text-2xl font-bold text-slate-100">Tüm Kullanıcılar</h1>
+        <span className="text-sm text-slate-400">{total} kullanıcı</span>
       </div>
+
+      <p className="text-sm text-slate-400">
+        Kullanıcılar kurum yöneticileri tarafından oluşturulur.
+        Yeni kullanıcı eklemek için <strong className="text-slate-300">Kurumlar</strong> sayfasından ilgili kurumu seçin.
+      </p>
 
       {/* Filtreler */}
       <div className="flex flex-wrap gap-3">
@@ -115,7 +109,7 @@ export default function UsersPage() {
           <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
           <input
             type="text"
-            placeholder="İsim veya e-posta ara…"
+            placeholder="İsim veya kod ara…"
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
             className="w-64 rounded-md border border-slate-700 bg-slate-800 pl-9 pr-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 outline-none focus:ring-2 focus:ring-indigo-500"
@@ -123,7 +117,7 @@ export default function UsersPage() {
         </div>
 
         <div className="flex rounded-md border border-slate-700 overflow-hidden text-sm">
-          {(['ALL', 'USER', 'ADMIN', 'SUPER_ADMIN'] as RoleFilter[]).map((r) => (
+          {(['ALL', 'ORG_USER', 'ORG_ADMIN', 'SUPER_ADMIN'] as RoleFilter[]).map((r) => (
             <button
               key={r}
               onClick={() => { setRoleFilter(r); setPage(1); }}
@@ -163,9 +157,10 @@ export default function UsersPage() {
           <thead>
             <tr className="border-b border-slate-800 bg-slate-900 text-left text-xs uppercase tracking-wider text-slate-500">
               <th className="px-4 py-3">Kullanıcı</th>
+              <th className="px-4 py-3">Kod</th>
+              <th className="px-4 py-3">Kurum</th>
               <th className="px-4 py-3">Rol</th>
               <th className="px-4 py-3">Durum</th>
-              <th className="px-4 py-3">Kayıt Tarihi</th>
               <th className="px-4 py-3 text-right">İşlemler</th>
             </tr>
           </thead>
@@ -174,7 +169,7 @@ export default function UsersPage() {
               Array.from({ length: 5 }).map((_, i) => <SkeletonRow key={i} />)
             ) : users.length === 0 ? (
               <tr>
-                <td colSpan={5}>
+                <td colSpan={6}>
                   <EmptyState
                     Icon={Users}
                     title="Kullanıcı bulunamadı"
@@ -193,12 +188,11 @@ export default function UsersPage() {
                       <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-xs font-bold text-white">
                         {getInitials(user)}
                       </div>
-                      <div>
-                        <p className="font-medium text-slate-100">{user.name ?? '—'}</p>
-                        <p className="text-xs text-slate-400">{user.email}</p>
-                      </div>
+                      <p className="font-medium text-slate-100">{user.name ?? '—'}</p>
                     </div>
                   </td>
+                  <td className="px-4 py-3 font-mono text-slate-300">{user.userCode}</td>
+                  <td className="px-4 py-3 text-slate-400">{user.organization?.name ?? '—'}</td>
                   <td className="px-4 py-3">
                     <span className={cn('rounded-full px-2 py-0.5 text-xs font-medium', ROLE_BADGE[user.role])}>
                       {ROLE_LABELS[user.role]}
@@ -211,9 +205,6 @@ export default function UsersPage() {
                         {user.isActive ? 'Aktif' : 'Pasif'}
                       </span>
                     </span>
-                  </td>
-                  <td className="px-4 py-3 text-slate-400">
-                    {new Date(user.createdAt).toLocaleDateString('tr-TR')}
                   </td>
                   <td className="px-4 py-3">
                     <div className="flex items-center justify-end gap-1">
@@ -250,37 +241,17 @@ export default function UsersPage() {
       {/* Sayfalama */}
       {totalPages > 1 && (
         <div className="flex items-center justify-between text-sm text-slate-400">
-          <span>
-            {(page - 1) * LIMIT + 1}–{Math.min(page * LIMIT, total)} / {total}
-          </span>
+          <span>{(page - 1) * LIMIT + 1}–{Math.min(page * LIMIT, total)} / {total}</span>
           <div className="flex gap-1">
-            <button
-              onClick={() => setPage((p) => p - 1)}
-              disabled={page === 1}
-              className="rounded p-1.5 transition-colors hover:bg-slate-800 disabled:opacity-30"
-            >
+            <button onClick={() => setPage((p) => p - 1)} disabled={page === 1} className="rounded p-1.5 transition-colors hover:bg-slate-800 disabled:opacity-30">
               <ChevronLeft size={16} />
             </button>
-            <button
-              onClick={() => setPage((p) => p + 1)}
-              disabled={page === totalPages}
-              className="rounded p-1.5 transition-colors hover:bg-slate-800 disabled:opacity-30"
-            >
+            <button onClick={() => setPage((p) => p + 1)} disabled={page === totalPages} className="rounded p-1.5 transition-colors hover:bg-slate-800 disabled:opacity-30">
               <ChevronRight size={16} />
             </button>
           </div>
         </div>
       )}
-
-      <CreateUserModal
-        open={isCreating}
-        onClose={() => setIsCreating(false)}
-        onSuccess={(created) => {
-          setUsers((prev) => [created, ...prev]);
-          setTotal((t) => t + 1);
-          setIsCreating(false);
-        }}
-      />
 
       <EditUserModal
         user={editingUser}
