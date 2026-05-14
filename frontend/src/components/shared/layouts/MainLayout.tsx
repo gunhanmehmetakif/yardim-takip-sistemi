@@ -3,6 +3,7 @@ import { Outlet } from 'react-router-dom';
 import { Home, Settings, Menu, X, LogOut, Building2 } from 'lucide-react';
 import SidebarNav, { type NavItem } from '../sidebar/SidebarNav';
 import { useAuthContext } from '../../../features/auth/AuthContext';
+import ThemeToggle from '../ThemeToggle';
 
 const NAV_ITEMS: NavItem[] = [
   { to: '/', label: 'Ana Sayfa', Icon: Home, end: true },
@@ -44,11 +45,12 @@ export default function MainLayout() {
           <SidebarNav items={NAV_ITEMS} onNavigate={closeSidebar} />
         </nav>
 
-        <div className="border-t p-3">
+        <div className="border-t p-3 space-y-1">
           <div className="mb-2 rounded-md bg-muted/50 px-3 py-2">
             <p className="truncate text-sm font-medium">{user?.name ?? '—'}</p>
             <p className="truncate text-xs text-muted-foreground font-mono">{user?.userCode}</p>
           </div>
+          <ThemeToggle className="w-full text-muted-foreground hover:bg-accent hover:text-accent-foreground" />
           <button
             onClick={logout}
             className="flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive"

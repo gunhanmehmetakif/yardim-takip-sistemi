@@ -88,7 +88,7 @@ export default function OrgDetailPage() {
           </div>
         </div>
         <div className="flex items-center justify-between">
-          <span className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium ${org.isActive ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
+          <span className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium ${org.isActive ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400' : 'bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400'}`}>
             {org.isActive ? 'Aktif' : 'Pasif'}
           </span>
           <button
@@ -215,7 +215,7 @@ function UserTable({ users, emptyText, showScope }: { users: UserType[]; emptyTe
                 </td>
               )}
               <td className="px-4 py-3">
-                <span className={`inline-flex rounded-full px-2 py-0.5 text-xs font-medium ${u.isActive ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
+                <span className={`inline-flex rounded-full px-2 py-0.5 text-xs font-medium ${u.isActive ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400' : 'bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400'}`}>
                   {u.isActive ? 'Aktif' : 'Pasif'}
                 </span>
               </td>

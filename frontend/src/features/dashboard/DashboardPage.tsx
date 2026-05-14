@@ -9,9 +9,9 @@ const SCOPE_LABELS = {
 } as const;
 
 const SCOPE_COLOR = {
-  NATIONAL: 'bg-blue-50 text-blue-700 border-blue-200',
-  CITY: 'bg-violet-50 text-violet-700 border-violet-200',
-  DISTRICT: 'bg-amber-50 text-amber-700 border-amber-200',
+  NATIONAL: 'bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800',
+  CITY: 'bg-violet-50 dark:bg-violet-950 text-violet-700 dark:text-violet-300 border-violet-200 dark:border-violet-800',
+  DISTRICT: 'bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800',
 } as const;
 
 interface ModuleCard {

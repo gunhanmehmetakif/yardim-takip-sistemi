@@ -16,9 +16,9 @@ const ROLE_LABELS: Record<Role, string> = {
 };
 
 const ROLE_BADGE: Record<Role, string> = {
-  ORG_USER: 'bg-slate-100 text-slate-700',
-  ORG_ADMIN: 'bg-blue-100 text-blue-700',
-  SUPER_ADMIN: 'bg-indigo-100 text-indigo-700',
+  ORG_USER: 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300',
+  ORG_ADMIN: 'bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300',
+  SUPER_ADMIN: 'bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300',
 };
 
 const LIMIT = 10;
@@ -94,13 +94,13 @@ export default function UsersPage() {
   return (
     <div className="space-y-4 p-6 md:p-8">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-slate-100">Tüm Kullanıcılar</h1>
-        <span className="text-sm text-slate-400">{total} kullanıcı</span>
+        <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Tüm Kullanıcılar</h1>
+        <span className="text-sm text-slate-500 dark:text-slate-400">{total} kullanıcı</span>
       </div>
 
-      <p className="text-sm text-slate-400">
+      <p className="text-sm text-slate-500 dark:text-slate-400">
         Kullanıcılar kurum yöneticileri tarafından oluşturulur.
-        Yeni kullanıcı eklemek için <strong className="text-slate-300">Kurumlar</strong> sayfasından ilgili kurumu seçin.
+        Yeni kullanıcı eklemek için <strong className="text-slate-700 dark:text-slate-300">Kurumlar</strong> sayfasından ilgili kurumu seçin.
       </p>
 
       {/* Filtreler */}
@@ -112,11 +112,11 @@ export default function UsersPage() {
             placeholder="İsim veya kod ara…"
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
-            className="w-64 rounded-md border border-slate-700 bg-slate-800 pl-9 pr-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 outline-none focus:ring-2 focus:ring-indigo-500"
+            className="w-64 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 pl-9 pr-3 py-2 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none focus:ring-2 focus:ring-indigo-500"
           />
         </div>
 
-        <div className="flex rounded-md border border-slate-700 overflow-hidden text-sm">
+        <div className="flex rounded-md border border-slate-200 dark:border-slate-700 overflow-hidden text-sm">
           {(['ALL', 'ORG_USER', 'ORG_ADMIN', 'SUPER_ADMIN'] as RoleFilter[]).map((r) => (
             <button
               key={r}
@@ -125,7 +125,7 @@ export default function UsersPage() {
                 'px-3 py-2 transition-colors',
                 roleFilter === r
                   ? 'bg-indigo-600 text-white'
-                  : 'bg-slate-800 text-slate-400 hover:bg-slate-700 hover:text-slate-100',
+                  : 'bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-slate-100',
               )}
             >
               {r === 'ALL' ? 'Tümü' : ROLE_LABELS[r as Role]}
@@ -133,7 +133,7 @@ export default function UsersPage() {
           ))}
         </div>
 
-        <div className="flex rounded-md border border-slate-700 overflow-hidden text-sm">
+        <div className="flex rounded-md border border-slate-200 dark:border-slate-700 overflow-hidden text-sm">
           {([['ALL', 'Tümü'], ['ACTIVE', 'Aktif'], ['INACTIVE', 'Pasif']] as [ActiveFilter, string][]).map(([val, label]) => (
             <button
               key={val}
@@ -142,7 +142,7 @@ export default function UsersPage() {
                 'px-3 py-2 transition-colors',
                 activeFilter === val
                   ? 'bg-indigo-600 text-white'
-                  : 'bg-slate-800 text-slate-400 hover:bg-slate-700 hover:text-slate-100',
+                  : 'bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-slate-100',
               )}
             >
               {label}
@@ -152,10 +152,10 @@ export default function UsersPage() {
       </div>
 
       {/* Tablo */}
-      <div className="overflow-x-auto rounded-lg border border-slate-800">
+      <div className="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-800">
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b border-slate-800 bg-slate-900 text-left text-xs uppercase tracking-wider text-slate-500">
+            <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 text-left text-xs uppercase tracking-wider text-slate-500">
               <th className="px-4 py-3">Kullanıcı</th>
               <th className="px-4 py-3">Kod</th>
               <th className="px-4 py-3">Kurum</th>
@@ -181,18 +181,18 @@ export default function UsersPage() {
               users.map((user) => (
                 <tr
                   key={user.id}
-                  className="border-b border-slate-800 bg-slate-950 transition-colors hover:bg-slate-900"
+                  className="border-b border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-950 transition-colors hover:bg-slate-50 dark:hover:bg-slate-900"
                 >
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-3">
                       <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-xs font-bold text-white">
                         {getInitials(user)}
                       </div>
-                      <p className="font-medium text-slate-100">{user.name ?? '—'}</p>
+                      <p className="font-medium text-slate-900 dark:text-slate-100">{user.name ?? '—'}</p>
                     </div>
                   </td>
-                  <td className="px-4 py-3 font-mono text-slate-300">{user.userCode}</td>
-                  <td className="px-4 py-3 text-slate-400">{user.organization?.name ?? '—'}</td>
+                  <td className="px-4 py-3 font-mono text-slate-600 dark:text-slate-300">{user.userCode}</td>
+                  <td className="px-4 py-3 text-slate-500 dark:text-slate-400">{user.organization?.name ?? '—'}</td>
                   <td className="px-4 py-3">
                     <span className={cn('rounded-full px-2 py-0.5 text-xs font-medium', ROLE_BADGE[user.role])}>
                       {ROLE_LABELS[user.role]}
@@ -210,21 +210,21 @@ export default function UsersPage() {
                     <div className="flex items-center justify-end gap-1">
                       <button
                         onClick={() => setEditingUser(user)}
-                        className="rounded p-1.5 text-slate-400 transition-colors hover:bg-slate-800 hover:text-slate-100"
+                        className="rounded p-1.5 text-slate-400 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100"
                         title="Düzenle"
                       >
                         <Pencil size={15} />
                       </button>
                       <button
                         onClick={() => handleToggle(user)}
-                        className="rounded p-1.5 text-slate-400 transition-colors hover:bg-slate-800 hover:text-slate-100"
+                        className="rounded p-1.5 text-slate-400 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100"
                         title={user.isActive ? 'Pasif Yap' : 'Aktif Yap'}
                       >
-                        {user.isActive ? <ToggleRight size={15} className="text-emerald-400" /> : <ToggleLeft size={15} />}
+                        {user.isActive ? <ToggleRight size={15} className="text-emerald-500 dark:text-emerald-400" /> : <ToggleLeft size={15} />}
                       </button>
                       <button
                         onClick={() => setDeletingUser(user)}
-                        className="rounded p-1.5 text-slate-400 transition-colors hover:bg-slate-800 hover:text-red-400"
+                        className="rounded p-1.5 text-slate-400 transition-colors hover:bg-red-50 dark:hover:bg-slate-800 hover:text-red-500 dark:hover:text-red-400"
                         title="Sil"
                       >
                         <Trash2 size={15} />
@@ -240,13 +240,13 @@ export default function UsersPage() {
 
       {/* Sayfalama */}
       {totalPages > 1 && (
-        <div className="flex items-center justify-between text-sm text-slate-400">
+        <div className="flex items-center justify-between text-sm text-slate-500 dark:text-slate-400">
           <span>{(page - 1) * LIMIT + 1}–{Math.min(page * LIMIT, total)} / {total}</span>
           <div className="flex gap-1">
-            <button onClick={() => setPage((p) => p - 1)} disabled={page === 1} className="rounded p-1.5 transition-colors hover:bg-slate-800 disabled:opacity-30">
+            <button onClick={() => setPage((p) => p - 1)} disabled={page === 1} className="rounded p-1.5 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-30">
               <ChevronLeft size={16} />
             </button>
-            <button onClick={() => setPage((p) => p + 1)} disabled={page === totalPages} className="rounded p-1.5 transition-colors hover:bg-slate-800 disabled:opacity-30">
+            <button onClick={() => setPage((p) => p + 1)} disabled={page === totalPages} className="rounded p-1.5 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-30">
               <ChevronRight size={16} />
             </button>
           </div>
