@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { Plus, Pencil, Trash2, ShieldCheck } from 'lucide-react';
-import { listOrgUsers, createOrgUser, updateOrgUser, deleteOrgUser, getUserPermissions, updateUserPermissions } from './services/orgAdminService';
+import { Plus, Pencil, Trash2, ShieldCheck, ArchiveRestore } from 'lucide-react';
+import { listOrgUsers, listArchivedOrgUsers, createOrgUser, updateOrgUser, deleteOrgUser, restoreOrgUser, getUserPermissions, updateUserPermissions } from './services/orgAdminService';
 import { CITY_NAMES, getCounties } from '../../data/turkeyGeo';
 import type { User, UserPermission, GeoScope } from '../../types';
 import Modal from '../../components/shared/Modal';
+import { cn } from '../../lib/utils';
 
 const SCOPE_LABELS: Record<GeoScope, string> = {
   NATIONAL: 'Tüm Türkiye',
@@ -17,9 +18,11 @@ const PAGES = [
   { key: 'raporlar', label: 'Raporlar' },
 ];
 
+type Tab = 'active' | 'deleted';
 
 export default function OrgUsersPage() {
   const qc = useQueryClient();
+  const [tab, setTab] = useState<Tab>('active');
   const [search, setSearch] = useState('');
   const [showCreate, setShowCreate] = useState(false);
   const [editUser, setEditUser] = useState<User | null>(null);
@@ -30,9 +33,16 @@ export default function OrgUsersPage() {
 
   const [form, setForm] = useState({ name: '', password: '', scope: 'NATIONAL' as GeoScope, il: '', ilce: '' });
 
-  const { data, isLoading } = useQuery({
+  const { data: activeData, isLoading: activeLoading } = useQuery({
     queryKey: ['org-users', search],
     queryFn: () => listOrgUsers({ search: search || undefined }),
+    enabled: tab === 'active',
+  });
+
+  const { data: deletedData, isLoading: deletedLoading } = useQuery({
+    queryKey: ['org-users-archived', search],
+    queryFn: () => listArchivedOrgUsers({ search: search || undefined }),
+    enabled: tab === 'deleted',
   });
 
   const createMut = useMutation({
@@ -57,6 +67,15 @@ export default function OrgUsersPage() {
     onError: (e: { response?: { data?: { message?: string } } }) => alert(e.response?.data?.message ?? 'Silinemedi'),
   });
 
+  const restoreMut = useMutation({
+    mutationFn: restoreOrgUser,
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ['org-users-archived'] });
+      qc.invalidateQueries({ queryKey: ['org-users'] });
+    },
+    onError: (e: { response?: { data?: { message?: string } } }) => alert(e.response?.data?.message ?? 'Geri alınamadı'),
+  });
+
   const permMut = useMutation({
     mutationFn: ({ id, permissions }: { id: string; permissions: UserPermission[] }) => updateUserPermissions(id, permissions),
     onSuccess: () => { qc.invalidateQueries({ queryKey: ['org-users'] }); setPermUser(null); },
@@ -76,17 +95,52 @@ export default function OrgUsersPage() {
     setPerms((prev) => prev.map((p) => p.page === page ? { ...p, [action]: !p[action] } : p));
   }
 
+  function switchTab(newTab: Tab) {
+    setTab(newTab);
+    setSearch('');
+  }
+
   const counties = getCounties(form.il);
+  const isLoading = tab === 'active' ? activeLoading : deletedLoading;
+  const users = tab === 'active' ? (activeData?.users ?? []) : (deletedData?.users ?? []);
 
   return (
     <div className="p-6 space-y-6">
       <div className="flex items-center justify-between">
         <h1 className="text-xl font-bold">Kullanıcılar</h1>
+        {tab === 'active' && (
+          <button
+            onClick={() => { setShowCreate(true); setCreatedCode(''); setError(''); setForm({ name: '', password: '', scope: 'NATIONAL', il: '', ilce: '' }); }}
+            className="flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90"
+          >
+            <Plus size={16} /> Yeni Kullanıcı
+          </button>
+        )}
+      </div>
+
+      {/* Sekmeler */}
+      <div className="flex border-b border-border">
         <button
-          onClick={() => { setShowCreate(true); setCreatedCode(''); setError(''); setForm({ name: '', password: '', scope: 'NATIONAL', il: '', ilce: '' }); }}
-          className="flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90"
+          onClick={() => switchTab('active')}
+          className={cn(
+            'px-4 py-2.5 text-sm font-medium border-b-2 transition-colors',
+            tab === 'active'
+              ? 'border-primary text-primary'
+              : 'border-transparent text-muted-foreground hover:text-foreground',
+          )}
         >
-          <Plus size={16} /> Yeni Kullanıcı
+          Aktif
+        </button>
+        <button
+          onClick={() => switchTab('deleted')}
+          className={cn(
+            'px-4 py-2.5 text-sm font-medium border-b-2 transition-colors',
+            tab === 'deleted'
+              ? 'border-primary text-primary'
+              : 'border-transparent text-muted-foreground hover:text-foreground',
+          )}
+        >
+          Silinenler
         </button>
       </div>
 
@@ -108,38 +162,60 @@ export default function OrgUsersPage() {
                 <th className="px-4 py-3">İsim</th>
                 <th className="px-4 py-3">Kod</th>
                 <th className="px-4 py-3">Kapsam</th>
-                <th className="px-4 py-3">Durum</th>
+                {tab === 'active' && <th className="px-4 py-3">Durum</th>}
                 <th className="px-4 py-3">İşlemler</th>
               </tr>
             </thead>
             <tbody>
-              {data?.users.map((u) => (
+              {users.map((u) => (
                 <tr key={u.id} className="border-b last:border-0 hover:bg-muted/30">
-                  <td className="px-4 py-3 font-medium">{u.name ?? '-'}</td>
+                  <td className={cn('px-4 py-3 font-medium', tab === 'deleted' && 'text-muted-foreground')}>{u.name ?? '-'}</td>
                   <td className="px-4 py-3 font-mono text-muted-foreground">{u.userCode}</td>
                   <td className="px-4 py-3 text-muted-foreground">
                     {SCOPE_LABELS[u.scope ?? 'NATIONAL']}
                     {u.il && ` / ${u.il}`}
                     {u.ilce && ` / ${u.ilce}`}
                   </td>
+                  {tab === 'active' && (
+                    <td className="px-4 py-3">
+                      <span className={`inline-flex rounded-full px-2 py-0.5 text-xs font-medium ${u.isActive ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
+                        {u.isActive ? 'Aktif' : 'Pasif'}
+                      </span>
+                    </td>
+                  )}
                   <td className="px-4 py-3">
-                    <span className={`inline-flex rounded-full px-2 py-0.5 text-xs font-medium ${u.isActive ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
-                      {u.isActive ? 'Aktif' : 'Pasif'}
-                    </span>
-                  </td>
-                  <td className="px-4 py-3">
-                    <div className="flex items-center gap-2">
-                      <button title="Yetkileri Düzenle" onClick={() => openPerms(u)} className="rounded p-1 text-muted-foreground hover:bg-accent"><ShieldCheck size={15} /></button>
-                      <button title="Düzenle" onClick={() => { setEditUser(u); setError(''); }} className="rounded p-1 text-muted-foreground hover:bg-accent"><Pencil size={15} /></button>
-                      <button title="Sil" onClick={() => { if (confirm('Kullanıcıyı silmek istediğinize emin misiniz?')) deleteMut.mutate(u.id); }} className="rounded p-1 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"><Trash2 size={15} /></button>
-                    </div>
+                    {tab === 'active' ? (
+                      <div className="flex items-center gap-2">
+                        <button title="Yetkileri Düzenle" onClick={() => openPerms(u)} className="rounded p-1 text-muted-foreground hover:bg-accent"><ShieldCheck size={15} /></button>
+                        <button title="Düzenle" onClick={() => { setEditUser(u); setError(''); }} className="rounded p-1 text-muted-foreground hover:bg-accent"><Pencil size={15} /></button>
+                        <button
+                          title="Sil"
+                          onClick={() => { if (confirm('Kullanıcı silinecek. Silinenler sekmesinden geri alabilirsiniz. Devam edilsin mi?')) deleteMut.mutate(u.id); }}
+                          className="rounded p-1 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
+                        >
+                          <Trash2 size={15} />
+                        </button>
+                      </div>
+                    ) : (
+                      <button
+                        title="Geri Al"
+                        onClick={() => { if (confirm(`"${u.name ?? u.userCode}" geri alınacak. Devam edilsin mi?`)) restoreMut.mutate(u.id); }}
+                        disabled={restoreMut.isPending}
+                        className="flex items-center gap-1.5 rounded px-2 py-1 text-xs font-medium text-emerald-700 hover:bg-emerald-50 dark:hover:bg-emerald-900/20 disabled:opacity-50"
+                      >
+                        <ArchiveRestore size={14} />
+                        Geri Al
+                      </button>
+                    )}
                   </td>
                 </tr>
               ))}
             </tbody>
           </table>
-          {data?.users.length === 0 && (
-            <p className="p-6 text-center text-sm text-muted-foreground">Kullanıcı bulunamadı.</p>
+          {users.length === 0 && (
+            <p className="p-6 text-center text-sm text-muted-foreground">
+              {tab === 'active' ? 'Kullanıcı bulunamadı.' : 'Silinmiş kullanıcı yok.'}
+            </p>
           )}
         </div>
       )}

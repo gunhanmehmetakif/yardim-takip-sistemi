@@ -8,6 +8,28 @@ export interface ListUsersResponse {
   limit: number;
 }
 
+export interface ActivityLog {
+  id: string;
+  actionType: string;
+  targetUserId: string;
+  targetName: string;
+  targetUserCode: string;
+  targetRole: string;
+  performedById: string;
+  performedByName: string;
+  performedByCode: string;
+  performedByRole: string;
+  organizationId: string | null;
+  createdAt: string;
+}
+
+export interface ListActivityLogResponse {
+  logs: ActivityLog[];
+  total: number;
+  page: number;
+  limit: number;
+}
+
 export interface CreateUserPayload {
   name: string;
   password: string;
@@ -18,6 +40,16 @@ export interface CreateUserPayload {
 
 export async function listOrgUsers(params?: { page?: number; search?: string; isActive?: boolean }): Promise<ListUsersResponse> {
   const { data } = await api.get('/org/users', { params });
+  return data;
+}
+
+export async function listArchivedOrgUsers(params?: { page?: number; search?: string }): Promise<ListUsersResponse> {
+  const { data } = await api.get('/org/users/archived', { params });
+  return data;
+}
+
+export async function listOrgActivityLog(params?: { page?: number; limit?: number; actionType?: string }): Promise<ListActivityLogResponse> {
+  const { data } = await api.get('/org/users/activity-log', { params });
   return data;
 }
 
@@ -33,6 +65,10 @@ export async function updateOrgUser(id: string, payload: { name?: string; isActi
 
 export async function deleteOrgUser(id: string): Promise<void> {
   await api.delete(`/org/users/${id}`);
+}
+
+export async function restoreOrgUser(id: string): Promise<void> {
+  await api.patch(`/org/users/${id}/restore`);
 }
 
 export async function getUserPermissions(id: string): Promise<UserPermission[]> {

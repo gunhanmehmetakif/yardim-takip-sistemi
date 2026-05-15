@@ -57,6 +57,21 @@ model UserPermission {
   @@unique([userId, page])
 }
 
+model UserActivityLog {
+  id              String   @id @default(cuid())
+  actionType      String
+  targetUserId    String
+  targetName      String
+  targetUserCode  String
+  targetRole      String
+  performedById   String
+  performedByName String
+  performedByCode String
+  performedByRole String
+  organizationId  String?
+  createdAt       DateTime @default(now())
+}
+
 enum Role {
   SUPER_ADMIN
   ORG_ADMIN

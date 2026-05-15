@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Outlet } from 'react-router-dom';
-import { Home, Users, Menu, X, LogOut, Building2 } from 'lucide-react';
+import { Home, Users, ClipboardList, Menu, X, LogOut, Building2 } from 'lucide-react';
 import SidebarNav, { type NavItem } from '../sidebar/SidebarNav';
 import { useAuthContext } from '../../../features/auth/AuthContext';
 import ThemeToggle from '../ThemeToggle';
@@ -8,6 +8,7 @@ import ThemeToggle from '../ThemeToggle';
 const NAV_ITEMS: NavItem[] = [
   { to: '/org-admin', label: 'Ana Sayfa', Icon: Home, end: true },
   { to: '/org-admin/users', label: 'Kullanıcılar', Icon: Users },
+  { to: '/org-admin/activity-log', label: 'İşlem Geçmişi', Icon: ClipboardList },
 ];
 
 export default function OrgAdminLayout() {

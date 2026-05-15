@@ -3,6 +3,7 @@ import { Prisma } from '@prisma/client';
 import prisma from '../../config/prisma';
 import { AppError } from '../../utils/AppError';
 import { generateUserCode } from '../../utils/generateUserCode';
+import { logUserAction } from '../../utils/userActivityLog';
 import type { AuthPayload } from '../../middlewares/auth';
 import type { ListOrgUsersInput, CreateOrgUserInput, UpdateOrgUserInput, UpdatePermissionsInput } from './schema';
 
@@ -32,6 +33,7 @@ export async function listUsers(caller: AuthPayload, input: ListOrgUsersInput) {
   const where: Prisma.UserWhereInput = {
     organizationId: caller.organizationId,
     role: 'ORG_USER',
+    isActive: true,
   };
 
   if (input.search) {
@@ -54,6 +56,57 @@ export async function listUsers(caller: AuthPayload, input: ListOrgUsersInput) {
   ]);
 
   return { users, total, page: input.page, limit: input.limit };
+}
+
+export async function listArchivedUsers(caller: AuthPayload, input: ListOrgUsersInput) {
+  assertOrgAdmin(caller);
+
+  const where: Prisma.UserWhereInput = {
+    organizationId: caller.organizationId,
+    role: 'ORG_USER',
+    isActive: false,
+  };
+
+  if (input.search) {
+    where.OR = [
+      { userCode: { contains: input.search, mode: 'insensitive' } },
+      { name: { contains: input.search, mode: 'insensitive' } },
+    ];
+  }
+
+  const [users, total] = await Promise.all([
+    prisma.user.findMany({
+      where,
+      select: userSelect,
+      orderBy: { updatedAt: 'desc' },
+      skip: (input.page - 1) * input.limit,
+      take: input.limit,
+    }),
+    prisma.user.count({ where }),
+  ]);
+
+  return { users, total, page: input.page, limit: input.limit };
+}
+
+export async function listActivityLog(caller: AuthPayload, input: { page: number; limit: number; actionType?: string }) {
+  assertOrgAdmin(caller);
+
+  const where: Prisma.UserActivityLogWhereInput = {
+    organizationId: caller.organizationId,
+    ...(input.actionType ? { actionType: input.actionType } : {}),
+  };
+
+  const [logs, total] = await Promise.all([
+    prisma.userActivityLog.findMany({
+      where,
+      orderBy: { createdAt: 'desc' },
+      skip: (input.page - 1) * input.limit,
+      take: input.limit,
+    }),
+    prisma.userActivityLog.count({ where }),
+  ]);
+
+  return { logs, total, page: input.page, limit: input.limit };
 }
 
 export async function createUser(caller: AuthPayload, input: CreateOrgUserInput) {
@@ -102,19 +155,39 @@ export async function updateUser(caller: AuthPayload, userId: string, input: Upd
 export async function deleteUser(caller: AuthPayload, userId: string) {
   assertOrgAdmin(caller);
 
-  const user = await prisma.user.findUnique({ where: { id: userId } });
+  const [user, performer] = await Promise.all([
+    prisma.user.findUnique({ where: { id: userId } }),
+    prisma.user.findUnique({ where: { id: caller.sub } }),
+  ]);
   if (!user) throw new AppError(404, 'Kullanıcı bulunamadı');
+  if (!performer) throw new AppError(403, 'Yetkisiz');
   if (user.organizationId !== caller.organizationId) throw new AppError(403, 'Bu kullanıcı sizin kurumunuza ait değil');
   if (user.role !== 'ORG_USER') throw new AppError(403, 'Yalnızca ORG_USER rolündeki kullanıcılar silinebilir');
+  if (!user.isActive) throw new AppError(400, 'Bu kullanıcı zaten arşivlenmiş');
 
   await prisma.$transaction([
     prisma.refreshToken.deleteMany({ where: { userId } }),
     prisma.userPermission.deleteMany({ where: { userId } }),
-    prisma.user.update({
-      where: { id: userId },
-      data: { isActive: false, userCode: `deleted_${Date.now()}_${user.userCode}` },
-    }),
+    prisma.user.update({ where: { id: userId }, data: { isActive: false } }),
   ]);
+
+  await logUserAction('DELETE', user, performer);
+}
+
+export async function restoreUser(caller: AuthPayload, userId: string) {
+  assertOrgAdmin(caller);
+
+  const [user, performer] = await Promise.all([
+    prisma.user.findUnique({ where: { id: userId } }),
+    prisma.user.findUnique({ where: { id: caller.sub } }),
+  ]);
+  if (!user) throw new AppError(404, 'Kullanıcı bulunamadı');
+  if (!performer) throw new AppError(403, 'Yetkisiz');
+  if (user.organizationId !== caller.organizationId) throw new AppError(403, 'Bu kullanıcı sizin kurumunuza ait değil');
+  if (user.isActive) throw new AppError(400, 'Kullanıcı zaten aktif');
+
+  await prisma.user.update({ where: { id: userId }, data: { isActive: true } });
+  await logUserAction('RESTORE', user, performer);
 }
 
 export async function getPermissions(caller: AuthPayload, userId: string) {

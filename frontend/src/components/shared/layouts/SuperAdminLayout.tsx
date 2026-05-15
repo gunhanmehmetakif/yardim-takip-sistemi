@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Outlet } from 'react-router-dom';
-import { Users, Building2, Menu, X, LogOut, LayoutDashboard } from 'lucide-react';
+import { Users, Building2, Menu, X, LogOut, LayoutDashboard, ClipboardList } from 'lucide-react';
 import SidebarNav, { type NavItem } from '../sidebar/SidebarNav';
 import { useAuthContext } from '../../../features/auth/AuthContext';
 import ThemeToggle from '../ThemeToggle';
@@ -9,6 +9,7 @@ const SA_NAV_ITEMS: NavItem[] = [
   { to: '/super-admin', label: 'Dashboard', Icon: LayoutDashboard, end: true },
   { to: '/super-admin/organizations', label: 'Kurumlar', Icon: Building2 },
   { to: '/super-admin/users', label: 'Tüm Kullanıcılar', Icon: Users },
+  { to: '/super-admin/activity-log', label: 'İşlem Geçmişi', Icon: ClipboardList },
 ];
 
 export default function SuperAdminLayout() {
