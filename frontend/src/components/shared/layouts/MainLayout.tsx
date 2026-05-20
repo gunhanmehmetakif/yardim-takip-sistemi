@@ -1,18 +1,27 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { Outlet } from 'react-router-dom';
-import { Home, Settings, Menu, X, LogOut, Building2 } from 'lucide-react';
+import { Home, Heart, Settings, Menu, X, LogOut, Building2, ClipboardCheck } from 'lucide-react';
 import SidebarNav, { type NavItem } from '../sidebar/SidebarNav';
 import { useAuthContext } from '../../../features/auth/AuthContext';
 import ThemeToggle from '../ThemeToggle';
 
 const NAV_ITEMS: NavItem[] = [
   { to: '/', label: 'Ana Sayfa', Icon: Home, end: true },
+  { to: '/on-basvuru', label: 'Ön Başvurular', Icon: ClipboardCheck, page: 'on-basvuru' },
+  { to: '/ihtiyac-sahipleri', label: 'İhtiyaç Sahipleri', Icon: Heart, page: 'ihtiyac-sahibi' },
   { to: '/settings', label: 'Ayarlar', Icon: Settings },
 ];
 
 export default function MainLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const { user, logout } = useAuthContext();
+
+  const navItems = useMemo(() => {
+    if (user?.role !== 'ORG_USER') return NAV_ITEMS;
+    return NAV_ITEMS.filter(
+      (item) => !item.page || user.permissions?.some((p) => p.page === item.page && p.canView),
+    );
+  }, [user]);
 
   function closeSidebar() {
     setSidebarOpen(false);
@@ -42,7 +51,7 @@ export default function MainLayout() {
         </div>
 
         <nav className="flex-1 overflow-y-auto p-3">
-          <SidebarNav items={NAV_ITEMS} onNavigate={closeSidebar} />
+          <SidebarNav items={navItems} onNavigate={closeSidebar} />
         </nav>
 
         <div className="border-t p-3 space-y-1">

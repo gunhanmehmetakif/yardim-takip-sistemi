@@ -14,7 +14,10 @@ model Organization {
   isActive  Boolean  @default(true)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
-  users     User[]
+  users             User[]
+  ihtiyacSahipleri  IhtiyacSahibi[]
+  yardimKalemleri   YardimKalemi[]
+  onBasvurular      OnBasvuru[]
 }
 
 model User {
@@ -31,8 +34,11 @@ model User {
   scope          GeoScope         @default(NATIONAL)
   il             String?
   ilce           String?
-  refreshTokens  RefreshToken[]
-  permissions    UserPermission[]
+  refreshTokens        RefreshToken[]
+  permissions          UserPermission[]
+  yardimlar            Yardim[]
+  notlar               IhtiyacNotu[]
+  olusturulanKayitlar  IhtiyacSahibi[]
 }
 
 model RefreshToken {
@@ -72,6 +78,106 @@ model UserActivityLog {
   createdAt       DateTime @default(now())
 }
 
+model IhtiyacSahibi {
+  id              String         @id @default(cuid())
+  organizationId  String
+  organization    Organization   @relation(fields: [organizationId], references: [id])
+  kimlik_no       String
+  ad_soyad        String
+  telefon         String?
+  kayit_turu      KayitTuru
+  medeni_durum    MedeniDurum
+  cinsiyet        Cinsiyet?
+  dogum_tarihi    DateTime?
+  il              String
+  ilce            String?
+  adres           String?
+  durum           IhtiyacDurum   @default(BEKLEMEDE)
+  calisma_durumu  CalismaDurumu?
+  konut_durumu    KonutDurumu?
+  aylik_gelir     Int?
+  referans        String?
+  createdByUserId String?
+  createdBy       User?          @relation(fields: [createdByUserId], references: [id])
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  haneBireyleri   HaneBireyi[]
+  yardimlar       Yardim[]
+  notlar          IhtiyacNotu[]
+  onBasvuru       OnBasvuru?
+
+  @@unique([organizationId, kimlik_no])
+}
+
+model OnBasvuru {
+  id              String          @id @default(cuid())
+  organizationId  String
+  organization    Organization    @relation(fields: [organizationId], references: [id])
+  ad_soyad        String
+  telefon         String?
+  il              String
+  ilce            String
+  adres           String?
+  referans        String?
+  durum           OnBasvuruDurum  @default(BEKLEMEDE)
+  red_neden       String?
+  ihtiyacSahibiId String?         @unique
+  ihtiyacSahibi   IhtiyacSahibi?  @relation(fields: [ihtiyacSahibiId], references: [id])
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+}
+
+model HaneBireyi {
+  id               String        @id @default(cuid())
+  ihtiyacSahibiId  String
+  ihtiyacSahibi    IhtiyacSahibi @relation(fields: [ihtiyacSahibiId], references: [id], onDelete: Cascade)
+  ad_soyad         String?
+  kimlik_no        String?
+  dogum_tarihi     DateTime?
+  yakinlik         Yakinlik?
+  engelli          Boolean       @default(false)
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+}
+
+model YardimKalemi {
+  id              String         @id @default(cuid())
+  organizationId  String
+  organization    Organization   @relation(fields: [organizationId], references: [id])
+  ad              String
+  kategori        YardimKategori
+  birim           YardimBirim
+  aktif           Boolean        @default(true)
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  yardimlar       Yardim[]
+}
+
+model Yardim {
+  id               String        @id @default(cuid())
+  ihtiyacSahibiId  String
+  ihtiyacSahibi    IhtiyacSahibi @relation(fields: [ihtiyacSahibiId], references: [id], onDelete: Cascade)
+  kalemId          String
+  kalem            YardimKalemi  @relation(fields: [kalemId], references: [id])
+  tip              YardimTip
+  miktar           Decimal
+  tarih            DateTime
+  ekleyenUserId    String
+  ekleyenUser      User          @relation(fields: [ekleyenUserId], references: [id])
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+}
+
+model IhtiyacNotu {
+  id               String        @id @default(cuid())
+  ihtiyacSahibiId  String
+  ihtiyacSahibi    IhtiyacSahibi @relation(fields: [ihtiyacSahibiId], references: [id], onDelete: Cascade)
+  userId           String
+  user             User          @relation(fields: [userId], references: [id])
+  icerik           String
+  createdAt        DateTime      @default(now())
+}
+
 enum Role {
   SUPER_ADMIN
   ORG_ADMIN
@@ -82,4 +188,75 @@ enum GeoScope {
   NATIONAL
   CITY
   DISTRICT
+}
+
+enum KayitTuru {
+  BIREYSEL
+  AILE
+}
+
+enum MedeniDurum {
+  EVLI
+  BEKAR
+  DUL
+  BOSANMIS
+}
+
+enum Cinsiyet {
+  ERKEK
+  KADIN
+}
+
+enum IhtiyacDurum {
+  AKTIF
+  PASIF
+  BEKLEMEDE
+}
+
+enum CalismaDurumu {
+  CALISMIYOR
+  CALISIYOR
+  EMEKLI
+  OGRENCI
+}
+
+enum KonutDurumu {
+  KIRALIK
+  EV_SAHIBI
+  AKRABA_YANI
+  DIGER
+}
+
+enum Yakinlik {
+  ES
+  COCUK
+  ANNE_BABA
+  DIGER
+}
+
+enum YardimKategori {
+  GIDA
+  KIYAFET
+  NAKIT
+  BEYAZ_ESYA
+  MOBILYA
+  DIGER
+}
+
+enum YardimBirim {
+  ADET
+  TL
+  KG
+  PAKET
+}
+
+enum YardimTip {
+  IHTIYAC
+  VERILDI
+}
+
+enum OnBasvuruDurum {
+  BEKLEMEDE
+  KABUL
+  RED
 }

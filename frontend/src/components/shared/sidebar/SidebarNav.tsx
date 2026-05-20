@@ -7,6 +7,7 @@ export interface NavItem {
   label: string;
   Icon: LucideIcon;
   end?: boolean;
+  page?: string;
 }
 
 interface SidebarNavProps {

@@ -2,10 +2,12 @@ import { useQuery } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
 import {
   Users, UserCheck, UserX, ShieldCheck, Plus,
-  MapPin, Globe, Building, LayoutGrid,
+  MapPin, Globe, Building, LayoutGrid, AlertCircle, FileText,
+  Calendar, TrendingUp, ChevronRight,
 } from 'lucide-react';
 import { useAuthContext } from '../auth/AuthContext';
 import { listOrgUsers } from './services/orgAdminService';
+import { getDashboardStats } from '../dashboard/dashboardService';
 import type { User } from '../../types';
 
 const SCOPE_LABELS = { NATIONAL: 'Tüm Türkiye', CITY: 'Şehir', DISTRICT: 'İlçe' } as const;
@@ -64,6 +66,16 @@ function UserRow({ user }: { user: User }) {
   );
 }
 
+function timeAgo(dateStr: string) {
+  const diff = Date.now() - new Date(dateStr).getTime();
+  const mins = Math.floor(diff / 60000);
+  if (mins < 1) return 'Az önce';
+  if (mins < 60) return `${mins}dk önce`;
+  const hours = Math.floor(mins / 60);
+  if (hours < 24) return `${hours}sa önce`;
+  return `${Math.floor(hours / 24)}g önce`;
+}
+
 export default function OrgAdminDashboardPage() {
   const { user } = useAuthContext();
   const navigate = useNavigate();
@@ -71,6 +83,12 @@ export default function OrgAdminDashboardPage() {
   const { data, isLoading } = useQuery({
     queryKey: ['org-users-all'],
     queryFn: () => listOrgUsers(),
+  });
+
+  const { data: stats, isLoading: statsLoading } = useQuery({
+    queryKey: ['dashboard-stats'],
+    queryFn: getDashboardStats,
+    refetchInterval: 60_000,
   });
 
   const allUsers = data?.users ?? [];
@@ -110,7 +128,84 @@ export default function OrgAdminDashboardPage() {
         </button>
       </div>
 
-      {/* İstatistik Kartları */}
+      {/* Operasyonel Metrikler */}
+      <div className="rounded-xl border bg-white dark:bg-slate-900 p-5 shadow-sm space-y-4">
+        <div className="flex items-center justify-between">
+          <span className="text-sm font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-2">
+            <FileText size={15} className="text-slate-400" />
+            Operasyonel Özet
+          </span>
+          <span className="text-xs text-slate-400">Otomatik yenilenir</span>
+        </div>
+        {statsLoading ? (
+          <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <div key={i} className="h-16 animate-pulse rounded-lg bg-slate-100 dark:bg-slate-800" />
+            ))}
+          </div>
+        ) : (
+          <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
+            {[
+              { label: 'Bekleyen Başvuru', value: stats?.onBasvuru.beklemede ?? 0, Icon: AlertCircle, color: 'text-orange-600 bg-orange-50 dark:bg-orange-900/20', urgent: true, path: '/org-admin/on-basvuru' },
+              { label: 'Bugün Başvuru', value: stats?.onBasvuru.bugun ?? 0, Icon: Calendar, color: 'text-blue-600 bg-blue-50 dark:bg-blue-900/20', path: '/org-admin/on-basvuru' },
+              { label: 'Bu Hafta Başvuru', value: stats?.onBasvuru.buHafta ?? 0, Icon: TrendingUp, color: 'text-violet-600 bg-violet-50 dark:bg-violet-900/20', path: '/org-admin/on-basvuru' },
+              { label: 'Toplam Kayıt', value: stats?.ihtiyacSahibi.toplam ?? 0, Icon: Users, color: 'text-slate-600 bg-slate-100 dark:bg-slate-800', path: '/org-admin/ihtiyac-sahibi' },
+              { label: 'Aktif Kayıt', value: stats?.ihtiyacSahibi.aktif ?? 0, Icon: UserCheck, color: 'text-emerald-600 bg-emerald-50 dark:bg-emerald-900/20', path: '/org-admin/ihtiyac-sahibi' },
+              { label: 'Bugün Kayıt', value: stats?.ihtiyacSahibi.bugun ?? 0, Icon: Calendar, color: 'text-blue-600 bg-blue-50 dark:bg-blue-900/20', path: '/org-admin/ihtiyac-sahibi' },
+            ].map(({ label, value, Icon, color, urgent, path }) => (
+              <button
+                key={label}
+                onClick={() => navigate(path)}
+                className={`relative flex flex-col items-start gap-1.5 rounded-lg border p-3 text-left transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/50 ${urgent && value > 0 ? 'border-orange-300 dark:border-orange-700' : ''}`}
+              >
+                {urgent && value > 0 && (
+                  <span className="absolute right-2 top-2 flex h-2 w-2">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-orange-400 opacity-75" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-orange-500" />
+                  </span>
+                )}
+                <span className={`rounded-md p-1.5 ${color}`}>
+                  <Icon size={13} />
+                </span>
+                <span className={`text-xl font-bold ${urgent && value > 0 ? 'text-orange-600 dark:text-orange-400' : 'text-slate-900 dark:text-slate-100'}`}>{value}</span>
+                <span className="text-xs text-slate-500 leading-tight">{label}</span>
+              </button>
+            ))}
+          </div>
+        )}
+        {/* Bekleyen başvurular listesi */}
+        {!statsLoading && (stats?.sonEklenenBasvurular.length ?? 0) > 0 && (
+          <div className="mt-2 border-t pt-3">
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Bekleyen Ön Başvurular</span>
+              <button onClick={() => navigate('/org-admin/on-basvuru')} className="text-xs text-emerald-600 hover:underline">Tümünü gör →</button>
+            </div>
+            <ul className="space-y-1">
+              {stats?.sonEklenenBasvurular.map((b) => (
+                <li
+                  key={b.id}
+                  onClick={() => navigate(`/org-admin/on-basvuru/${b.id}`)}
+                  className="flex items-center justify-between rounded-lg px-3 py-2 hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer transition-colors"
+                >
+                  <div className="flex items-center gap-2">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-orange-100 text-xs font-bold text-orange-700">
+                      {b.ad_soyad.charAt(0)}
+                    </span>
+                    <span className="text-sm text-slate-800 dark:text-slate-200">{b.ad_soyad}</span>
+                    <span className="text-xs text-slate-400">{b.il}{b.ilce ? ` / ${b.ilce}` : ''}</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs text-slate-400">{timeAgo(b.createdAt)}</span>
+                    <ChevronRight size={13} className="text-slate-400" />
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+
+      {/* Kullanıcı İstatistik Kartları */}
       {isLoading ? (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {Array.from({ length: 4 }).map((_, i) => (

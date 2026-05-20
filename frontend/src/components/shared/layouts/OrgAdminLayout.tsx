@@ -1,14 +1,15 @@
 import { useState } from 'react';
 import { Outlet } from 'react-router-dom';
-import { Home, Users, ClipboardList, Menu, X, LogOut, Building2 } from 'lucide-react';
+import { Home, Heart, Settings, Menu, X, LogOut, Building2, ClipboardCheck } from 'lucide-react';
 import SidebarNav, { type NavItem } from '../sidebar/SidebarNav';
 import { useAuthContext } from '../../../features/auth/AuthContext';
 import ThemeToggle from '../ThemeToggle';
 
 const NAV_ITEMS: NavItem[] = [
   { to: '/org-admin', label: 'Ana Sayfa', Icon: Home, end: true },
-  { to: '/org-admin/users', label: 'Kullanıcılar', Icon: Users },
-  { to: '/org-admin/activity-log', label: 'İşlem Geçmişi', Icon: ClipboardList },
+  { to: '/org-admin/on-basvuru', label: 'Ön Başvurular', Icon: ClipboardCheck },
+  { to: '/org-admin/ihtiyac-sahipleri', label: 'İhtiyaç Sahipleri', Icon: Heart },
+  { to: '/org-admin/ayarlar', label: 'Kurum Ayarları', Icon: Settings },
 ];
 
 export default function OrgAdminLayout() {
@@ -34,7 +35,6 @@ export default function OrgAdminLayout() {
           sidebarOpen ? 'translate-x-0' : '-translate-x-full',
         ].join(' ')}
       >
-        {/* Logo / Kurum Adı */}
         <div className="flex h-16 flex-col justify-center border-b border-slate-200 dark:border-slate-800 px-4">
           <div className="flex items-center gap-2">
             <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-600">
@@ -51,7 +51,6 @@ export default function OrgAdminLayout() {
           <SidebarNav items={NAV_ITEMS} onNavigate={closeSidebar} />
         </nav>
 
-        {/* Kullanıcı & Çıkış */}
         <div className="border-t border-slate-200 dark:border-slate-800 p-3 space-y-1">
           <div className="rounded-lg bg-slate-50 dark:bg-slate-800 px-3 py-2.5">
             <p className="truncate text-sm font-semibold text-slate-800 dark:text-slate-100">
@@ -73,7 +72,6 @@ export default function OrgAdminLayout() {
       </aside>
 
       <div className="flex flex-1 flex-col overflow-hidden">
-        {/* Mobil Header */}
         <header className="flex h-14 items-center border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 md:hidden">
           <button
             onClick={() => setSidebarOpen((v) => !v)}

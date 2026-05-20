@@ -14,13 +14,33 @@ const SCOPE_LABELS: Record<GeoScope, string> = {
 };
 
 const PAGES = [
-  { key: 'basvurular', label: 'Başvurular' },
-  { key: 'raporlar', label: 'Raporlar' },
+  {
+    key: 'on-basvuru',
+    label: 'Ön Başvurular',
+    actions: {
+      canView:   'Ön başvuru listesini ve detaylarını görüntüle',
+      canCreate: 'Yeni ön başvuru ekle',
+      canEdit:   'Başvuruyu kabul et veya reddet',
+      canDelete: 'Beklemedeki başvuruyu sil',
+    },
+  },
+  {
+    key: 'ihtiyac-sahibi',
+    label: 'İhtiyaç Sahipleri',
+    actions: {
+      canView:   'Kayıt listesini ve detaylarını görüntüle',
+      canCreate: 'Yeni kayıt, hane bireyi, yardım ve not ekle',
+      canEdit:   'Kişisel bilgileri ve durumu güncelle',
+      canDelete: 'Hane bireyi, yardım ve not sil',
+    },
+  },
 ];
 
 type Tab = 'active' | 'deleted';
 
-export default function OrgUsersPage() {
+interface Props { embedded?: boolean; }
+
+export default function OrgUsersPage({ embedded = false }: Props) {
   const qc = useQueryClient();
   const [tab, setTab] = useState<Tab>('active');
   const [search, setSearch] = useState('');
@@ -92,7 +112,32 @@ export default function OrgUsersPage() {
   }
 
   function togglePerm(page: string, action: keyof Omit<UserPermission, 'page'>) {
-    setPerms((prev) => prev.map((p) => p.page === page ? { ...p, [action]: !p[action] } : p));
+    setPerms((prev) =>
+      prev.map((p) => {
+        if (p.page !== page) return p;
+        const updated = { ...p, [action]: !p[action] };
+        if (action === 'canView' && !updated.canView) {
+          updated.canCreate = false;
+          updated.canEdit = false;
+          updated.canDelete = false;
+        }
+        if (action !== 'canView' && updated[action]) {
+          updated.canView = true;
+        }
+        return updated;
+      }),
+    );
+  }
+
+  function setPreset(page: string, preset: 'full' | 'view-only' | 'none') {
+    setPerms((prev) =>
+      prev.map((p) => {
+        if (p.page !== page) return p;
+        if (preset === 'full')      return { ...p, canView: true,  canCreate: true,  canEdit: true,  canDelete: true  };
+        if (preset === 'view-only') return { ...p, canView: true,  canCreate: false, canEdit: false, canDelete: false };
+        return                             { ...p, canView: false, canCreate: false, canEdit: false, canDelete: false };
+      }),
+    );
   }
 
   function switchTab(newTab: Tab) {
@@ -105,21 +150,24 @@ export default function OrgUsersPage() {
   const users = tab === 'active' ? (activeData?.users ?? []) : (deletedData?.users ?? []);
 
   return (
-    <div className="p-6 space-y-6">
-      <div className="flex items-center justify-between">
-        <h1 className="text-xl font-bold">Kullanıcılar</h1>
-        {tab === 'active' && (
-          <button
-            onClick={() => { setShowCreate(true); setCreatedCode(''); setError(''); setForm({ name: '', password: '', scope: 'NATIONAL', il: '', ilce: '' }); }}
-            className="flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90"
-          >
-            <Plus size={16} /> Yeni Kullanıcı
-          </button>
-        )}
-      </div>
+    <div className={embedded ? 'space-y-4' : 'p-6 space-y-6'}>
+      {!embedded && (
+        <div className="flex items-center justify-between">
+          <h1 className="text-xl font-bold">Kullanıcılar</h1>
+          {tab === 'active' && (
+            <button
+              onClick={() => { setShowCreate(true); setCreatedCode(''); setError(''); setForm({ name: '', password: '', scope: 'NATIONAL', il: '', ilce: '' }); }}
+              className="flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90"
+            >
+              <Plus size={16} /> Yeni Kullanıcı
+            </button>
+          )}
+        </div>
+      )}
 
       {/* Sekmeler */}
-      <div className="flex border-b border-border">
+      <div className="flex items-center justify-between border-b border-border">
+        <div className="flex">
         <button
           onClick={() => switchTab('active')}
           className={cn(
@@ -142,6 +190,15 @@ export default function OrgUsersPage() {
         >
           Silinenler
         </button>
+        </div>
+        {embedded && tab === 'active' && (
+          <button
+            onClick={() => { setShowCreate(true); setCreatedCode(''); setError(''); setForm({ name: '', password: '', scope: 'NATIONAL', il: '', ilce: '' }); }}
+            className="flex items-center gap-2 rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground hover:opacity-90"
+          >
+            <Plus size={14} /> Yeni Kullanıcı
+          </button>
+        )}
       </div>
 
       <input
@@ -322,32 +379,80 @@ export default function OrgUsersPage() {
       <Modal open={!!permUser} onClose={() => setPermUser(null)} title={`Yetkiler — ${permUser?.name ?? permUser?.userCode}`}>
         {permUser && (
           <div className="space-y-4">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="text-left text-xs font-medium uppercase text-muted-foreground">
-                  <th className="pb-2">Sayfa</th>
-                  <th className="pb-2 text-center">Görüntüle</th>
-                  <th className="pb-2 text-center">Ekle</th>
-                  <th className="pb-2 text-center">Düzenle</th>
-                  <th className="pb-2 text-center">Sil</th>
-                </tr>
-              </thead>
-              <tbody>
-                {perms.map((p) => {
-                  const label = PAGES.find((x) => x.key === p.page)?.label ?? p.page;
-                  return (
-                    <tr key={p.page} className="border-t">
-                      <td className="py-2 font-medium">{label}</td>
-                      {(['canView', 'canCreate', 'canEdit', 'canDelete'] as const).map((action) => (
-                        <td key={action} className="py-2 text-center">
-                          <input type="checkbox" checked={p[action]} onChange={() => togglePerm(p.page, action)} className="h-4 w-4 cursor-pointer" />
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="text-left text-xs font-medium uppercase text-muted-foreground">
+                    <th className="pb-3 pr-3">Modül</th>
+                    <th className="pb-3 text-center" title="Kayıt listesini ve detaylarını görüntüleyebilir">Görüntüle</th>
+                    <th className="pb-3 text-center" title="Yeni kayıt ve alt kayıtlar ekleyebilir">Ekle</th>
+                    <th className="pb-3 text-center" title="Mevcut bilgileri güncelleyebilir">Düzenle</th>
+                    <th className="pb-3 text-center" title="Alt kayıtları silebilir">Sil</th>
+                    <th className="pb-3 pl-3 text-right">Hızlı Seçim</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border">
+                  {perms.map((p) => {
+                    const pageConfig = PAGES.find((x) => x.key === p.page);
+                    return (
+                      <tr key={p.page}>
+                        <td className="py-3 pr-3">
+                          <div className="font-medium">{pageConfig?.label ?? p.page}</div>
                         </td>
-                      ))}
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+                        {(['canView', 'canCreate', 'canEdit', 'canDelete'] as const).map((action) => (
+                          <td key={action} className="py-3 text-center">
+                            <div className="flex flex-col items-center gap-1">
+                              <input
+                                type="checkbox"
+                                checked={p[action]}
+                                onChange={() => togglePerm(p.page, action)}
+                                className="h-4 w-4 cursor-pointer accent-primary"
+                              />
+                              {pageConfig?.actions[action] && (
+                                <span className="hidden text-[10px] leading-tight text-muted-foreground max-w-[70px] text-center">
+                                  {pageConfig.actions[action]}
+                                </span>
+                              )}
+                            </div>
+                          </td>
+                        ))}
+                        <td className="py-3 pl-3 text-right">
+                          <div className="flex justify-end gap-1">
+                            <button
+                              onClick={() => setPreset(p.page, 'full')}
+                              className="rounded px-2 py-0.5 text-[11px] font-medium bg-primary/10 text-primary hover:bg-primary/20"
+                            >
+                              Tam
+                            </button>
+                            <button
+                              onClick={() => setPreset(p.page, 'view-only')}
+                              className="rounded px-2 py-0.5 text-[11px] font-medium bg-muted text-muted-foreground hover:bg-muted/80"
+                            >
+                              Gör
+                            </button>
+                            <button
+                              onClick={() => setPreset(p.page, 'none')}
+                              className="rounded px-2 py-0.5 text-[11px] font-medium bg-destructive/10 text-destructive hover:bg-destructive/20"
+                            >
+                              Kapat
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+
+            {/* Açıklama */}
+            <div className="rounded-md bg-muted/50 px-3 py-2 text-xs text-muted-foreground space-y-0.5">
+              <p><span className="font-medium text-foreground">Görüntüle</span> — Liste ve detay sayfalarını açabilir</p>
+              <p><span className="font-medium text-foreground">Ekle</span> — Yeni kayıt, hane bireyi, yardım ve not ekleyebilir</p>
+              <p><span className="font-medium text-foreground">Düzenle</span> — Bilgileri ve durumu güncelleyebilir</p>
+              <p><span className="font-medium text-foreground">Sil</span> — Hane bireyi, yardım ve not silebilir</p>
+            </div>
+
             <button
               onClick={() => permMut.mutate({ id: permUser.id, permissions: perms })}
               disabled={permMut.isPending}

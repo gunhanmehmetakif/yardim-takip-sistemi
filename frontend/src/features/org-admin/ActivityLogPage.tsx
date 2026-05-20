@@ -16,7 +16,9 @@ function formatDate(iso: string) {
   return new Date(iso).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short' });
 }
 
-export default function ActivityLogPage() {
+interface Props { embedded?: boolean; }
+
+export default function ActivityLogPage({ embedded = false }: Props) {
   const [page, setPage] = useState(1);
   const [actionFilter, setActionFilter] = useState('');
 
@@ -28,11 +30,13 @@ export default function ActivityLogPage() {
   const totalPages = Math.ceil((data?.total ?? 0) / LIMIT);
 
   return (
-    <div className="p-6 space-y-6">
-      <div className="flex items-center gap-3">
-        <ClipboardList size={20} className="text-muted-foreground" />
-        <h1 className="text-xl font-bold">İşlem Geçmişi</h1>
-      </div>
+    <div className={embedded ? 'space-y-4' : 'p-6 space-y-6'}>
+      {!embedded && (
+        <div className="flex items-center gap-3">
+          <ClipboardList size={20} className="text-muted-foreground" />
+          <h1 className="text-xl font-bold">İşlem Geçmişi</h1>
+        </div>
+      )}
 
       <div className="flex gap-2 flex-wrap">
         {[['', 'Tümü'], ['DELETE', 'Arşive Alındı'], ['RESTORE', 'Geri Alındı'], ['ACTIVATE', 'Aktif Edildi'], ['DEACTIVATE', 'Pasif Edildi']].map(([val, label]) => (
