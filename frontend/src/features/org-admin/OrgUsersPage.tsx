@@ -34,6 +34,36 @@ const PAGES = [
       canDelete: 'Hane bireyi, yardım ve not sil',
     },
   },
+  {
+    key: 'ihtiyaclar',
+    label: 'İhtiyaçlar',
+    actions: {
+      canView:   'Tüm ihtiyaç kayıtlarını ve özet kartları görüntüle',
+      canCreate: '(Kullanılmaz — ihtiyaç kaydı detaydan eklenir)',
+      canEdit:   'İhtiyaç durumunu değiştir (verildi / geri al)',
+      canDelete: '(Kullanılmaz)',
+    },
+  },
+  {
+    key: 'yardimlar',
+    label: 'Yardımlar',
+    actions: {
+      canView:   'Verilen yardımları görüntüle',
+      canCreate: '(Kullanılmaz — yardım kaydı ihtiyaç karşılandığında otomatik oluşur)',
+      canEdit:   '(Kullanılmaz)',
+      canDelete: '(Kullanılmaz)',
+    },
+  },
+  {
+    key: 'ziyaretler',
+    label: 'Ziyaretler',
+    actions: {
+      canView:   'Aktif ve geçmiş ziyaretleri görüntüle',
+      canCreate: 'Listeye ön başvuru veya ihtiyaç ekle',
+      canEdit:   'Verildi / Kabul / Red / İptal işlemleri',
+      canDelete: '(Kullanılmaz — kayıtlar süresiz tutulur)',
+    },
+  },
 ];
 
 type Tab = 'active' | 'deleted';

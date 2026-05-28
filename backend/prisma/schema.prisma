@@ -18,6 +18,7 @@ model Organization {
   ihtiyacSahipleri  IhtiyacSahibi[]
   yardimKalemleri   YardimKalemi[]
   onBasvurular      OnBasvuru[]
+  ziyaretler        Ziyaret[]
 }
 
 model User {
@@ -37,8 +38,10 @@ model User {
   refreshTokens        RefreshToken[]
   permissions          UserPermission[]
   yardimlar            Yardim[]
+  ihtiyaclar           Ihtiyac[]
   notlar               IhtiyacNotu[]
   olusturulanKayitlar  IhtiyacSahibi[]
+  ziyaretler           Ziyaret[]
 }
 
 model RefreshToken {
@@ -91,8 +94,9 @@ model IhtiyacSahibi {
   dogum_tarihi    DateTime?
   il              String
   ilce            String?
+  mahalle_koy     String?
   adres           String?
-  durum           IhtiyacDurum   @default(BEKLEMEDE)
+  oncelik         Oncelik        @default(NORMAL)
   calisma_durumu  CalismaDurumu?
   konut_durumu    KonutDurumu?
   aylik_gelir     Int?
@@ -102,9 +106,11 @@ model IhtiyacSahibi {
   createdAt       DateTime       @default(now())
   updatedAt       DateTime       @updatedAt
   haneBireyleri   HaneBireyi[]
+  ihtiyaclar      Ihtiyac[]
   yardimlar       Yardim[]
   notlar          IhtiyacNotu[]
   onBasvuru       OnBasvuru?
+  ziyaretler      Ziyaret[]
 
   @@unique([organizationId, kimlik_no])
 }
@@ -117,12 +123,15 @@ model OnBasvuru {
   telefon         String?
   il              String
   ilce            String
+  mahalle_koy     String?
   adres           String?
   referans        String?
+  oncelik         Oncelik         @default(NORMAL)
   durum           OnBasvuruDurum  @default(BEKLEMEDE)
   red_neden       String?
   ihtiyacSahibiId String?         @unique
   ihtiyacSahibi   IhtiyacSahibi?  @relation(fields: [ihtiyacSahibiId], references: [id])
+  ziyaretler      Ziyaret[]
   createdAt       DateTime        @default(now())
   updatedAt       DateTime        @updatedAt
 }
@@ -150,7 +159,25 @@ model YardimKalemi {
   aktif           Boolean        @default(true)
   createdAt       DateTime       @default(now())
   updatedAt       DateTime       @updatedAt
+  ihtiyaclar      Ihtiyac[]
   yardimlar       Yardim[]
+}
+
+model Ihtiyac {
+  id               String            @id @default(cuid())
+  ihtiyacSahibiId  String
+  ihtiyacSahibi    IhtiyacSahibi     @relation(fields: [ihtiyacSahibiId], references: [id], onDelete: Cascade)
+  kalemId          String
+  kalem            YardimKalemi      @relation(fields: [kalemId], references: [id])
+  miktar           Decimal
+  tarih            DateTime
+  durum            IhtiyacKayitDurum @default(BEKLEMEDE)
+  ekleyenUserId    String
+  ekleyenUser      User              @relation(fields: [ekleyenUserId], references: [id])
+  yardim           Yardim?
+  ziyaretKalemleri ZiyaretIhtiyac[]
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
 }
 
 model Yardim {
@@ -159,11 +186,12 @@ model Yardim {
   ihtiyacSahibi    IhtiyacSahibi @relation(fields: [ihtiyacSahibiId], references: [id], onDelete: Cascade)
   kalemId          String
   kalem            YardimKalemi  @relation(fields: [kalemId], references: [id])
-  tip              YardimTip
   miktar           Decimal
   tarih            DateTime
   ekleyenUserId    String
   ekleyenUser      User          @relation(fields: [ekleyenUserId], references: [id])
+  ihtiyacId        String?       @unique
+  ihtiyac          Ihtiyac?      @relation(fields: [ihtiyacId], references: [id], onDelete: SetNull)
   createdAt        DateTime      @default(now())
   updatedAt        DateTime      @updatedAt
 }
@@ -207,10 +235,10 @@ enum Cinsiyet {
   KADIN
 }
 
-enum IhtiyacDurum {
-  AKTIF
-  PASIF
-  BEKLEMEDE
+enum Oncelik {
+  ACIL
+  NORMAL
+  DUSUK
 }
 
 enum CalismaDurumu {
@@ -250,13 +278,68 @@ enum YardimBirim {
   PAKET
 }
 
-enum YardimTip {
-  IHTIYAC
-  VERILDI
+enum IhtiyacKayitDurum {
+  BEKLEMEDE
+  KARSILANDI
+  KISMI
 }
 
 enum OnBasvuruDurum {
   BEKLEMEDE
+  KABUL
+  RED
+}
+
+model Ziyaret {
+  id              String         @id @default(cuid())
+  organizationId  String
+  organization    Organization   @relation(fields: [organizationId], references: [id])
+  userId          String
+  user            User           @relation(fields: [userId], references: [id])
+  hedefTip        ZiyaretHedef
+  onBasvuruId     String?
+  onBasvuru       OnBasvuru?     @relation(fields: [onBasvuruId], references: [id], onDelete: SetNull)
+  ihtiyacSahibiId String?
+  ihtiyacSahibi   IhtiyacSahibi? @relation(fields: [ihtiyacSahibiId], references: [id], onDelete: SetNull)
+  durum           ZiyaretDurum   @default(PLANLANAN)
+  sonuc           ZiyaretSonuc?
+  tamamlananTarih DateTime?
+  not             String?
+  kalemler        ZiyaretIhtiyac[]
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  @@index([organizationId, durum])
+  @@index([userId])
+  @@index([ihtiyacSahibiId])
+  @@index([onBasvuruId])
+}
+
+model ZiyaretIhtiyac {
+  id        String   @id @default(cuid())
+  ziyaretId String
+  ziyaret   Ziyaret  @relation(fields: [ziyaretId], references: [id], onDelete: Cascade)
+  ihtiyacId String
+  ihtiyac   Ihtiyac  @relation(fields: [ihtiyacId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([ziyaretId, ihtiyacId])
+  @@index([ihtiyacId])
+}
+
+enum ZiyaretHedef {
+  ON_BASVURU
+  IHTIYAC_SAHIBI
+}
+
+enum ZiyaretDurum {
+  PLANLANAN
+  TAMAMLANAN
+  IPTAL
+}
+
+enum ZiyaretSonuc {
+  VERILDI
   KABUL
   RED
 }

@@ -27,8 +27,8 @@ export async function getDashboardStats(caller: AuthPayload) {
     prisma.onBasvuru.count({ where: { ...geoFilter, createdAt: { gte: todayStart } } }),
     prisma.onBasvuru.count({ where: { ...geoFilter, createdAt: { gte: weekStart } } }),
     prisma.ihtiyacSahibi.count({ where: geoFilter }),
-    prisma.ihtiyacSahibi.count({ where: { ...geoFilter, durum: 'AKTIF' } }),
-    prisma.ihtiyacSahibi.count({ where: { ...geoFilter, durum: 'BEKLEMEDE' } }),
+    prisma.ihtiyacSahibi.count({ where: { ...geoFilter, oncelik: 'ACIL' } }),
+    prisma.ihtiyacSahibi.count({ where: { ...geoFilter, oncelik: 'NORMAL' } }),
     prisma.ihtiyacSahibi.count({ where: { ...geoFilter, createdAt: { gte: todayStart } } }),
     prisma.onBasvuru.findMany({
       where: { ...geoFilter, durum: 'BEKLEMEDE' },
@@ -40,13 +40,13 @@ export async function getDashboardStats(caller: AuthPayload) {
       where: geoFilter,
       orderBy: { createdAt: 'desc' },
       take: 5,
-      select: { id: true, ad_soyad: true, il: true, ilce: true, durum: true, createdAt: true },
+      select: { id: true, ad_soyad: true, il: true, ilce: true, oncelik: true, createdAt: true },
     }),
   ]);
 
   return {
     onBasvuru: { beklemede: onBasvuruBeklemede, bugun: onBasvuruBugun, buHafta: onBasvuruBuHafta },
-    ihtiyacSahibi: { toplam: ihtiyacSahibiToplam, aktif: ihtiyacSahibiAktif, beklemede: ihtiyacSahibiBeklemede, bugun: ihtiyacSahibiBugun },
+    ihtiyacSahibi: { toplam: ihtiyacSahibiToplam, acil: ihtiyacSahibiAktif, normal: ihtiyacSahibiBeklemede, bugun: ihtiyacSahibiBugun },
     sonEklenenBasvurular,
     sonEklenenKayitlar,
   };

@@ -150,7 +150,7 @@ export default function OrgAdminDashboardPage() {
               { label: 'Bugün Başvuru', value: stats?.onBasvuru.bugun ?? 0, Icon: Calendar, color: 'text-blue-600 bg-blue-50 dark:bg-blue-900/20', path: '/org-admin/on-basvuru' },
               { label: 'Bu Hafta Başvuru', value: stats?.onBasvuru.buHafta ?? 0, Icon: TrendingUp, color: 'text-violet-600 bg-violet-50 dark:bg-violet-900/20', path: '/org-admin/on-basvuru' },
               { label: 'Toplam Kayıt', value: stats?.ihtiyacSahibi.toplam ?? 0, Icon: Users, color: 'text-slate-600 bg-slate-100 dark:bg-slate-800', path: '/org-admin/ihtiyac-sahibi' },
-              { label: 'Aktif Kayıt', value: stats?.ihtiyacSahibi.aktif ?? 0, Icon: UserCheck, color: 'text-emerald-600 bg-emerald-50 dark:bg-emerald-900/20', path: '/org-admin/ihtiyac-sahibi' },
+              { label: 'Acil Kayıt', value: stats?.ihtiyacSahibi.acil ?? 0, Icon: UserCheck, color: 'text-red-600 bg-red-50 dark:bg-red-900/20', path: '/org-admin/ihtiyac-sahibi' },
               { label: 'Bugün Kayıt', value: stats?.ihtiyacSahibi.bugun ?? 0, Icon: Calendar, color: 'text-blue-600 bg-blue-50 dark:bg-blue-900/20', path: '/org-admin/ihtiyac-sahibi' },
             ].map(({ label, value, Icon, color, urgent, path }) => (
               <button

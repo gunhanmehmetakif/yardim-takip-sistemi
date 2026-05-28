@@ -39,9 +39,13 @@ const userSelect = {
   isActive: true,
   createdAt: true,
   organizationId: true,
+  organization: { select: { id: true, name: true, slug: true } },
   scope: true,
   il: true,
   ilce: true,
+  permissions: {
+    select: { page: true, canView: true, canCreate: true, canEdit: true, canDelete: true },
+  },
 };
 
 export async function setup(input: SetupInput) {

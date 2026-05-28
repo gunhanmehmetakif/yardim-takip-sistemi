@@ -1,6 +1,7 @@
 import api from '../../../services/api';
 
 export type OnBasvuruDurum = 'BEKLEMEDE' | 'KABUL' | 'RED';
+export type Oncelik = 'ACIL' | 'NORMAL' | 'DUSUK';
 export type KayitTuru = 'BIREYSEL' | 'AILE';
 export type MedeniDurum = 'EVLI' | 'BEKAR' | 'DUL' | 'BOSANMIS';
 export type Cinsiyet = 'ERKEK' | 'KADIN';
@@ -14,8 +15,10 @@ export interface OnBasvuru {
   telefon: string | null;
   il: string;
   ilce: string;
+  mahalle_koy: string | null;
   adres: string | null;
   referans: string | null;
+  oncelik: Oncelik;
   durum: OnBasvuruDurum;
   red_neden: string | null;
   ihtiyacSahibiId: string | null;
@@ -29,7 +32,9 @@ export interface OnBasvuruListItem {
   telefon: string | null;
   il: string;
   ilce: string;
+  mahalle_koy: string | null;
   referans: string | null;
+  oncelik: Oncelik;
   durum: OnBasvuruDurum;
   createdAt: string;
 }
@@ -46,15 +51,20 @@ export interface ListParams {
   limit?: number;
   search?: string;
   durum?: OnBasvuruDurum;
+  il?: string;
+  ilce?: string;
+  mahalle_koy?: string;
 }
 
 export interface CreatePayload {
   ad_soyad: string;
   il: string;
   ilce: string;
+  mahalle_koy: string;
   telefon?: string;
   adres?: string;
   referans?: string;
+  oncelik?: Oncelik;
 }
 
 export interface KabulPayload {
@@ -63,6 +73,7 @@ export interface KabulPayload {
   telefon?: string;
   il: string;
   ilce: string;
+  mahalle_koy: string;
   adres?: string;
   referans?: string;
   // Adım 2 — kişisel
@@ -77,6 +88,7 @@ export interface KabulPayload {
   aylik_gelir?: number;
   // Adım 4 — ihtiyaçlar
   ihtiyaclar: Array<{ kalemId: string; miktar: number; tarih: string }>;
+  oncelik: Oncelik;
 }
 
 export async function listOnBasvurular(params?: ListParams): Promise<ListResponse> {

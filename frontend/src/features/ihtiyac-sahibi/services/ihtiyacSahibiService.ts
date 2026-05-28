@@ -1,13 +1,13 @@
 import api from '../../../services/api';
 
-export type IhtiyacDurum = 'AKTIF' | 'PASIF' | 'BEKLEMEDE';
+export type IhtiyacDurum = 'ACIL' | 'NORMAL' | 'DUSUK';
 export type KayitTuru = 'BIREYSEL' | 'AILE';
 export type MedeniDurum = 'EVLI' | 'BEKAR' | 'DUL' | 'BOSANMIS';
 export type Cinsiyet = 'ERKEK' | 'KADIN';
 export type CalismaDurumu = 'CALISMIYOR' | 'CALISIYOR' | 'EMEKLI' | 'OGRENCI';
 export type KonutDurumu = 'KIRALIK' | 'EV_SAHIBI' | 'AKRABA_YANI' | 'DIGER';
 export type Yakinlik = 'ES' | 'COCUK' | 'ANNE_BABA' | 'DIGER';
-export type YardimTip = 'IHTIYAC' | 'VERILDI';
+export type IhtiyacKayitDurum = 'BEKLEMEDE' | 'KARSILANDI' | 'KISMI';
 export type YardimKategori = 'GIDA' | 'KIYAFET' | 'NAKIT' | 'BEYAZ_ESYA' | 'MOBILYA' | 'DIGER';
 export type YardimBirim = 'ADET' | 'TL' | 'KG' | 'PAKET';
 
@@ -17,9 +17,10 @@ export interface IhtiyacSahibiListItem {
   ad_soyad: string;
   telefon: string | null;
   kayit_turu: KayitTuru;
-  durum: IhtiyacDurum;
+  oncelik: IhtiyacDurum;
   il: string;
   ilce: string | null;
+  mahalle_koy: string | null;
   createdAt: string;
 }
 
@@ -42,10 +43,23 @@ export interface YardimKalemRef {
   birim: YardimBirim;
 }
 
-export interface YardimUser {
+export interface EkleyenUser {
   id: string;
   name: string | null;
   userCode: string;
+}
+
+export interface Ihtiyac {
+  id: string;
+  ihtiyacSahibiId: string;
+  kalemId: string;
+  kalem: YardimKalemRef;
+  miktar: string;
+  tarih: string;
+  durum: IhtiyacKayitDurum;
+  ekleyenUserId: string;
+  ekleyenUser: EkleyenUser;
+  createdAt: string;
 }
 
 export interface Yardim {
@@ -53,11 +67,10 @@ export interface Yardim {
   ihtiyacSahibiId: string;
   kalemId: string;
   kalem: YardimKalemRef;
-  tip: YardimTip;
   miktar: string;
   tarih: string;
   ekleyenUserId: string;
-  ekleyenUser: YardimUser;
+  ekleyenUser: EkleyenUser;
   createdAt: string;
 }
 
@@ -65,7 +78,7 @@ export interface IhtiyacNotu {
   id: string;
   ihtiyacSahibiId: string;
   userId: string;
-  user: YardimUser;
+  user: EkleyenUser;
   icerik: string;
   createdAt: string;
 }
@@ -88,8 +101,9 @@ export interface IhtiyacSahibiDetail {
   dogum_tarihi: string | null;
   il: string;
   ilce: string | null;
+  mahalle_koy: string | null;
   adres: string | null;
-  durum: IhtiyacDurum;
+  oncelik: IhtiyacDurum;
   calisma_durumu: CalismaDurumu | null;
   konut_durumu: KonutDurumu | null;
   aylik_gelir: number | null;
@@ -99,6 +113,7 @@ export interface IhtiyacSahibiDetail {
   createdAt: string;
   updatedAt: string;
   haneBireyleri: HaneBireyi[];
+  ihtiyaclar: Ihtiyac[];
   yardimlar: Yardim[];
   notlar: IhtiyacNotu[];
 }
@@ -114,8 +129,11 @@ export interface ListParams {
   page?: number;
   limit?: number;
   search?: string;
-  durum?: IhtiyacDurum;
+  oncelik?: IhtiyacDurum;
   kayit_turu?: KayitTuru;
+  il?: string;
+  ilce?: string;
+  mahalle_koy?: string;
 }
 
 export interface CreatePayload {
@@ -128,11 +146,13 @@ export interface CreatePayload {
   dogum_tarihi?: string;
   il: string;
   ilce?: string;
+  mahalle_koy?: string;
   adres?: string;
   calisma_durumu?: CalismaDurumu;
   konut_durumu?: KonutDurumu;
   aylik_gelir?: number;
   referans?: string;
+  oncelik?: IhtiyacDurum;
 }
 
 export interface HaneBireyiPayload {
@@ -143,9 +163,14 @@ export interface HaneBireyiPayload {
   engelli?: boolean;
 }
 
+export interface IhtiyacPayload {
+  kalemId: string;
+  miktar: number;
+  tarih: string;
+}
+
 export interface YardimPayload {
   kalemId: string;
-  tip: YardimTip;
   miktar: number;
   tarih: string;
 }
@@ -170,8 +195,8 @@ export async function updateIhtiyacSahibi(id: string, payload: Partial<CreatePay
   return data.ihtiyacSahibi;
 }
 
-export async function changeDurum(id: string, durum: IhtiyacDurum): Promise<IhtiyacSahibiDetail> {
-  const { data } = await api.patch(`/ihtiyac-sahibi/${id}/durum`, { durum });
+export async function changeDurum(id: string, oncelik: IhtiyacDurum): Promise<IhtiyacSahibiDetail> {
+  const { data } = await api.patch(`/ihtiyac-sahibi/${id}/durum`, { oncelik });
   return data.ihtiyacSahibi;
 }
 
@@ -187,6 +212,20 @@ export async function updateHaneBireyi(id: string, bid: string, payload: HaneBir
 
 export async function deleteHaneBireyi(id: string, bid: string): Promise<void> {
   await api.delete(`/ihtiyac-sahibi/${id}/hane/${bid}`);
+}
+
+export async function addIhtiyac(id: string, payload: IhtiyacPayload): Promise<Ihtiyac> {
+  const { data } = await api.post(`/ihtiyac-sahibi/${id}/ihtiyaclar`, payload);
+  return data.ihtiyac;
+}
+
+export async function changeIhtiyacDurum(id: string, iid: string, durum: IhtiyacKayitDurum): Promise<Ihtiyac> {
+  const { data } = await api.patch(`/ihtiyac-sahibi/${id}/ihtiyaclar/${iid}/durum`, { durum });
+  return data.ihtiyac;
+}
+
+export async function deleteIhtiyac(id: string, iid: string): Promise<void> {
+  await api.delete(`/ihtiyac-sahibi/${id}/ihtiyaclar/${iid}`);
 }
 
 export async function addYardim(id: string, payload: YardimPayload): Promise<Yardim> {

@@ -1,0 +1,4872 @@
+[
+  {
+    "id": 1001,
+    "ilId": 1,
+    "ad": "Aladağ"
+  },
+  {
+    "id": 1002,
+    "ilId": 1,
+    "ad": "Ceyhan"
+  },
+  {
+    "id": 1003,
+    "ilId": 1,
+    "ad": "Çukurova"
+  },
+  {
+    "id": 1004,
+    "ilId": 1,
+    "ad": "Feke"
+  },
+  {
+    "id": 1005,
+    "ilId": 1,
+    "ad": "İmamoğlu"
+  },
+  {
+    "id": 1006,
+    "ilId": 1,
+    "ad": "Karaisalı"
+  },
+  {
+    "id": 1007,
+    "ilId": 1,
+    "ad": "Karataş"
+  },
+  {
+    "id": 1008,
+    "ilId": 1,
+    "ad": "Kozan"
+  },
+  {
+    "id": 1009,
+    "ilId": 1,
+    "ad": "Pozantı"
+  },
+  {
+    "id": 1010,
+    "ilId": 1,
+    "ad": "Saimbeyli"
+  },
+  {
+    "id": 1011,
+    "ilId": 1,
+    "ad": "Sarıçam"
+  },
+  {
+    "id": 1012,
+    "ilId": 1,
+    "ad": "Seyhan"
+  },
+  {
+    "id": 1013,
+    "ilId": 1,
+    "ad": "Tufanbeyli"
+  },
+  {
+    "id": 1014,
+    "ilId": 1,
+    "ad": "Yumurtalık"
+  },
+  {
+    "id": 1015,
+    "ilId": 1,
+    "ad": "Yüreğir"
+  },
+  {
+    "id": 2001,
+    "ilId": 2,
+    "ad": "Besni"
+  },
+  {
+    "id": 2002,
+    "ilId": 2,
+    "ad": "Çelikhan"
+  },
+  {
+    "id": 2003,
+    "ilId": 2,
+    "ad": "Gerger"
+  },
+  {
+    "id": 2004,
+    "ilId": 2,
+    "ad": "Gölbaşı"
+  },
+  {
+    "id": 2005,
+    "ilId": 2,
+    "ad": "Kahta"
+  },
+  {
+    "id": 2006,
+    "ilId": 2,
+    "ad": "Merkez"
+  },
+  {
+    "id": 2007,
+    "ilId": 2,
+    "ad": "Samsat"
+  },
+  {
+    "id": 2008,
+    "ilId": 2,
+    "ad": "Sincik"
+  },
+  {
+    "id": 2009,
+    "ilId": 2,
+    "ad": "Tut"
+  },
+  {
+    "id": 3001,
+    "ilId": 3,
+    "ad": "Afyonkarahisar"
+  },
+  {
+    "id": 3002,
+    "ilId": 3,
+    "ad": "Başmakçı"
+  },
+  {
+    "id": 3003,
+    "ilId": 3,
+    "ad": "Bayat"
+  },
+  {
+    "id": 3004,
+    "ilId": 3,
+    "ad": "Bolvadin"
+  },
+  {
+    "id": 3005,
+    "ilId": 3,
+    "ad": "Çay"
+  },
+  {
+    "id": 3006,
+    "ilId": 3,
+    "ad": "Çobanlar"
+  },
+  {
+    "id": 3007,
+    "ilId": 3,
+    "ad": "Dazkırı"
+  },
+  {
+    "id": 3008,
+    "ilId": 3,
+    "ad": "Dinar"
+  },
+  {
+    "id": 3009,
+    "ilId": 3,
+    "ad": "Emirdağ"
+  },
+  {
+    "id": 3010,
+    "ilId": 3,
+    "ad": "Evciler"
+  },
+  {
+    "id": 3011,
+    "ilId": 3,
+    "ad": "Hocalar"
+  },
+  {
+    "id": 3012,
+    "ilId": 3,
+    "ad": "İhsaniye"
+  },
+  {
+    "id": 3013,
+    "ilId": 3,
+    "ad": "İscehisar"
+  },
+  {
+    "id": 3014,
+    "ilId": 3,
+    "ad": "Kızılören"
+  },
+  {
+    "id": 3015,
+    "ilId": 3,
+    "ad": "Merkez"
+  },
+  {
+    "id": 3016,
+    "ilId": 3,
+    "ad": "Sandıklı"
+  },
+  {
+    "id": 3017,
+    "ilId": 3,
+    "ad": "Sinanpaşa"
+  },
+  {
+    "id": 3018,
+    "ilId": 3,
+    "ad": "Sultandağı"
+  },
+  {
+    "id": 3019,
+    "ilId": 3,
+    "ad": "Şuhut"
+  },
+  {
+    "id": 4001,
+    "ilId": 4,
+    "ad": "Diyadin"
+  },
+  {
+    "id": 4002,
+    "ilId": 4,
+    "ad": "Doğubayazıt"
+  },
+  {
+    "id": 4003,
+    "ilId": 4,
+    "ad": "Eleşkirt"
+  },
+  {
+    "id": 4004,
+    "ilId": 4,
+    "ad": "Hamur"
+  },
+  {
+    "id": 4005,
+    "ilId": 4,
+    "ad": "Merkez"
+  },
+  {
+    "id": 4006,
+    "ilId": 4,
+    "ad": "Patnos"
+  },
+  {
+    "id": 4007,
+    "ilId": 4,
+    "ad": "Taşlıçay"
+  },
+  {
+    "id": 4008,
+    "ilId": 4,
+    "ad": "Tutak"
+  },
+  {
+    "id": 5001,
+    "ilId": 5,
+    "ad": "Göynücek"
+  },
+  {
+    "id": 5002,
+    "ilId": 5,
+    "ad": "Gümüşhacıköy"
+  },
+  {
+    "id": 5003,
+    "ilId": 5,
+    "ad": "Hamamözü"
+  },
+  {
+    "id": 5004,
+    "ilId": 5,
+    "ad": "Merkez"
+  },
+  {
+    "id": 5005,
+    "ilId": 5,
+    "ad": "Merzifon"
+  },
+  {
+    "id": 5006,
+    "ilId": 5,
+    "ad": "Suluova"
+  },
+  {
+    "id": 5007,
+    "ilId": 5,
+    "ad": "Taşova"
+  },
+  {
+    "id": 6001,
+    "ilId": 6,
+    "ad": "Akyurt"
+  },
+  {
+    "id": 6002,
+    "ilId": 6,
+    "ad": "Altındağ"
+  },
+  {
+    "id": 6003,
+    "ilId": 6,
+    "ad": "Ayaş"
+  },
+  {
+    "id": 6004,
+    "ilId": 6,
+    "ad": "Bala"
+  },
+  {
+    "id": 6005,
+    "ilId": 6,
+    "ad": "Beypazarı"
+  },
+  {
+    "id": 6006,
+    "ilId": 6,
+    "ad": "Çamlıdere"
+  },
+  {
+    "id": 6007,
+    "ilId": 6,
+    "ad": "Çankaya"
+  },
+  {
+    "id": 6008,
+    "ilId": 6,
+    "ad": "Çubuk"
+  },
+  {
+    "id": 6009,
+    "ilId": 6,
+    "ad": "Elmadağ"
+  },
+  {
+    "id": 6010,
+    "ilId": 6,
+    "ad": "Etimesgut"
+  },
+  {
+    "id": 6011,
+    "ilId": 6,
+    "ad": "Evren"
+  },
+  {
+    "id": 6012,
+    "ilId": 6,
+    "ad": "Gölbaşı"
+  },
+  {
+    "id": 6013,
+    "ilId": 6,
+    "ad": "Güdül"
+  },
+  {
+    "id": 6014,
+    "ilId": 6,
+    "ad": "Haymana"
+  },
+  {
+    "id": 6015,
+    "ilId": 6,
+    "ad": "Kahramankazan"
+  },
+  {
+    "id": 6016,
+    "ilId": 6,
+    "ad": "Kalecik"
+  },
+  {
+    "id": 6017,
+    "ilId": 6,
+    "ad": "Keçiören"
+  },
+  {
+    "id": 6018,
+    "ilId": 6,
+    "ad": "Kızılcahamam"
+  },
+  {
+    "id": 6019,
+    "ilId": 6,
+    "ad": "Mamak"
+  },
+  {
+    "id": 6020,
+    "ilId": 6,
+    "ad": "Nallıhan"
+  },
+  {
+    "id": 6021,
+    "ilId": 6,
+    "ad": "Polatlı"
+  },
+  {
+    "id": 6022,
+    "ilId": 6,
+    "ad": "Pursaklar"
+  },
+  {
+    "id": 6023,
+    "ilId": 6,
+    "ad": "Sincan"
+  },
+  {
+    "id": 6024,
+    "ilId": 6,
+    "ad": "Şereflikoçhisar"
+  },
+  {
+    "id": 6025,
+    "ilId": 6,
+    "ad": "Yenimahalle"
+  },
+  {
+    "id": 7001,
+    "ilId": 7,
+    "ad": "Akseki"
+  },
+  {
+    "id": 7002,
+    "ilId": 7,
+    "ad": "Aksu"
+  },
+  {
+    "id": 7003,
+    "ilId": 7,
+    "ad": "Alanya"
+  },
+  {
+    "id": 7004,
+    "ilId": 7,
+    "ad": "Demre"
+  },
+  {
+    "id": 7005,
+    "ilId": 7,
+    "ad": "Döşemealtı"
+  },
+  {
+    "id": 7006,
+    "ilId": 7,
+    "ad": "Elmalı"
+  },
+  {
+    "id": 7007,
+    "ilId": 7,
+    "ad": "Finike"
+  },
+  {
+    "id": 7008,
+    "ilId": 7,
+    "ad": "Gazipaşa"
+  },
+  {
+    "id": 7009,
+    "ilId": 7,
+    "ad": "Gündoğmuş"
+  },
+  {
+    "id": 7010,
+    "ilId": 7,
+    "ad": "İbradı"
+  },
+  {
+    "id": 7011,
+    "ilId": 7,
+    "ad": "Kaş"
+  },
+  {
+    "id": 7012,
+    "ilId": 7,
+    "ad": "Kemer"
+  },
+  {
+    "id": 7013,
+    "ilId": 7,
+    "ad": "Kepez"
+  },
+  {
+    "id": 7014,
+    "ilId": 7,
+    "ad": "Konyaaltı"
+  },
+  {
+    "id": 7015,
+    "ilId": 7,
+    "ad": "Korkuteli"
+  },
+  {
+    "id": 7016,
+    "ilId": 7,
+    "ad": "Kumluca"
+  },
+  {
+    "id": 7017,
+    "ilId": 7,
+    "ad": "Manavgat"
+  },
+  {
+    "id": 7018,
+    "ilId": 7,
+    "ad": "Muratpaşa"
+  },
+  {
+    "id": 7019,
+    "ilId": 7,
+    "ad": "Serik"
+  },
+  {
+    "id": 8001,
+    "ilId": 8,
+    "ad": "Ardanuç"
+  },
+  {
+    "id": 8002,
+    "ilId": 8,
+    "ad": "Arhavi"
+  },
+  {
+    "id": 8003,
+    "ilId": 8,
+    "ad": "Borçka"
+  },
+  {
+    "id": 8004,
+    "ilId": 8,
+    "ad": "Hopa"
+  },
+  {
+    "id": 8005,
+    "ilId": 8,
+    "ad": "Kemalpaşa"
+  },
+  {
+    "id": 8006,
+    "ilId": 8,
+    "ad": "Merkez"
+  },
+  {
+    "id": 8007,
+    "ilId": 8,
+    "ad": "Murgul"
+  },
+  {
+    "id": 8008,
+    "ilId": 8,
+    "ad": "Şavşat"
+  },
+  {
+    "id": 8009,
+    "ilId": 8,
+    "ad": "Yusufeli"
+  },
+  {
+    "id": 9001,
+    "ilId": 9,
+    "ad": "Bozdoğan"
+  },
+  {
+    "id": 9002,
+    "ilId": 9,
+    "ad": "Buharkent"
+  },
+  {
+    "id": 9003,
+    "ilId": 9,
+    "ad": "Çine"
+  },
+  {
+    "id": 9004,
+    "ilId": 9,
+    "ad": "Didim"
+  },
+  {
+    "id": 9005,
+    "ilId": 9,
+    "ad": "Efeler"
+  },
+  {
+    "id": 9006,
+    "ilId": 9,
+    "ad": "Germencik"
+  },
+  {
+    "id": 9007,
+    "ilId": 9,
+    "ad": "İncirliova"
+  },
+  {
+    "id": 9008,
+    "ilId": 9,
+    "ad": "Karacasu"
+  },
+  {
+    "id": 9009,
+    "ilId": 9,
+    "ad": "Karpuzlu"
+  },
+  {
+    "id": 9010,
+    "ilId": 9,
+    "ad": "Koçarlı"
+  },
+  {
+    "id": 9011,
+    "ilId": 9,
+    "ad": "Köşk"
+  },
+  {
+    "id": 9012,
+    "ilId": 9,
+    "ad": "Kuşadası"
+  },
+  {
+    "id": 9013,
+    "ilId": 9,
+    "ad": "Kuyucak"
+  },
+  {
+    "id": 9014,
+    "ilId": 9,
+    "ad": "Nazilli"
+  },
+  {
+    "id": 9015,
+    "ilId": 9,
+    "ad": "Söke"
+  },
+  {
+    "id": 9016,
+    "ilId": 9,
+    "ad": "Sultanhisar"
+  },
+  {
+    "id": 9017,
+    "ilId": 9,
+    "ad": "Yenipazar"
+  },
+  {
+    "id": 10001,
+    "ilId": 10,
+    "ad": "Altıeylül"
+  },
+  {
+    "id": 10002,
+    "ilId": 10,
+    "ad": "Ayvalık"
+  },
+  {
+    "id": 10003,
+    "ilId": 10,
+    "ad": "Balya"
+  },
+  {
+    "id": 10004,
+    "ilId": 10,
+    "ad": "Bandırma"
+  },
+  {
+    "id": 10005,
+    "ilId": 10,
+    "ad": "Bigadiç"
+  },
+  {
+    "id": 10006,
+    "ilId": 10,
+    "ad": "Burhaniye"
+  },
+  {
+    "id": 10007,
+    "ilId": 10,
+    "ad": "Dursunbey"
+  },
+  {
+    "id": 10008,
+    "ilId": 10,
+    "ad": "Edremit"
+  },
+  {
+    "id": 10009,
+    "ilId": 10,
+    "ad": "Erdek"
+  },
+  {
+    "id": 10010,
+    "ilId": 10,
+    "ad": "Gömeç"
+  },
+  {
+    "id": 10011,
+    "ilId": 10,
+    "ad": "Gönen"
+  },
+  {
+    "id": 10012,
+    "ilId": 10,
+    "ad": "Havran"
+  },
+  {
+    "id": 10013,
+    "ilId": 10,
+    "ad": "İvrindi"
+  },
+  {
+    "id": 10014,
+    "ilId": 10,
+    "ad": "Karesi"
+  },
+  {
+    "id": 10015,
+    "ilId": 10,
+    "ad": "Kepsut"
+  },
+  {
+    "id": 10016,
+    "ilId": 10,
+    "ad": "Manyas"
+  },
+  {
+    "id": 10017,
+    "ilId": 10,
+    "ad": "Marmara"
+  },
+  {
+    "id": 10018,
+    "ilId": 10,
+    "ad": "Savaştepe"
+  },
+  {
+    "id": 10019,
+    "ilId": 10,
+    "ad": "Sındırgı"
+  },
+  {
+    "id": 10020,
+    "ilId": 10,
+    "ad": "Susurluk"
+  },
+  {
+    "id": 11001,
+    "ilId": 11,
+    "ad": "Bozüyük"
+  },
+  {
+    "id": 11002,
+    "ilId": 11,
+    "ad": "Gölpazarı"
+  },
+  {
+    "id": 11003,
+    "ilId": 11,
+    "ad": "İnhisar"
+  },
+  {
+    "id": 11004,
+    "ilId": 11,
+    "ad": "Merkez"
+  },
+  {
+    "id": 11005,
+    "ilId": 11,
+    "ad": "Osmaneli"
+  },
+  {
+    "id": 11006,
+    "ilId": 11,
+    "ad": "Pazaryeri"
+  },
+  {
+    "id": 11007,
+    "ilId": 11,
+    "ad": "Söğüt"
+  },
+  {
+    "id": 11008,
+    "ilId": 11,
+    "ad": "Yenipazar"
+  },
+  {
+    "id": 12001,
+    "ilId": 12,
+    "ad": "Adaklı"
+  },
+  {
+    "id": 12002,
+    "ilId": 12,
+    "ad": "Genç"
+  },
+  {
+    "id": 12003,
+    "ilId": 12,
+    "ad": "Karlıova"
+  },
+  {
+    "id": 12004,
+    "ilId": 12,
+    "ad": "Kiğı"
+  },
+  {
+    "id": 12005,
+    "ilId": 12,
+    "ad": "Merkez"
+  },
+  {
+    "id": 12006,
+    "ilId": 12,
+    "ad": "Solhan"
+  },
+  {
+    "id": 12007,
+    "ilId": 12,
+    "ad": "Yayladere"
+  },
+  {
+    "id": 12008,
+    "ilId": 12,
+    "ad": "Yedisu"
+  },
+  {
+    "id": 13001,
+    "ilId": 13,
+    "ad": "Adilcevaz"
+  },
+  {
+    "id": 13002,
+    "ilId": 13,
+    "ad": "Ahlat"
+  },
+  {
+    "id": 13003,
+    "ilId": 13,
+    "ad": "Güroymak"
+  },
+  {
+    "id": 13004,
+    "ilId": 13,
+    "ad": "Hizan"
+  },
+  {
+    "id": 13005,
+    "ilId": 13,
+    "ad": "Merkez"
+  },
+  {
+    "id": 13006,
+    "ilId": 13,
+    "ad": "Mutki"
+  },
+  {
+    "id": 13007,
+    "ilId": 13,
+    "ad": "Tatvan"
+  },
+  {
+    "id": 14001,
+    "ilId": 14,
+    "ad": "Dörtdivan"
+  },
+  {
+    "id": 14002,
+    "ilId": 14,
+    "ad": "Gerede"
+  },
+  {
+    "id": 14003,
+    "ilId": 14,
+    "ad": "Göynük"
+  },
+  {
+    "id": 14004,
+    "ilId": 14,
+    "ad": "Kıbrıscık"
+  },
+  {
+    "id": 14005,
+    "ilId": 14,
+    "ad": "Mengen"
+  },
+  {
+    "id": 14006,
+    "ilId": 14,
+    "ad": "Merkez"
+  },
+  {
+    "id": 14007,
+    "ilId": 14,
+    "ad": "Mudurnu"
+  },
+  {
+    "id": 14008,
+    "ilId": 14,
+    "ad": "Seben"
+  },
+  {
+    "id": 14009,
+    "ilId": 14,
+    "ad": "Yeniçağa"
+  },
+  {
+    "id": 15001,
+    "ilId": 15,
+    "ad": "Ağlasun"
+  },
+  {
+    "id": 15002,
+    "ilId": 15,
+    "ad": "Altınyayla"
+  },
+  {
+    "id": 15003,
+    "ilId": 15,
+    "ad": "Bucak"
+  },
+  {
+    "id": 15004,
+    "ilId": 15,
+    "ad": "Çavdır"
+  },
+  {
+    "id": 15005,
+    "ilId": 15,
+    "ad": "Çeltikçi"
+  },
+  {
+    "id": 15006,
+    "ilId": 15,
+    "ad": "Gölhisar"
+  },
+  {
+    "id": 15007,
+    "ilId": 15,
+    "ad": "Karamanlı"
+  },
+  {
+    "id": 15008,
+    "ilId": 15,
+    "ad": "Kemer"
+  },
+  {
+    "id": 15009,
+    "ilId": 15,
+    "ad": "Merkez"
+  },
+  {
+    "id": 15010,
+    "ilId": 15,
+    "ad": "Tefenni"
+  },
+  {
+    "id": 15011,
+    "ilId": 15,
+    "ad": "Yeşilova"
+  },
+  {
+    "id": 16001,
+    "ilId": 16,
+    "ad": "Büyükorhan"
+  },
+  {
+    "id": 16002,
+    "ilId": 16,
+    "ad": "Gemlik"
+  },
+  {
+    "id": 16003,
+    "ilId": 16,
+    "ad": "Gürsu"
+  },
+  {
+    "id": 16004,
+    "ilId": 16,
+    "ad": "Harmancık"
+  },
+  {
+    "id": 16005,
+    "ilId": 16,
+    "ad": "İnegöl"
+  },
+  {
+    "id": 16006,
+    "ilId": 16,
+    "ad": "İznik"
+  },
+  {
+    "id": 16007,
+    "ilId": 16,
+    "ad": "Karacabey"
+  },
+  {
+    "id": 16008,
+    "ilId": 16,
+    "ad": "Keles"
+  },
+  {
+    "id": 16009,
+    "ilId": 16,
+    "ad": "Kestel"
+  },
+  {
+    "id": 16010,
+    "ilId": 16,
+    "ad": "Mudanya"
+  },
+  {
+    "id": 16011,
+    "ilId": 16,
+    "ad": "Mustafakemalpaşa"
+  },
+  {
+    "id": 16012,
+    "ilId": 16,
+    "ad": "Nilüfer"
+  },
+  {
+    "id": 16013,
+    "ilId": 16,
+    "ad": "Orhaneli"
+  },
+  {
+    "id": 16014,
+    "ilId": 16,
+    "ad": "Orhangazi"
+  },
+  {
+    "id": 16015,
+    "ilId": 16,
+    "ad": "Osmangazi"
+  },
+  {
+    "id": 16016,
+    "ilId": 16,
+    "ad": "Yenişehir"
+  },
+  {
+    "id": 16017,
+    "ilId": 16,
+    "ad": "Yıldırım"
+  },
+  {
+    "id": 17001,
+    "ilId": 17,
+    "ad": "Ayvacık"
+  },
+  {
+    "id": 17002,
+    "ilId": 17,
+    "ad": "Bayramiç"
+  },
+  {
+    "id": 17003,
+    "ilId": 17,
+    "ad": "Biga"
+  },
+  {
+    "id": 17004,
+    "ilId": 17,
+    "ad": "Bozcaada"
+  },
+  {
+    "id": 17005,
+    "ilId": 17,
+    "ad": "Çan"
+  },
+  {
+    "id": 17006,
+    "ilId": 17,
+    "ad": "Eceabat"
+  },
+  {
+    "id": 17007,
+    "ilId": 17,
+    "ad": "Ezine"
+  },
+  {
+    "id": 17008,
+    "ilId": 17,
+    "ad": "Gelibolu"
+  },
+  {
+    "id": 17009,
+    "ilId": 17,
+    "ad": "Gökçeada"
+  },
+  {
+    "id": 17010,
+    "ilId": 17,
+    "ad": "Lapseki"
+  },
+  {
+    "id": 17011,
+    "ilId": 17,
+    "ad": "Merkez"
+  },
+  {
+    "id": 17012,
+    "ilId": 17,
+    "ad": "Yenice"
+  },
+  {
+    "id": 18001,
+    "ilId": 18,
+    "ad": "Atkaracalar"
+  },
+  {
+    "id": 18002,
+    "ilId": 18,
+    "ad": "Bayramören"
+  },
+  {
+    "id": 18003,
+    "ilId": 18,
+    "ad": "Çerkeş"
+  },
+  {
+    "id": 18004,
+    "ilId": 18,
+    "ad": "Eldivan"
+  },
+  {
+    "id": 18005,
+    "ilId": 18,
+    "ad": "Ilgaz"
+  },
+  {
+    "id": 18006,
+    "ilId": 18,
+    "ad": "Kızılırmak"
+  },
+  {
+    "id": 18007,
+    "ilId": 18,
+    "ad": "Korgun"
+  },
+  {
+    "id": 18008,
+    "ilId": 18,
+    "ad": "Kurşunlu"
+  },
+  {
+    "id": 18009,
+    "ilId": 18,
+    "ad": "Merkez"
+  },
+  {
+    "id": 18010,
+    "ilId": 18,
+    "ad": "Orta"
+  },
+  {
+    "id": 18011,
+    "ilId": 18,
+    "ad": "Şabanözü"
+  },
+  {
+    "id": 18012,
+    "ilId": 18,
+    "ad": "Yapraklı"
+  },
+  {
+    "id": 19001,
+    "ilId": 19,
+    "ad": "Alaca"
+  },
+  {
+    "id": 19002,
+    "ilId": 19,
+    "ad": "Bayat"
+  },
+  {
+    "id": 19003,
+    "ilId": 19,
+    "ad": "Boğazkale"
+  },
+  {
+    "id": 19004,
+    "ilId": 19,
+    "ad": "Dodurga"
+  },
+  {
+    "id": 19005,
+    "ilId": 19,
+    "ad": "İskilip"
+  },
+  {
+    "id": 19006,
+    "ilId": 19,
+    "ad": "Kargı"
+  },
+  {
+    "id": 19007,
+    "ilId": 19,
+    "ad": "Laçin"
+  },
+  {
+    "id": 19008,
+    "ilId": 19,
+    "ad": "Mecitözü"
+  },
+  {
+    "id": 19009,
+    "ilId": 19,
+    "ad": "Merkez"
+  },
+  {
+    "id": 19010,
+    "ilId": 19,
+    "ad": "Oğuzlar"
+  },
+  {
+    "id": 19011,
+    "ilId": 19,
+    "ad": "Ortaköy"
+  },
+  {
+    "id": 19012,
+    "ilId": 19,
+    "ad": "Osmancık"
+  },
+  {
+    "id": 19013,
+    "ilId": 19,
+    "ad": "Sungurlu"
+  },
+  {
+    "id": 19014,
+    "ilId": 19,
+    "ad": "Uğurludağ"
+  },
+  {
+    "id": 20001,
+    "ilId": 20,
+    "ad": "Acıpayam"
+  },
+  {
+    "id": 20002,
+    "ilId": 20,
+    "ad": "Babadağ"
+  },
+  {
+    "id": 20003,
+    "ilId": 20,
+    "ad": "Baklan"
+  },
+  {
+    "id": 20004,
+    "ilId": 20,
+    "ad": "Bekilli"
+  },
+  {
+    "id": 20005,
+    "ilId": 20,
+    "ad": "Beyağaç"
+  },
+  {
+    "id": 20006,
+    "ilId": 20,
+    "ad": "Bozkurt"
+  },
+  {
+    "id": 20007,
+    "ilId": 20,
+    "ad": "Buldan"
+  },
+  {
+    "id": 20008,
+    "ilId": 20,
+    "ad": "Çal"
+  },
+  {
+    "id": 20009,
+    "ilId": 20,
+    "ad": "Çameli"
+  },
+  {
+    "id": 20010,
+    "ilId": 20,
+    "ad": "Çardak"
+  },
+  {
+    "id": 20011,
+    "ilId": 20,
+    "ad": "Çivril"
+  },
+  {
+    "id": 20012,
+    "ilId": 20,
+    "ad": "Güney"
+  },
+  {
+    "id": 20013,
+    "ilId": 20,
+    "ad": "Honaz"
+  },
+  {
+    "id": 20014,
+    "ilId": 20,
+    "ad": "Kale"
+  },
+  {
+    "id": 20015,
+    "ilId": 20,
+    "ad": "Merkezefendi"
+  },
+  {
+    "id": 20016,
+    "ilId": 20,
+    "ad": "Pamukkale"
+  },
+  {
+    "id": 20017,
+    "ilId": 20,
+    "ad": "Sarayköy"
+  },
+  {
+    "id": 20018,
+    "ilId": 20,
+    "ad": "Serinhisar"
+  },
+  {
+    "id": 20019,
+    "ilId": 20,
+    "ad": "Tavas"
+  },
+  {
+    "id": 21001,
+    "ilId": 21,
+    "ad": "Bağlar"
+  },
+  {
+    "id": 21002,
+    "ilId": 21,
+    "ad": "Bismil"
+  },
+  {
+    "id": 21003,
+    "ilId": 21,
+    "ad": "Çermik"
+  },
+  {
+    "id": 21004,
+    "ilId": 21,
+    "ad": "Çınar"
+  },
+  {
+    "id": 21005,
+    "ilId": 21,
+    "ad": "Çüngüş"
+  },
+  {
+    "id": 21006,
+    "ilId": 21,
+    "ad": "Dicle"
+  },
+  {
+    "id": 21007,
+    "ilId": 21,
+    "ad": "Eğil"
+  },
+  {
+    "id": 21008,
+    "ilId": 21,
+    "ad": "Ergani"
+  },
+  {
+    "id": 21009,
+    "ilId": 21,
+    "ad": "Hani"
+  },
+  {
+    "id": 21010,
+    "ilId": 21,
+    "ad": "Hazro"
+  },
+  {
+    "id": 21011,
+    "ilId": 21,
+    "ad": "Kayapınar"
+  },
+  {
+    "id": 21012,
+    "ilId": 21,
+    "ad": "Kocaköy"
+  },
+  {
+    "id": 21013,
+    "ilId": 21,
+    "ad": "Kulp"
+  },
+  {
+    "id": 21014,
+    "ilId": 21,
+    "ad": "Lice"
+  },
+  {
+    "id": 21015,
+    "ilId": 21,
+    "ad": "Silvan"
+  },
+  {
+    "id": 21016,
+    "ilId": 21,
+    "ad": "Sur"
+  },
+  {
+    "id": 21017,
+    "ilId": 21,
+    "ad": "Yenişehir"
+  },
+  {
+    "id": 22001,
+    "ilId": 22,
+    "ad": "Enez"
+  },
+  {
+    "id": 22002,
+    "ilId": 22,
+    "ad": "Havsa"
+  },
+  {
+    "id": 22003,
+    "ilId": 22,
+    "ad": "İpsala"
+  },
+  {
+    "id": 22004,
+    "ilId": 22,
+    "ad": "Keşan"
+  },
+  {
+    "id": 22005,
+    "ilId": 22,
+    "ad": "Lalapaşa"
+  },
+  {
+    "id": 22006,
+    "ilId": 22,
+    "ad": "Meriç"
+  },
+  {
+    "id": 22007,
+    "ilId": 22,
+    "ad": "Merkez"
+  },
+  {
+    "id": 22008,
+    "ilId": 22,
+    "ad": "Süloğlu"
+  },
+  {
+    "id": 22009,
+    "ilId": 22,
+    "ad": "Uzunköprü"
+  },
+  {
+    "id": 23001,
+    "ilId": 23,
+    "ad": "Ağın"
+  },
+  {
+    "id": 23002,
+    "ilId": 23,
+    "ad": "Alacakaya"
+  },
+  {
+    "id": 23003,
+    "ilId": 23,
+    "ad": "Arıcak"
+  },
+  {
+    "id": 23004,
+    "ilId": 23,
+    "ad": "Baskil"
+  },
+  {
+    "id": 23005,
+    "ilId": 23,
+    "ad": "Karakoçan"
+  },
+  {
+    "id": 23006,
+    "ilId": 23,
+    "ad": "Keban"
+  },
+  {
+    "id": 23007,
+    "ilId": 23,
+    "ad": "Kovancılar"
+  },
+  {
+    "id": 23008,
+    "ilId": 23,
+    "ad": "Maden"
+  },
+  {
+    "id": 23009,
+    "ilId": 23,
+    "ad": "Merkez"
+  },
+  {
+    "id": 23010,
+    "ilId": 23,
+    "ad": "Palu"
+  },
+  {
+    "id": 23011,
+    "ilId": 23,
+    "ad": "Sivrice"
+  },
+  {
+    "id": 24001,
+    "ilId": 24,
+    "ad": "Çayırlı"
+  },
+  {
+    "id": 24002,
+    "ilId": 24,
+    "ad": "İliç"
+  },
+  {
+    "id": 24003,
+    "ilId": 24,
+    "ad": "Kemah"
+  },
+  {
+    "id": 24004,
+    "ilId": 24,
+    "ad": "Kemaliye"
+  },
+  {
+    "id": 24005,
+    "ilId": 24,
+    "ad": "Merkez"
+  },
+  {
+    "id": 24006,
+    "ilId": 24,
+    "ad": "Otlukbeli"
+  },
+  {
+    "id": 24007,
+    "ilId": 24,
+    "ad": "Refahiye"
+  },
+  {
+    "id": 24008,
+    "ilId": 24,
+    "ad": "Tercan"
+  },
+  {
+    "id": 24009,
+    "ilId": 24,
+    "ad": "Üzümlü"
+  },
+  {
+    "id": 25001,
+    "ilId": 25,
+    "ad": "Aşkale"
+  },
+  {
+    "id": 25002,
+    "ilId": 25,
+    "ad": "Aziziye"
+  },
+  {
+    "id": 25003,
+    "ilId": 25,
+    "ad": "Çat"
+  },
+  {
+    "id": 25004,
+    "ilId": 25,
+    "ad": "Hınıs"
+  },
+  {
+    "id": 25005,
+    "ilId": 25,
+    "ad": "Horasan"
+  },
+  {
+    "id": 25006,
+    "ilId": 25,
+    "ad": "İspir"
+  },
+  {
+    "id": 25007,
+    "ilId": 25,
+    "ad": "Karaçoban"
+  },
+  {
+    "id": 25008,
+    "ilId": 25,
+    "ad": "Karayazı"
+  },
+  {
+    "id": 25009,
+    "ilId": 25,
+    "ad": "Köprüköy"
+  },
+  {
+    "id": 25010,
+    "ilId": 25,
+    "ad": "Narman"
+  },
+  {
+    "id": 25011,
+    "ilId": 25,
+    "ad": "Oltu"
+  },
+  {
+    "id": 25012,
+    "ilId": 25,
+    "ad": "Olur"
+  },
+  {
+    "id": 25013,
+    "ilId": 25,
+    "ad": "Palandöken"
+  },
+  {
+    "id": 25014,
+    "ilId": 25,
+    "ad": "Pasinler"
+  },
+  {
+    "id": 25015,
+    "ilId": 25,
+    "ad": "Pazaryolu"
+  },
+  {
+    "id": 25016,
+    "ilId": 25,
+    "ad": "Şenkaya"
+  },
+  {
+    "id": 25017,
+    "ilId": 25,
+    "ad": "Tekman"
+  },
+  {
+    "id": 25018,
+    "ilId": 25,
+    "ad": "Tortum"
+  },
+  {
+    "id": 25019,
+    "ilId": 25,
+    "ad": "Uzundere"
+  },
+  {
+    "id": 25020,
+    "ilId": 25,
+    "ad": "Yakutiye"
+  },
+  {
+    "id": 26001,
+    "ilId": 26,
+    "ad": "Alpu"
+  },
+  {
+    "id": 26002,
+    "ilId": 26,
+    "ad": "Beylikova"
+  },
+  {
+    "id": 26003,
+    "ilId": 26,
+    "ad": "Çifteler"
+  },
+  {
+    "id": 26004,
+    "ilId": 26,
+    "ad": "Günyüzü"
+  },
+  {
+    "id": 26005,
+    "ilId": 26,
+    "ad": "Han"
+  },
+  {
+    "id": 26006,
+    "ilId": 26,
+    "ad": "İnönü"
+  },
+  {
+    "id": 26007,
+    "ilId": 26,
+    "ad": "Mahmudiye"
+  },
+  {
+    "id": 26008,
+    "ilId": 26,
+    "ad": "Mihalgazi"
+  },
+  {
+    "id": 26009,
+    "ilId": 26,
+    "ad": "Mihalıççık"
+  },
+  {
+    "id": 26010,
+    "ilId": 26,
+    "ad": "Odunpazarı"
+  },
+  {
+    "id": 26011,
+    "ilId": 26,
+    "ad": "Sarıcakaya"
+  },
+  {
+    "id": 26012,
+    "ilId": 26,
+    "ad": "Seyitgazi"
+  },
+  {
+    "id": 26013,
+    "ilId": 26,
+    "ad": "Sivrihisar"
+  },
+  {
+    "id": 26014,
+    "ilId": 26,
+    "ad": "Tepebaşı"
+  },
+  {
+    "id": 27001,
+    "ilId": 27,
+    "ad": "Araban"
+  },
+  {
+    "id": 27002,
+    "ilId": 27,
+    "ad": "İslahiye"
+  },
+  {
+    "id": 27003,
+    "ilId": 27,
+    "ad": "Karkamış"
+  },
+  {
+    "id": 27004,
+    "ilId": 27,
+    "ad": "Nizip"
+  },
+  {
+    "id": 27005,
+    "ilId": 27,
+    "ad": "Nurdağı"
+  },
+  {
+    "id": 27006,
+    "ilId": 27,
+    "ad": "Oğuzeli"
+  },
+  {
+    "id": 27007,
+    "ilId": 27,
+    "ad": "Şahinbey"
+  },
+  {
+    "id": 27008,
+    "ilId": 27,
+    "ad": "Şehitkamil"
+  },
+  {
+    "id": 27009,
+    "ilId": 27,
+    "ad": "Yavuzeli"
+  },
+  {
+    "id": 28001,
+    "ilId": 28,
+    "ad": "Alucra"
+  },
+  {
+    "id": 28002,
+    "ilId": 28,
+    "ad": "Bulancak"
+  },
+  {
+    "id": 28003,
+    "ilId": 28,
+    "ad": "Çamoluk"
+  },
+  {
+    "id": 28004,
+    "ilId": 28,
+    "ad": "Çanakçı"
+  },
+  {
+    "id": 28005,
+    "ilId": 28,
+    "ad": "Dereli"
+  },
+  {
+    "id": 28006,
+    "ilId": 28,
+    "ad": "Doğankent"
+  },
+  {
+    "id": 28007,
+    "ilId": 28,
+    "ad": "Espiye"
+  },
+  {
+    "id": 28008,
+    "ilId": 28,
+    "ad": "Eynesil"
+  },
+  {
+    "id": 28009,
+    "ilId": 28,
+    "ad": "Görele"
+  },
+  {
+    "id": 28010,
+    "ilId": 28,
+    "ad": "Güce"
+  },
+  {
+    "id": 28011,
+    "ilId": 28,
+    "ad": "Keşap"
+  },
+  {
+    "id": 28012,
+    "ilId": 28,
+    "ad": "Merkez"
+  },
+  {
+    "id": 28013,
+    "ilId": 28,
+    "ad": "Piraziz"
+  },
+  {
+    "id": 28014,
+    "ilId": 28,
+    "ad": "Şebinkarahisar"
+  },
+  {
+    "id": 28015,
+    "ilId": 28,
+    "ad": "Tirebolu"
+  },
+  {
+    "id": 28016,
+    "ilId": 28,
+    "ad": "Yağlıdere"
+  },
+  {
+    "id": 29001,
+    "ilId": 29,
+    "ad": "Kelkit"
+  },
+  {
+    "id": 29002,
+    "ilId": 29,
+    "ad": "Köse"
+  },
+  {
+    "id": 29003,
+    "ilId": 29,
+    "ad": "Kürtün"
+  },
+  {
+    "id": 29004,
+    "ilId": 29,
+    "ad": "Merkez"
+  },
+  {
+    "id": 29005,
+    "ilId": 29,
+    "ad": "Şiran"
+  },
+  {
+    "id": 29006,
+    "ilId": 29,
+    "ad": "Torul"
+  },
+  {
+    "id": 30001,
+    "ilId": 30,
+    "ad": "Çukurca"
+  },
+  {
+    "id": 30002,
+    "ilId": 30,
+    "ad": "Derecik"
+  },
+  {
+    "id": 30003,
+    "ilId": 30,
+    "ad": "Merkez"
+  },
+  {
+    "id": 30004,
+    "ilId": 30,
+    "ad": "Şemdinli"
+  },
+  {
+    "id": 30005,
+    "ilId": 30,
+    "ad": "Yüksekova"
+  },
+  {
+    "id": 31001,
+    "ilId": 31,
+    "ad": "Altınözü"
+  },
+  {
+    "id": 31002,
+    "ilId": 31,
+    "ad": "Antakya"
+  },
+  {
+    "id": 31003,
+    "ilId": 31,
+    "ad": "Arsuz"
+  },
+  {
+    "id": 31004,
+    "ilId": 31,
+    "ad": "Belen"
+  },
+  {
+    "id": 31005,
+    "ilId": 31,
+    "ad": "Defne"
+  },
+  {
+    "id": 31006,
+    "ilId": 31,
+    "ad": "Dörtyol"
+  },
+  {
+    "id": 31007,
+    "ilId": 31,
+    "ad": "Erzin"
+  },
+  {
+    "id": 31008,
+    "ilId": 31,
+    "ad": "Hassa"
+  },
+  {
+    "id": 31009,
+    "ilId": 31,
+    "ad": "İskenderun"
+  },
+  {
+    "id": 31010,
+    "ilId": 31,
+    "ad": "Kırıkhan"
+  },
+  {
+    "id": 31011,
+    "ilId": 31,
+    "ad": "Kumlu"
+  },
+  {
+    "id": 31012,
+    "ilId": 31,
+    "ad": "Payas"
+  },
+  {
+    "id": 31013,
+    "ilId": 31,
+    "ad": "Reyhanlı"
+  },
+  {
+    "id": 31014,
+    "ilId": 31,
+    "ad": "Samandağ"
+  },
+  {
+    "id": 31015,
+    "ilId": 31,
+    "ad": "Yayladağı"
+  },
+  {
+    "id": 32001,
+    "ilId": 32,
+    "ad": "Aksu"
+  },
+  {
+    "id": 32002,
+    "ilId": 32,
+    "ad": "Atabey"
+  },
+  {
+    "id": 32003,
+    "ilId": 32,
+    "ad": "Eğirdir"
+  },
+  {
+    "id": 32004,
+    "ilId": 32,
+    "ad": "Gelendost"
+  },
+  {
+    "id": 32005,
+    "ilId": 32,
+    "ad": "Gönen"
+  },
+  {
+    "id": 32006,
+    "ilId": 32,
+    "ad": "Keçiborlu"
+  },
+  {
+    "id": 32007,
+    "ilId": 32,
+    "ad": "Merkez"
+  },
+  {
+    "id": 32008,
+    "ilId": 32,
+    "ad": "Senirkent"
+  },
+  {
+    "id": 32009,
+    "ilId": 32,
+    "ad": "Sütçüler"
+  },
+  {
+    "id": 32010,
+    "ilId": 32,
+    "ad": "Şarkikaraağaç"
+  },
+  {
+    "id": 32011,
+    "ilId": 32,
+    "ad": "Uluborlu"
+  },
+  {
+    "id": 32012,
+    "ilId": 32,
+    "ad": "Yalvaç"
+  },
+  {
+    "id": 32013,
+    "ilId": 32,
+    "ad": "Yenişarbademli"
+  },
+  {
+    "id": 33001,
+    "ilId": 33,
+    "ad": "Akdeniz"
+  },
+  {
+    "id": 33002,
+    "ilId": 33,
+    "ad": "Anamur"
+  },
+  {
+    "id": 33003,
+    "ilId": 33,
+    "ad": "Aydıncık"
+  },
+  {
+    "id": 33004,
+    "ilId": 33,
+    "ad": "Bozyazı"
+  },
+  {
+    "id": 33005,
+    "ilId": 33,
+    "ad": "Çamlıyayla"
+  },
+  {
+    "id": 33006,
+    "ilId": 33,
+    "ad": "Erdemli"
+  },
+  {
+    "id": 33007,
+    "ilId": 33,
+    "ad": "Gülnar"
+  },
+  {
+    "id": 33008,
+    "ilId": 33,
+    "ad": "Mezitli"
+  },
+  {
+    "id": 33009,
+    "ilId": 33,
+    "ad": "Mut"
+  },
+  {
+    "id": 33010,
+    "ilId": 33,
+    "ad": "Silifke"
+  },
+  {
+    "id": 33011,
+    "ilId": 33,
+    "ad": "Tarsus"
+  },
+  {
+    "id": 33012,
+    "ilId": 33,
+    "ad": "Toroslar"
+  },
+  {
+    "id": 33013,
+    "ilId": 33,
+    "ad": "Yenişehir"
+  },
+  {
+    "id": 34001,
+    "ilId": 34,
+    "ad": "Adalar"
+  },
+  {
+    "id": 34002,
+    "ilId": 34,
+    "ad": "Arnavutköy"
+  },
+  {
+    "id": 34003,
+    "ilId": 34,
+    "ad": "Ataşehir"
+  },
+  {
+    "id": 34004,
+    "ilId": 34,
+    "ad": "Avcılar"
+  },
+  {
+    "id": 34005,
+    "ilId": 34,
+    "ad": "Bağcılar"
+  },
+  {
+    "id": 34006,
+    "ilId": 34,
+    "ad": "Bahçelievler"
+  },
+  {
+    "id": 34007,
+    "ilId": 34,
+    "ad": "Bakırköy"
+  },
+  {
+    "id": 34008,
+    "ilId": 34,
+    "ad": "Başakşehir"
+  },
+  {
+    "id": 34009,
+    "ilId": 34,
+    "ad": "Bayrampaşa"
+  },
+  {
+    "id": 34010,
+    "ilId": 34,
+    "ad": "Beşiktaş"
+  },
+  {
+    "id": 34011,
+    "ilId": 34,
+    "ad": "Beykoz"
+  },
+  {
+    "id": 34012,
+    "ilId": 34,
+    "ad": "Beylikdüzü"
+  },
+  {
+    "id": 34013,
+    "ilId": 34,
+    "ad": "Beyoğlu"
+  },
+  {
+    "id": 34014,
+    "ilId": 34,
+    "ad": "Büyükçekmece"
+  },
+  {
+    "id": 34015,
+    "ilId": 34,
+    "ad": "Çatalca"
+  },
+  {
+    "id": 34016,
+    "ilId": 34,
+    "ad": "Çekmeköy"
+  },
+  {
+    "id": 34017,
+    "ilId": 34,
+    "ad": "Esenler"
+  },
+  {
+    "id": 34018,
+    "ilId": 34,
+    "ad": "Esenyurt"
+  },
+  {
+    "id": 34019,
+    "ilId": 34,
+    "ad": "Eyüpsultan"
+  },
+  {
+    "id": 34020,
+    "ilId": 34,
+    "ad": "Fatih"
+  },
+  {
+    "id": 34021,
+    "ilId": 34,
+    "ad": "Gaziosmanpaşa"
+  },
+  {
+    "id": 34022,
+    "ilId": 34,
+    "ad": "Güngören"
+  },
+  {
+    "id": 34023,
+    "ilId": 34,
+    "ad": "Kadıköy"
+  },
+  {
+    "id": 34024,
+    "ilId": 34,
+    "ad": "Kağıthane"
+  },
+  {
+    "id": 34025,
+    "ilId": 34,
+    "ad": "Kartal"
+  },
+  {
+    "id": 34026,
+    "ilId": 34,
+    "ad": "Küçükçekmece"
+  },
+  {
+    "id": 34027,
+    "ilId": 34,
+    "ad": "Maltepe"
+  },
+  {
+    "id": 34028,
+    "ilId": 34,
+    "ad": "Pendik"
+  },
+  {
+    "id": 34029,
+    "ilId": 34,
+    "ad": "Sancaktepe"
+  },
+  {
+    "id": 34030,
+    "ilId": 34,
+    "ad": "Sarıyer"
+  },
+  {
+    "id": 34031,
+    "ilId": 34,
+    "ad": "Silivri"
+  },
+  {
+    "id": 34032,
+    "ilId": 34,
+    "ad": "Sultanbeyli"
+  },
+  {
+    "id": 34033,
+    "ilId": 34,
+    "ad": "Sultangazi"
+  },
+  {
+    "id": 34034,
+    "ilId": 34,
+    "ad": "Şile"
+  },
+  {
+    "id": 34035,
+    "ilId": 34,
+    "ad": "Şişli"
+  },
+  {
+    "id": 34036,
+    "ilId": 34,
+    "ad": "Tuzla"
+  },
+  {
+    "id": 34037,
+    "ilId": 34,
+    "ad": "Ümraniye"
+  },
+  {
+    "id": 34038,
+    "ilId": 34,
+    "ad": "Üsküdar"
+  },
+  {
+    "id": 34039,
+    "ilId": 34,
+    "ad": "Zeytinburnu"
+  },
+  {
+    "id": 35001,
+    "ilId": 35,
+    "ad": "Aliağa"
+  },
+  {
+    "id": 35002,
+    "ilId": 35,
+    "ad": "Balçova"
+  },
+  {
+    "id": 35003,
+    "ilId": 35,
+    "ad": "Bayındır"
+  },
+  {
+    "id": 35004,
+    "ilId": 35,
+    "ad": "Bayraklı"
+  },
+  {
+    "id": 35005,
+    "ilId": 35,
+    "ad": "Bergama"
+  },
+  {
+    "id": 35006,
+    "ilId": 35,
+    "ad": "Beydağ"
+  },
+  {
+    "id": 35007,
+    "ilId": 35,
+    "ad": "Bornova"
+  },
+  {
+    "id": 35008,
+    "ilId": 35,
+    "ad": "Buca"
+  },
+  {
+    "id": 35009,
+    "ilId": 35,
+    "ad": "Çeşme"
+  },
+  {
+    "id": 35010,
+    "ilId": 35,
+    "ad": "Çiğli"
+  },
+  {
+    "id": 35011,
+    "ilId": 35,
+    "ad": "Dikili"
+  },
+  {
+    "id": 35012,
+    "ilId": 35,
+    "ad": "Foça"
+  },
+  {
+    "id": 35013,
+    "ilId": 35,
+    "ad": "Gaziemir"
+  },
+  {
+    "id": 35014,
+    "ilId": 35,
+    "ad": "Güzelbahçe"
+  },
+  {
+    "id": 35015,
+    "ilId": 35,
+    "ad": "Karabağlar"
+  },
+  {
+    "id": 35016,
+    "ilId": 35,
+    "ad": "Karaburun"
+  },
+  {
+    "id": 35017,
+    "ilId": 35,
+    "ad": "Karşıyaka"
+  },
+  {
+    "id": 35018,
+    "ilId": 35,
+    "ad": "Kemalpaşa"
+  },
+  {
+    "id": 35019,
+    "ilId": 35,
+    "ad": "Kınık"
+  },
+  {
+    "id": 35020,
+    "ilId": 35,
+    "ad": "Kiraz"
+  },
+  {
+    "id": 35021,
+    "ilId": 35,
+    "ad": "Konak"
+  },
+  {
+    "id": 35022,
+    "ilId": 35,
+    "ad": "Menderes"
+  },
+  {
+    "id": 35023,
+    "ilId": 35,
+    "ad": "Menemen"
+  },
+  {
+    "id": 35024,
+    "ilId": 35,
+    "ad": "Narlıdere"
+  },
+  {
+    "id": 35025,
+    "ilId": 35,
+    "ad": "Ödemiş"
+  },
+  {
+    "id": 35026,
+    "ilId": 35,
+    "ad": "Seferihisar"
+  },
+  {
+    "id": 35027,
+    "ilId": 35,
+    "ad": "Selçuk"
+  },
+  {
+    "id": 35028,
+    "ilId": 35,
+    "ad": "Tire"
+  },
+  {
+    "id": 35029,
+    "ilId": 35,
+    "ad": "Torbalı"
+  },
+  {
+    "id": 35030,
+    "ilId": 35,
+    "ad": "Urla"
+  },
+  {
+    "id": 36001,
+    "ilId": 36,
+    "ad": "Akyaka"
+  },
+  {
+    "id": 36002,
+    "ilId": 36,
+    "ad": "Arpaçay"
+  },
+  {
+    "id": 36003,
+    "ilId": 36,
+    "ad": "Digor"
+  },
+  {
+    "id": 36004,
+    "ilId": 36,
+    "ad": "Kağızman"
+  },
+  {
+    "id": 36005,
+    "ilId": 36,
+    "ad": "Merkez"
+  },
+  {
+    "id": 36006,
+    "ilId": 36,
+    "ad": "Sarıkamış"
+  },
+  {
+    "id": 36007,
+    "ilId": 36,
+    "ad": "Selim"
+  },
+  {
+    "id": 36008,
+    "ilId": 36,
+    "ad": "Susuz"
+  },
+  {
+    "id": 37001,
+    "ilId": 37,
+    "ad": "Abana"
+  },
+  {
+    "id": 37002,
+    "ilId": 37,
+    "ad": "Ağlı"
+  },
+  {
+    "id": 37003,
+    "ilId": 37,
+    "ad": "Araç"
+  },
+  {
+    "id": 37004,
+    "ilId": 37,
+    "ad": "Azdavay"
+  },
+  {
+    "id": 37005,
+    "ilId": 37,
+    "ad": "Bozkurt"
+  },
+  {
+    "id": 37006,
+    "ilId": 37,
+    "ad": "Cide"
+  },
+  {
+    "id": 37007,
+    "ilId": 37,
+    "ad": "Çatalzeytin"
+  },
+  {
+    "id": 37008,
+    "ilId": 37,
+    "ad": "Daday"
+  },
+  {
+    "id": 37009,
+    "ilId": 37,
+    "ad": "Devrekani"
+  },
+  {
+    "id": 37010,
+    "ilId": 37,
+    "ad": "Doğanyurt"
+  },
+  {
+    "id": 37011,
+    "ilId": 37,
+    "ad": "Hanönü"
+  },
+  {
+    "id": 37012,
+    "ilId": 37,
+    "ad": "İhsangazi"
+  },
+  {
+    "id": 37013,
+    "ilId": 37,
+    "ad": "İnebolu"
+  },
+  {
+    "id": 37014,
+    "ilId": 37,
+    "ad": "Küre"
+  },
+  {
+    "id": 37015,
+    "ilId": 37,
+    "ad": "Merkez"
+  },
+  {
+    "id": 37016,
+    "ilId": 37,
+    "ad": "Pınarbaşı"
+  },
+  {
+    "id": 37017,
+    "ilId": 37,
+    "ad": "Seydiler"
+  },
+  {
+    "id": 37018,
+    "ilId": 37,
+    "ad": "Şenpazar"
+  },
+  {
+    "id": 37019,
+    "ilId": 37,
+    "ad": "Taşköprü"
+  },
+  {
+    "id": 37020,
+    "ilId": 37,
+    "ad": "Tosya"
+  },
+  {
+    "id": 38001,
+    "ilId": 38,
+    "ad": "Akkışla"
+  },
+  {
+    "id": 38002,
+    "ilId": 38,
+    "ad": "Bünyan"
+  },
+  {
+    "id": 38003,
+    "ilId": 38,
+    "ad": "Develi"
+  },
+  {
+    "id": 38004,
+    "ilId": 38,
+    "ad": "Felahiye"
+  },
+  {
+    "id": 38005,
+    "ilId": 38,
+    "ad": "Hacılar"
+  },
+  {
+    "id": 38006,
+    "ilId": 38,
+    "ad": "İncesu"
+  },
+  {
+    "id": 38007,
+    "ilId": 38,
+    "ad": "Kocasinan"
+  },
+  {
+    "id": 38008,
+    "ilId": 38,
+    "ad": "Melikgazi"
+  },
+  {
+    "id": 38009,
+    "ilId": 38,
+    "ad": "Özvatan"
+  },
+  {
+    "id": 38010,
+    "ilId": 38,
+    "ad": "Pınarbaşı"
+  },
+  {
+    "id": 38011,
+    "ilId": 38,
+    "ad": "Sarıoğlan"
+  },
+  {
+    "id": 38012,
+    "ilId": 38,
+    "ad": "Sarız"
+  },
+  {
+    "id": 38013,
+    "ilId": 38,
+    "ad": "Talas"
+  },
+  {
+    "id": 38014,
+    "ilId": 38,
+    "ad": "Tomarza"
+  },
+  {
+    "id": 38015,
+    "ilId": 38,
+    "ad": "Yahyalı"
+  },
+  {
+    "id": 38016,
+    "ilId": 38,
+    "ad": "Yeşilhisar"
+  },
+  {
+    "id": 39001,
+    "ilId": 39,
+    "ad": "Babaeski"
+  },
+  {
+    "id": 39002,
+    "ilId": 39,
+    "ad": "Demirköy"
+  },
+  {
+    "id": 39003,
+    "ilId": 39,
+    "ad": "Kofçaz"
+  },
+  {
+    "id": 39004,
+    "ilId": 39,
+    "ad": "Lüleburgaz"
+  },
+  {
+    "id": 39005,
+    "ilId": 39,
+    "ad": "Merkez"
+  },
+  {
+    "id": 39006,
+    "ilId": 39,
+    "ad": "Pehlivanköy"
+  },
+  {
+    "id": 39007,
+    "ilId": 39,
+    "ad": "Pınarhisar"
+  },
+  {
+    "id": 39008,
+    "ilId": 39,
+    "ad": "Vize"
+  },
+  {
+    "id": 40001,
+    "ilId": 40,
+    "ad": "Akçakent"
+  },
+  {
+    "id": 40002,
+    "ilId": 40,
+    "ad": "Akpınar"
+  },
+  {
+    "id": 40003,
+    "ilId": 40,
+    "ad": "Boztepe"
+  },
+  {
+    "id": 40004,
+    "ilId": 40,
+    "ad": "Çiçekdağı"
+  },
+  {
+    "id": 40005,
+    "ilId": 40,
+    "ad": "Kaman"
+  },
+  {
+    "id": 40006,
+    "ilId": 40,
+    "ad": "Merkez"
+  },
+  {
+    "id": 40007,
+    "ilId": 40,
+    "ad": "Mucur"
+  },
+  {
+    "id": 41001,
+    "ilId": 41,
+    "ad": "Başiskele"
+  },
+  {
+    "id": 41002,
+    "ilId": 41,
+    "ad": "Çayırova"
+  },
+  {
+    "id": 41003,
+    "ilId": 41,
+    "ad": "Darıca"
+  },
+  {
+    "id": 41004,
+    "ilId": 41,
+    "ad": "Derince"
+  },
+  {
+    "id": 41005,
+    "ilId": 41,
+    "ad": "Dilovası"
+  },
+  {
+    "id": 41006,
+    "ilId": 41,
+    "ad": "Gebze"
+  },
+  {
+    "id": 41007,
+    "ilId": 41,
+    "ad": "Gölcük"
+  },
+  {
+    "id": 41008,
+    "ilId": 41,
+    "ad": "İzmit"
+  },
+  {
+    "id": 41009,
+    "ilId": 41,
+    "ad": "Kandıra"
+  },
+  {
+    "id": 41010,
+    "ilId": 41,
+    "ad": "Karamürsel"
+  },
+  {
+    "id": 41011,
+    "ilId": 41,
+    "ad": "Kartepe"
+  },
+  {
+    "id": 41012,
+    "ilId": 41,
+    "ad": "Körfez"
+  },
+  {
+    "id": 42001,
+    "ilId": 42,
+    "ad": "Ahırlı"
+  },
+  {
+    "id": 42002,
+    "ilId": 42,
+    "ad": "Akören"
+  },
+  {
+    "id": 42003,
+    "ilId": 42,
+    "ad": "Akşehir"
+  },
+  {
+    "id": 42004,
+    "ilId": 42,
+    "ad": "Altınekin"
+  },
+  {
+    "id": 42005,
+    "ilId": 42,
+    "ad": "Beyşehir"
+  },
+  {
+    "id": 42006,
+    "ilId": 42,
+    "ad": "Bozkır"
+  },
+  {
+    "id": 42007,
+    "ilId": 42,
+    "ad": "Cihanbeyli"
+  },
+  {
+    "id": 42008,
+    "ilId": 42,
+    "ad": "Çeltik"
+  },
+  {
+    "id": 42009,
+    "ilId": 42,
+    "ad": "Çumra"
+  },
+  {
+    "id": 42010,
+    "ilId": 42,
+    "ad": "Derbent"
+  },
+  {
+    "id": 42011,
+    "ilId": 42,
+    "ad": "Derebucak"
+  },
+  {
+    "id": 42012,
+    "ilId": 42,
+    "ad": "Doğanhisar"
+  },
+  {
+    "id": 42013,
+    "ilId": 42,
+    "ad": "Emirgazi"
+  },
+  {
+    "id": 42014,
+    "ilId": 42,
+    "ad": "Ereğli"
+  },
+  {
+    "id": 42015,
+    "ilId": 42,
+    "ad": "Güneysınır"
+  },
+  {
+    "id": 42016,
+    "ilId": 42,
+    "ad": "Hadim"
+  },
+  {
+    "id": 42017,
+    "ilId": 42,
+    "ad": "Halkapınar"
+  },
+  {
+    "id": 42018,
+    "ilId": 42,
+    "ad": "Hüyük"
+  },
+  {
+    "id": 42019,
+    "ilId": 42,
+    "ad": "Ilgın"
+  },
+  {
+    "id": 42020,
+    "ilId": 42,
+    "ad": "Kadınhanı"
+  },
+  {
+    "id": 42021,
+    "ilId": 42,
+    "ad": "Karapınar"
+  },
+  {
+    "id": 42022,
+    "ilId": 42,
+    "ad": "Karatay"
+  },
+  {
+    "id": 42023,
+    "ilId": 42,
+    "ad": "Kulu"
+  },
+  {
+    "id": 42024,
+    "ilId": 42,
+    "ad": "Meram"
+  },
+  {
+    "id": 42025,
+    "ilId": 42,
+    "ad": "Sarayönü"
+  },
+  {
+    "id": 42026,
+    "ilId": 42,
+    "ad": "Selçuklu"
+  },
+  {
+    "id": 42027,
+    "ilId": 42,
+    "ad": "Seydişehir"
+  },
+  {
+    "id": 42028,
+    "ilId": 42,
+    "ad": "Taşkent"
+  },
+  {
+    "id": 42029,
+    "ilId": 42,
+    "ad": "Tuzlukçu"
+  },
+  {
+    "id": 42030,
+    "ilId": 42,
+    "ad": "Yalıhüyük"
+  },
+  {
+    "id": 42031,
+    "ilId": 42,
+    "ad": "Yunak"
+  },
+  {
+    "id": 43001,
+    "ilId": 43,
+    "ad": "Altıntaş"
+  },
+  {
+    "id": 43002,
+    "ilId": 43,
+    "ad": "Aslanapa"
+  },
+  {
+    "id": 43003,
+    "ilId": 43,
+    "ad": "Çavdarhisar"
+  },
+  {
+    "id": 43004,
+    "ilId": 43,
+    "ad": "Domaniç"
+  },
+  {
+    "id": 43005,
+    "ilId": 43,
+    "ad": "Dumlupınar"
+  },
+  {
+    "id": 43006,
+    "ilId": 43,
+    "ad": "Emet"
+  },
+  {
+    "id": 43007,
+    "ilId": 43,
+    "ad": "Gediz"
+  },
+  {
+    "id": 43008,
+    "ilId": 43,
+    "ad": "Hisarcık"
+  },
+  {
+    "id": 43009,
+    "ilId": 43,
+    "ad": "Merkez"
+  },
+  {
+    "id": 43010,
+    "ilId": 43,
+    "ad": "Pazarlar"
+  },
+  {
+    "id": 43011,
+    "ilId": 43,
+    "ad": "Simav"
+  },
+  {
+    "id": 43012,
+    "ilId": 43,
+    "ad": "Şaphane"
+  },
+  {
+    "id": 43013,
+    "ilId": 43,
+    "ad": "Tavşanlı"
+  },
+  {
+    "id": 44001,
+    "ilId": 44,
+    "ad": "Akçadağ"
+  },
+  {
+    "id": 44002,
+    "ilId": 44,
+    "ad": "Arapgir"
+  },
+  {
+    "id": 44003,
+    "ilId": 44,
+    "ad": "Arguvan"
+  },
+  {
+    "id": 44004,
+    "ilId": 44,
+    "ad": "Battalgazi"
+  },
+  {
+    "id": 44005,
+    "ilId": 44,
+    "ad": "Darende"
+  },
+  {
+    "id": 44006,
+    "ilId": 44,
+    "ad": "Doğanşehir"
+  },
+  {
+    "id": 44007,
+    "ilId": 44,
+    "ad": "Doğanyol"
+  },
+  {
+    "id": 44008,
+    "ilId": 44,
+    "ad": "Hekimhan"
+  },
+  {
+    "id": 44009,
+    "ilId": 44,
+    "ad": "Kale"
+  },
+  {
+    "id": 44010,
+    "ilId": 44,
+    "ad": "Kuluncak"
+  },
+  {
+    "id": 44011,
+    "ilId": 44,
+    "ad": "Pütürge"
+  },
+  {
+    "id": 44012,
+    "ilId": 44,
+    "ad": "Yazıhan"
+  },
+  {
+    "id": 44013,
+    "ilId": 44,
+    "ad": "Yeşilyurt"
+  },
+  {
+    "id": 45001,
+    "ilId": 45,
+    "ad": "Ahmetli"
+  },
+  {
+    "id": 45002,
+    "ilId": 45,
+    "ad": "Akhisar"
+  },
+  {
+    "id": 45003,
+    "ilId": 45,
+    "ad": "Alaşehir"
+  },
+  {
+    "id": 45004,
+    "ilId": 45,
+    "ad": "Demirci"
+  },
+  {
+    "id": 45005,
+    "ilId": 45,
+    "ad": "Gölmarmara"
+  },
+  {
+    "id": 45006,
+    "ilId": 45,
+    "ad": "Gördes"
+  },
+  {
+    "id": 45007,
+    "ilId": 45,
+    "ad": "Kırkağaç"
+  },
+  {
+    "id": 45008,
+    "ilId": 45,
+    "ad": "Köprübaşı"
+  },
+  {
+    "id": 45009,
+    "ilId": 45,
+    "ad": "Kula"
+  },
+  {
+    "id": 45010,
+    "ilId": 45,
+    "ad": "Salihli"
+  },
+  {
+    "id": 45011,
+    "ilId": 45,
+    "ad": "Sarıgöl"
+  },
+  {
+    "id": 45012,
+    "ilId": 45,
+    "ad": "Saruhanlı"
+  },
+  {
+    "id": 45013,
+    "ilId": 45,
+    "ad": "Selendi"
+  },
+  {
+    "id": 45014,
+    "ilId": 45,
+    "ad": "Soma"
+  },
+  {
+    "id": 45015,
+    "ilId": 45,
+    "ad": "Şehzadeler"
+  },
+  {
+    "id": 45016,
+    "ilId": 45,
+    "ad": "Turgutlu"
+  },
+  {
+    "id": 45017,
+    "ilId": 45,
+    "ad": "Yunusemre"
+  },
+  {
+    "id": 46001,
+    "ilId": 46,
+    "ad": "Afşin"
+  },
+  {
+    "id": 46002,
+    "ilId": 46,
+    "ad": "Andırın"
+  },
+  {
+    "id": 46003,
+    "ilId": 46,
+    "ad": "Çağlayancerit"
+  },
+  {
+    "id": 46004,
+    "ilId": 46,
+    "ad": "Dulkadiroğlu"
+  },
+  {
+    "id": 46005,
+    "ilId": 46,
+    "ad": "Ekinözü"
+  },
+  {
+    "id": 46006,
+    "ilId": 46,
+    "ad": "Elbistan"
+  },
+  {
+    "id": 46007,
+    "ilId": 46,
+    "ad": "Göksun"
+  },
+  {
+    "id": 46008,
+    "ilId": 46,
+    "ad": "Nurhak"
+  },
+  {
+    "id": 46009,
+    "ilId": 46,
+    "ad": "Onikişubat"
+  },
+  {
+    "id": 46010,
+    "ilId": 46,
+    "ad": "Pazarcık"
+  },
+  {
+    "id": 46011,
+    "ilId": 46,
+    "ad": "Türkoğlu"
+  },
+  {
+    "id": 47001,
+    "ilId": 47,
+    "ad": "Artuklu"
+  },
+  {
+    "id": 47002,
+    "ilId": 47,
+    "ad": "Dargeçit"
+  },
+  {
+    "id": 47003,
+    "ilId": 47,
+    "ad": "Derik"
+  },
+  {
+    "id": 47004,
+    "ilId": 47,
+    "ad": "Kızıltepe"
+  },
+  {
+    "id": 47005,
+    "ilId": 47,
+    "ad": "Mazıdağı"
+  },
+  {
+    "id": 47006,
+    "ilId": 47,
+    "ad": "Midyat"
+  },
+  {
+    "id": 47007,
+    "ilId": 47,
+    "ad": "Nusaybin"
+  },
+  {
+    "id": 47008,
+    "ilId": 47,
+    "ad": "Ömerli"
+  },
+  {
+    "id": 47009,
+    "ilId": 47,
+    "ad": "Savur"
+  },
+  {
+    "id": 47010,
+    "ilId": 47,
+    "ad": "Yeşilli"
+  },
+  {
+    "id": 48001,
+    "ilId": 48,
+    "ad": "Bodrum"
+  },
+  {
+    "id": 48002,
+    "ilId": 48,
+    "ad": "Dalaman"
+  },
+  {
+    "id": 48003,
+    "ilId": 48,
+    "ad": "Datça"
+  },
+  {
+    "id": 48004,
+    "ilId": 48,
+    "ad": "Fethiye"
+  },
+  {
+    "id": 48005,
+    "ilId": 48,
+    "ad": "Kavaklıdere"
+  },
+  {
+    "id": 48006,
+    "ilId": 48,
+    "ad": "Köyceğiz"
+  },
+  {
+    "id": 48007,
+    "ilId": 48,
+    "ad": "Marmaris"
+  },
+  {
+    "id": 48008,
+    "ilId": 48,
+    "ad": "Menteşe"
+  },
+  {
+    "id": 48009,
+    "ilId": 48,
+    "ad": "Milas"
+  },
+  {
+    "id": 48010,
+    "ilId": 48,
+    "ad": "Ortaca"
+  },
+  {
+    "id": 48011,
+    "ilId": 48,
+    "ad": "Seydikemer"
+  },
+  {
+    "id": 48012,
+    "ilId": 48,
+    "ad": "Ula"
+  },
+  {
+    "id": 48013,
+    "ilId": 48,
+    "ad": "Yatağan"
+  },
+  {
+    "id": 49001,
+    "ilId": 49,
+    "ad": "Bulanık"
+  },
+  {
+    "id": 49002,
+    "ilId": 49,
+    "ad": "Hasköy"
+  },
+  {
+    "id": 49003,
+    "ilId": 49,
+    "ad": "Korkut"
+  },
+  {
+    "id": 49004,
+    "ilId": 49,
+    "ad": "Malazgirt"
+  },
+  {
+    "id": 49005,
+    "ilId": 49,
+    "ad": "Merkez"
+  },
+  {
+    "id": 49006,
+    "ilId": 49,
+    "ad": "Varto"
+  },
+  {
+    "id": 50001,
+    "ilId": 50,
+    "ad": "Acıgöl"
+  },
+  {
+    "id": 50002,
+    "ilId": 50,
+    "ad": "Avanos"
+  },
+  {
+    "id": 50003,
+    "ilId": 50,
+    "ad": "Derinkuyu"
+  },
+  {
+    "id": 50004,
+    "ilId": 50,
+    "ad": "Gülşehir"
+  },
+  {
+    "id": 50005,
+    "ilId": 50,
+    "ad": "Hacıbektaş"
+  },
+  {
+    "id": 50006,
+    "ilId": 50,
+    "ad": "Kozaklı"
+  },
+  {
+    "id": 50007,
+    "ilId": 50,
+    "ad": "Merkez"
+  },
+  {
+    "id": 50008,
+    "ilId": 50,
+    "ad": "Ürgüp"
+  },
+  {
+    "id": 51001,
+    "ilId": 51,
+    "ad": "Altunhisar"
+  },
+  {
+    "id": 51002,
+    "ilId": 51,
+    "ad": "Bor"
+  },
+  {
+    "id": 51003,
+    "ilId": 51,
+    "ad": "Çamardı"
+  },
+  {
+    "id": 51004,
+    "ilId": 51,
+    "ad": "Çiftlik"
+  },
+  {
+    "id": 51005,
+    "ilId": 51,
+    "ad": "Merkez"
+  },
+  {
+    "id": 51006,
+    "ilId": 51,
+    "ad": "Ulukışla"
+  },
+  {
+    "id": 52001,
+    "ilId": 52,
+    "ad": "Akkuş"
+  },
+  {
+    "id": 52002,
+    "ilId": 52,
+    "ad": "Altınordu"
+  },
+  {
+    "id": 52003,
+    "ilId": 52,
+    "ad": "Aybastı"
+  },
+  {
+    "id": 52004,
+    "ilId": 52,
+    "ad": "Çamaş"
+  },
+  {
+    "id": 52005,
+    "ilId": 52,
+    "ad": "Çatalpınar"
+  },
+  {
+    "id": 52006,
+    "ilId": 52,
+    "ad": "Çaybaşı"
+  },
+  {
+    "id": 52007,
+    "ilId": 52,
+    "ad": "Fatsa"
+  },
+  {
+    "id": 52008,
+    "ilId": 52,
+    "ad": "Gölköy"
+  },
+  {
+    "id": 52009,
+    "ilId": 52,
+    "ad": "Gülyalı"
+  },
+  {
+    "id": 52010,
+    "ilId": 52,
+    "ad": "Gürgentepe"
+  },
+  {
+    "id": 52011,
+    "ilId": 52,
+    "ad": "İkizce"
+  },
+  {
+    "id": 52012,
+    "ilId": 52,
+    "ad": "Kabadüz"
+  },
+  {
+    "id": 52013,
+    "ilId": 52,
+    "ad": "Kabataş"
+  },
+  {
+    "id": 52014,
+    "ilId": 52,
+    "ad": "Korgan"
+  },
+  {
+    "id": 52015,
+    "ilId": 52,
+    "ad": "Kumru"
+  },
+  {
+    "id": 52016,
+    "ilId": 52,
+    "ad": "Mesudiye"
+  },
+  {
+    "id": 52017,
+    "ilId": 52,
+    "ad": "Perşembe"
+  },
+  {
+    "id": 52018,
+    "ilId": 52,
+    "ad": "Ulubey"
+  },
+  {
+    "id": 52019,
+    "ilId": 52,
+    "ad": "Ünye"
+  },
+  {
+    "id": 53001,
+    "ilId": 53,
+    "ad": "Ardeşen"
+  },
+  {
+    "id": 53002,
+    "ilId": 53,
+    "ad": "Çamlıhemşin"
+  },
+  {
+    "id": 53003,
+    "ilId": 53,
+    "ad": "Çayeli"
+  },
+  {
+    "id": 53004,
+    "ilId": 53,
+    "ad": "Derepazarı"
+  },
+  {
+    "id": 53005,
+    "ilId": 53,
+    "ad": "Fındıklı"
+  },
+  {
+    "id": 53006,
+    "ilId": 53,
+    "ad": "Güneysu"
+  },
+  {
+    "id": 53007,
+    "ilId": 53,
+    "ad": "Hemşin"
+  },
+  {
+    "id": 53008,
+    "ilId": 53,
+    "ad": "İkizdere"
+  },
+  {
+    "id": 53009,
+    "ilId": 53,
+    "ad": "İyidere"
+  },
+  {
+    "id": 53010,
+    "ilId": 53,
+    "ad": "Kalkandere"
+  },
+  {
+    "id": 53011,
+    "ilId": 53,
+    "ad": "Merkez"
+  },
+  {
+    "id": 53012,
+    "ilId": 53,
+    "ad": "Pazar"
+  },
+  {
+    "id": 54001,
+    "ilId": 54,
+    "ad": "Adapazarı"
+  },
+  {
+    "id": 54002,
+    "ilId": 54,
+    "ad": "Akyazı"
+  },
+  {
+    "id": 54003,
+    "ilId": 54,
+    "ad": "Arifiye"
+  },
+  {
+    "id": 54004,
+    "ilId": 54,
+    "ad": "Erenler"
+  },
+  {
+    "id": 54005,
+    "ilId": 54,
+    "ad": "Ferizli"
+  },
+  {
+    "id": 54006,
+    "ilId": 54,
+    "ad": "Geyve"
+  },
+  {
+    "id": 54007,
+    "ilId": 54,
+    "ad": "Hendek"
+  },
+  {
+    "id": 54008,
+    "ilId": 54,
+    "ad": "Karapürçek"
+  },
+  {
+    "id": 54009,
+    "ilId": 54,
+    "ad": "Karasu"
+  },
+  {
+    "id": 54010,
+    "ilId": 54,
+    "ad": "Kaynarca"
+  },
+  {
+    "id": 54011,
+    "ilId": 54,
+    "ad": "Kocaali"
+  },
+  {
+    "id": 54012,
+    "ilId": 54,
+    "ad": "Pamukova"
+  },
+  {
+    "id": 54013,
+    "ilId": 54,
+    "ad": "Sapanca"
+  },
+  {
+    "id": 54014,
+    "ilId": 54,
+    "ad": "Serdivan"
+  },
+  {
+    "id": 54015,
+    "ilId": 54,
+    "ad": "Söğütlü"
+  },
+  {
+    "id": 54016,
+    "ilId": 54,
+    "ad": "Taraklı"
+  },
+  {
+    "id": 55001,
+    "ilId": 55,
+    "ad": "19 Mayıs"
+  },
+  {
+    "id": 55002,
+    "ilId": 55,
+    "ad": "Alaçam"
+  },
+  {
+    "id": 55003,
+    "ilId": 55,
+    "ad": "Asarcık"
+  },
+  {
+    "id": 55004,
+    "ilId": 55,
+    "ad": "Atakum"
+  },
+  {
+    "id": 55005,
+    "ilId": 55,
+    "ad": "Ayvacık"
+  },
+  {
+    "id": 55006,
+    "ilId": 55,
+    "ad": "Bafra"
+  },
+  {
+    "id": 55007,
+    "ilId": 55,
+    "ad": "Canik"
+  },
+  {
+    "id": 55008,
+    "ilId": 55,
+    "ad": "Çarşamba"
+  },
+  {
+    "id": 55009,
+    "ilId": 55,
+    "ad": "Havza"
+  },
+  {
+    "id": 55010,
+    "ilId": 55,
+    "ad": "İlkadım"
+  },
+  {
+    "id": 55011,
+    "ilId": 55,
+    "ad": "Kavak"
+  },
+  {
+    "id": 55012,
+    "ilId": 55,
+    "ad": "Ladik"
+  },
+  {
+    "id": 55013,
+    "ilId": 55,
+    "ad": "Salıpazarı"
+  },
+  {
+    "id": 55014,
+    "ilId": 55,
+    "ad": "Tekkeköy"
+  },
+  {
+    "id": 55015,
+    "ilId": 55,
+    "ad": "Terme"
+  },
+  {
+    "id": 55016,
+    "ilId": 55,
+    "ad": "Vezirköprü"
+  },
+  {
+    "id": 55017,
+    "ilId": 55,
+    "ad": "Yakakent"
+  },
+  {
+    "id": 56001,
+    "ilId": 56,
+    "ad": "Baykan"
+  },
+  {
+    "id": 56002,
+    "ilId": 56,
+    "ad": "Eruh"
+  },
+  {
+    "id": 56003,
+    "ilId": 56,
+    "ad": "Kurtalan"
+  },
+  {
+    "id": 56004,
+    "ilId": 56,
+    "ad": "Merkez"
+  },
+  {
+    "id": 56005,
+    "ilId": 56,
+    "ad": "Pervari"
+  },
+  {
+    "id": 56006,
+    "ilId": 56,
+    "ad": "Şirvan"
+  },
+  {
+    "id": 56007,
+    "ilId": 56,
+    "ad": "Tillo"
+  },
+  {
+    "id": 57001,
+    "ilId": 57,
+    "ad": "Ayancık"
+  },
+  {
+    "id": 57002,
+    "ilId": 57,
+    "ad": "Boyabat"
+  },
+  {
+    "id": 57003,
+    "ilId": 57,
+    "ad": "Dikmen"
+  },
+  {
+    "id": 57004,
+    "ilId": 57,
+    "ad": "Durağan"
+  },
+  {
+    "id": 57005,
+    "ilId": 57,
+    "ad": "Erfelek"
+  },
+  {
+    "id": 57006,
+    "ilId": 57,
+    "ad": "Gerze"
+  },
+  {
+    "id": 57007,
+    "ilId": 57,
+    "ad": "Merkez"
+  },
+  {
+    "id": 57008,
+    "ilId": 57,
+    "ad": "Saraydüzü"
+  },
+  {
+    "id": 57009,
+    "ilId": 57,
+    "ad": "Türkeli"
+  },
+  {
+    "id": 58001,
+    "ilId": 58,
+    "ad": "Akıncılar"
+  },
+  {
+    "id": 58002,
+    "ilId": 58,
+    "ad": "Altınyayla"
+  },
+  {
+    "id": 58003,
+    "ilId": 58,
+    "ad": "Divriği"
+  },
+  {
+    "id": 58004,
+    "ilId": 58,
+    "ad": "Doğanşar"
+  },
+  {
+    "id": 58005,
+    "ilId": 58,
+    "ad": "Gemerek"
+  },
+  {
+    "id": 58006,
+    "ilId": 58,
+    "ad": "Gölova"
+  },
+  {
+    "id": 58007,
+    "ilId": 58,
+    "ad": "Gürün"
+  },
+  {
+    "id": 58008,
+    "ilId": 58,
+    "ad": "Hafik"
+  },
+  {
+    "id": 58009,
+    "ilId": 58,
+    "ad": "İmranlı"
+  },
+  {
+    "id": 58010,
+    "ilId": 58,
+    "ad": "Kangal"
+  },
+  {
+    "id": 58011,
+    "ilId": 58,
+    "ad": "Koyulhisar"
+  },
+  {
+    "id": 58012,
+    "ilId": 58,
+    "ad": "Merkez"
+  },
+  {
+    "id": 58013,
+    "ilId": 58,
+    "ad": "Suşehri"
+  },
+  {
+    "id": 58014,
+    "ilId": 58,
+    "ad": "Şarkışla"
+  },
+  {
+    "id": 58015,
+    "ilId": 58,
+    "ad": "Ulaş"
+  },
+  {
+    "id": 58016,
+    "ilId": 58,
+    "ad": "Yıldızeli"
+  },
+  {
+    "id": 58017,
+    "ilId": 58,
+    "ad": "Zara"
+  },
+  {
+    "id": 59001,
+    "ilId": 59,
+    "ad": "Çerkezköy"
+  },
+  {
+    "id": 59002,
+    "ilId": 59,
+    "ad": "Çorlu"
+  },
+  {
+    "id": 59003,
+    "ilId": 59,
+    "ad": "Ergene"
+  },
+  {
+    "id": 59004,
+    "ilId": 59,
+    "ad": "Hayrabolu"
+  },
+  {
+    "id": 59005,
+    "ilId": 59,
+    "ad": "Kapaklı"
+  },
+  {
+    "id": 59006,
+    "ilId": 59,
+    "ad": "Malkara"
+  },
+  {
+    "id": 59007,
+    "ilId": 59,
+    "ad": "Marmaraereğlisi"
+  },
+  {
+    "id": 59008,
+    "ilId": 59,
+    "ad": "Muratlı"
+  },
+  {
+    "id": 59009,
+    "ilId": 59,
+    "ad": "Saray"
+  },
+  {
+    "id": 59010,
+    "ilId": 59,
+    "ad": "Süleymanpaşa"
+  },
+  {
+    "id": 59011,
+    "ilId": 59,
+    "ad": "Şarköy"
+  },
+  {
+    "id": 60001,
+    "ilId": 60,
+    "ad": "Almus"
+  },
+  {
+    "id": 60002,
+    "ilId": 60,
+    "ad": "Artova"
+  },
+  {
+    "id": 60003,
+    "ilId": 60,
+    "ad": "Başçiftlik"
+  },
+  {
+    "id": 60004,
+    "ilId": 60,
+    "ad": "Erbaa"
+  },
+  {
+    "id": 60005,
+    "ilId": 60,
+    "ad": "Merkez"
+  },
+  {
+    "id": 60006,
+    "ilId": 60,
+    "ad": "Niksar"
+  },
+  {
+    "id": 60007,
+    "ilId": 60,
+    "ad": "Pazar"
+  },
+  {
+    "id": 60008,
+    "ilId": 60,
+    "ad": "Reşadiye"
+  },
+  {
+    "id": 60009,
+    "ilId": 60,
+    "ad": "Sulusaray"
+  },
+  {
+    "id": 60010,
+    "ilId": 60,
+    "ad": "Turhal"
+  },
+  {
+    "id": 60011,
+    "ilId": 60,
+    "ad": "Yeşilyurt"
+  },
+  {
+    "id": 60012,
+    "ilId": 60,
+    "ad": "Zile"
+  },
+  {
+    "id": 61001,
+    "ilId": 61,
+    "ad": "Akçaabat"
+  },
+  {
+    "id": 61002,
+    "ilId": 61,
+    "ad": "Araklı"
+  },
+  {
+    "id": 61003,
+    "ilId": 61,
+    "ad": "Arsin"
+  },
+  {
+    "id": 61004,
+    "ilId": 61,
+    "ad": "Beşikdüzü"
+  },
+  {
+    "id": 61005,
+    "ilId": 61,
+    "ad": "Çarşıbaşı"
+  },
+  {
+    "id": 61006,
+    "ilId": 61,
+    "ad": "Çaykara"
+  },
+  {
+    "id": 61007,
+    "ilId": 61,
+    "ad": "Dernekpazarı"
+  },
+  {
+    "id": 61008,
+    "ilId": 61,
+    "ad": "Düzköy"
+  },
+  {
+    "id": 61009,
+    "ilId": 61,
+    "ad": "Hayrat"
+  },
+  {
+    "id": 61010,
+    "ilId": 61,
+    "ad": "Köprübaşı"
+  },
+  {
+    "id": 61011,
+    "ilId": 61,
+    "ad": "Maçka"
+  },
+  {
+    "id": 61012,
+    "ilId": 61,
+    "ad": "Of"
+  },
+  {
+    "id": 61013,
+    "ilId": 61,
+    "ad": "Ortahisar"
+  },
+  {
+    "id": 61014,
+    "ilId": 61,
+    "ad": "Sürmene"
+  },
+  {
+    "id": 61015,
+    "ilId": 61,
+    "ad": "Şalpazarı"
+  },
+  {
+    "id": 61016,
+    "ilId": 61,
+    "ad": "Tonya"
+  },
+  {
+    "id": 61017,
+    "ilId": 61,
+    "ad": "Vakfıkebir"
+  },
+  {
+    "id": 61018,
+    "ilId": 61,
+    "ad": "Yomra"
+  },
+  {
+    "id": 62001,
+    "ilId": 62,
+    "ad": "Çemişgezek"
+  },
+  {
+    "id": 62002,
+    "ilId": 62,
+    "ad": "Hozat"
+  },
+  {
+    "id": 62003,
+    "ilId": 62,
+    "ad": "Mazgirt"
+  },
+  {
+    "id": 62004,
+    "ilId": 62,
+    "ad": "Merkez"
+  },
+  {
+    "id": 62005,
+    "ilId": 62,
+    "ad": "Nazımiye"
+  },
+  {
+    "id": 62006,
+    "ilId": 62,
+    "ad": "Ovacık"
+  },
+  {
+    "id": 62007,
+    "ilId": 62,
+    "ad": "Pertek"
+  },
+  {
+    "id": 62008,
+    "ilId": 62,
+    "ad": "Pülümür"
+  },
+  {
+    "id": 63001,
+    "ilId": 63,
+    "ad": "Akçakale"
+  },
+  {
+    "id": 63002,
+    "ilId": 63,
+    "ad": "Birecik"
+  },
+  {
+    "id": 63003,
+    "ilId": 63,
+    "ad": "Bozova"
+  },
+  {
+    "id": 63004,
+    "ilId": 63,
+    "ad": "Ceylanpınar"
+  },
+  {
+    "id": 63005,
+    "ilId": 63,
+    "ad": "Eyyübiye"
+  },
+  {
+    "id": 63006,
+    "ilId": 63,
+    "ad": "Halfeti"
+  },
+  {
+    "id": 63007,
+    "ilId": 63,
+    "ad": "Haliliye"
+  },
+  {
+    "id": 63008,
+    "ilId": 63,
+    "ad": "Harran"
+  },
+  {
+    "id": 63009,
+    "ilId": 63,
+    "ad": "Hilvan"
+  },
+  {
+    "id": 63010,
+    "ilId": 63,
+    "ad": "Karaköprü"
+  },
+  {
+    "id": 63011,
+    "ilId": 63,
+    "ad": "Siverek"
+  },
+  {
+    "id": 63012,
+    "ilId": 63,
+    "ad": "Suruç"
+  },
+  {
+    "id": 63013,
+    "ilId": 63,
+    "ad": "Viranşehir"
+  },
+  {
+    "id": 64001,
+    "ilId": 64,
+    "ad": "Banaz"
+  },
+  {
+    "id": 64002,
+    "ilId": 64,
+    "ad": "Eşme"
+  },
+  {
+    "id": 64003,
+    "ilId": 64,
+    "ad": "Karahallı"
+  },
+  {
+    "id": 64004,
+    "ilId": 64,
+    "ad": "Merkez"
+  },
+  {
+    "id": 64005,
+    "ilId": 64,
+    "ad": "Sivaslı"
+  },
+  {
+    "id": 64006,
+    "ilId": 64,
+    "ad": "Ulubey"
+  },
+  {
+    "id": 65001,
+    "ilId": 65,
+    "ad": "Bahçesaray"
+  },
+  {
+    "id": 65002,
+    "ilId": 65,
+    "ad": "Başkale"
+  },
+  {
+    "id": 65003,
+    "ilId": 65,
+    "ad": "Çaldıran"
+  },
+  {
+    "id": 65004,
+    "ilId": 65,
+    "ad": "Çatak"
+  },
+  {
+    "id": 65005,
+    "ilId": 65,
+    "ad": "Edremit"
+  },
+  {
+    "id": 65006,
+    "ilId": 65,
+    "ad": "Erciş"
+  },
+  {
+    "id": 65007,
+    "ilId": 65,
+    "ad": "Gevaş"
+  },
+  {
+    "id": 65008,
+    "ilId": 65,
+    "ad": "Gürpınar"
+  },
+  {
+    "id": 65009,
+    "ilId": 65,
+    "ad": "İpekyolu"
+  },
+  {
+    "id": 65010,
+    "ilId": 65,
+    "ad": "Muradiye"
+  },
+  {
+    "id": 65011,
+    "ilId": 65,
+    "ad": "Özalp"
+  },
+  {
+    "id": 65012,
+    "ilId": 65,
+    "ad": "Saray"
+  },
+  {
+    "id": 65013,
+    "ilId": 65,
+    "ad": "Tuşba"
+  },
+  {
+    "id": 66001,
+    "ilId": 66,
+    "ad": "Akdağmadeni"
+  },
+  {
+    "id": 66002,
+    "ilId": 66,
+    "ad": "Aydıncık"
+  },
+  {
+    "id": 66003,
+    "ilId": 66,
+    "ad": "Boğazlıyan"
+  },
+  {
+    "id": 66004,
+    "ilId": 66,
+    "ad": "Çandır"
+  },
+  {
+    "id": 66005,
+    "ilId": 66,
+    "ad": "Çayıralan"
+  },
+  {
+    "id": 66006,
+    "ilId": 66,
+    "ad": "Çekerek"
+  },
+  {
+    "id": 66007,
+    "ilId": 66,
+    "ad": "Kadışehri"
+  },
+  {
+    "id": 66008,
+    "ilId": 66,
+    "ad": "Merkez"
+  },
+  {
+    "id": 66009,
+    "ilId": 66,
+    "ad": "Saraykent"
+  },
+  {
+    "id": 66010,
+    "ilId": 66,
+    "ad": "Sarıkaya"
+  },
+  {
+    "id": 66011,
+    "ilId": 66,
+    "ad": "Sorgun"
+  },
+  {
+    "id": 66012,
+    "ilId": 66,
+    "ad": "Şefaatli"
+  },
+  {
+    "id": 66013,
+    "ilId": 66,
+    "ad": "Yenifakılı"
+  },
+  {
+    "id": 66014,
+    "ilId": 66,
+    "ad": "Yerköy"
+  },
+  {
+    "id": 67001,
+    "ilId": 67,
+    "ad": "Alaplı"
+  },
+  {
+    "id": 67002,
+    "ilId": 67,
+    "ad": "Çaycuma"
+  },
+  {
+    "id": 67003,
+    "ilId": 67,
+    "ad": "Devrek"
+  },
+  {
+    "id": 67004,
+    "ilId": 67,
+    "ad": "Ereğli"
+  },
+  {
+    "id": 67005,
+    "ilId": 67,
+    "ad": "Gökçebey"
+  },
+  {
+    "id": 67006,
+    "ilId": 67,
+    "ad": "Kilimli"
+  },
+  {
+    "id": 67007,
+    "ilId": 67,
+    "ad": "Kozlu"
+  },
+  {
+    "id": 67008,
+    "ilId": 67,
+    "ad": "Merkez"
+  },
+  {
+    "id": 68001,
+    "ilId": 68,
+    "ad": "Ağaçören"
+  },
+  {
+    "id": 68002,
+    "ilId": 68,
+    "ad": "Eskil"
+  },
+  {
+    "id": 68003,
+    "ilId": 68,
+    "ad": "Gülağaç"
+  },
+  {
+    "id": 68004,
+    "ilId": 68,
+    "ad": "Güzelyurt"
+  },
+  {
+    "id": 68005,
+    "ilId": 68,
+    "ad": "Merkez"
+  },
+  {
+    "id": 68006,
+    "ilId": 68,
+    "ad": "Ortaköy"
+  },
+  {
+    "id": 68007,
+    "ilId": 68,
+    "ad": "Sarıyahşi"
+  },
+  {
+    "id": 68008,
+    "ilId": 68,
+    "ad": "Sultanhanı"
+  },
+  {
+    "id": 69001,
+    "ilId": 69,
+    "ad": "Aydıntepe"
+  },
+  {
+    "id": 69002,
+    "ilId": 69,
+    "ad": "Demirözü"
+  },
+  {
+    "id": 69003,
+    "ilId": 69,
+    "ad": "Merkez"
+  },
+  {
+    "id": 70001,
+    "ilId": 70,
+    "ad": "Ayrancı"
+  },
+  {
+    "id": 70002,
+    "ilId": 70,
+    "ad": "Başyayla"
+  },
+  {
+    "id": 70003,
+    "ilId": 70,
+    "ad": "Ermenek"
+  },
+  {
+    "id": 70004,
+    "ilId": 70,
+    "ad": "Kazımkarabekir"
+  },
+  {
+    "id": 70005,
+    "ilId": 70,
+    "ad": "Merkez"
+  },
+  {
+    "id": 70006,
+    "ilId": 70,
+    "ad": "Sarıveliler"
+  },
+  {
+    "id": 71001,
+    "ilId": 71,
+    "ad": "Bahşılı"
+  },
+  {
+    "id": 71002,
+    "ilId": 71,
+    "ad": "Balışeyh"
+  },
+  {
+    "id": 71003,
+    "ilId": 71,
+    "ad": "Çelebi"
+  },
+  {
+    "id": 71004,
+    "ilId": 71,
+    "ad": "Delice"
+  },
+  {
+    "id": 71005,
+    "ilId": 71,
+    "ad": "Karakeçili"
+  },
+  {
+    "id": 71006,
+    "ilId": 71,
+    "ad": "Keskin"
+  },
+  {
+    "id": 71007,
+    "ilId": 71,
+    "ad": "Merkez"
+  },
+  {
+    "id": 71008,
+    "ilId": 71,
+    "ad": "Sulakyurt"
+  },
+  {
+    "id": 71009,
+    "ilId": 71,
+    "ad": "Yahşihan"
+  },
+  {
+    "id": 72001,
+    "ilId": 72,
+    "ad": "Beşiri"
+  },
+  {
+    "id": 72002,
+    "ilId": 72,
+    "ad": "Gercüş"
+  },
+  {
+    "id": 72003,
+    "ilId": 72,
+    "ad": "Hasankeyf"
+  },
+  {
+    "id": 72004,
+    "ilId": 72,
+    "ad": "Kozluk"
+  },
+  {
+    "id": 72005,
+    "ilId": 72,
+    "ad": "Merkez"
+  },
+  {
+    "id": 72006,
+    "ilId": 72,
+    "ad": "Sason"
+  },
+  {
+    "id": 73001,
+    "ilId": 73,
+    "ad": "Beytüşşebap"
+  },
+  {
+    "id": 73002,
+    "ilId": 73,
+    "ad": "Cizre"
+  },
+  {
+    "id": 73003,
+    "ilId": 73,
+    "ad": "Güçlükonak"
+  },
+  {
+    "id": 73004,
+    "ilId": 73,
+    "ad": "İdil"
+  },
+  {
+    "id": 73005,
+    "ilId": 73,
+    "ad": "Merkez"
+  },
+  {
+    "id": 73006,
+    "ilId": 73,
+    "ad": "Silopi"
+  },
+  {
+    "id": 73007,
+    "ilId": 73,
+    "ad": "Uludere"
+  },
+  {
+    "id": 74001,
+    "ilId": 74,
+    "ad": "Amasra"
+  },
+  {
+    "id": 74002,
+    "ilId": 74,
+    "ad": "Kurucaşile"
+  },
+  {
+    "id": 74003,
+    "ilId": 74,
+    "ad": "Merkez"
+  },
+  {
+    "id": 74004,
+    "ilId": 74,
+    "ad": "Ulus"
+  },
+  {
+    "id": 75001,
+    "ilId": 75,
+    "ad": "Çıldır"
+  },
+  {
+    "id": 75002,
+    "ilId": 75,
+    "ad": "Damal"
+  },
+  {
+    "id": 75003,
+    "ilId": 75,
+    "ad": "Göle"
+  },
+  {
+    "id": 75004,
+    "ilId": 75,
+    "ad": "Hanak"
+  },
+  {
+    "id": 75005,
+    "ilId": 75,
+    "ad": "Merkez"
+  },
+  {
+    "id": 75006,
+    "ilId": 75,
+    "ad": "Posof"
+  },
+  {
+    "id": 76001,
+    "ilId": 76,
+    "ad": "Aralık"
+  },
+  {
+    "id": 76002,
+    "ilId": 76,
+    "ad": "Karakoyunlu"
+  },
+  {
+    "id": 76003,
+    "ilId": 76,
+    "ad": "Merkez"
+  },
+  {
+    "id": 76004,
+    "ilId": 76,
+    "ad": "Tuzluca"
+  },
+  {
+    "id": 77001,
+    "ilId": 77,
+    "ad": "Altınova"
+  },
+  {
+    "id": 77002,
+    "ilId": 77,
+    "ad": "Armutlu"
+  },
+  {
+    "id": 77003,
+    "ilId": 77,
+    "ad": "Çınarcık"
+  },
+  {
+    "id": 77004,
+    "ilId": 77,
+    "ad": "Çiftlikköy"
+  },
+  {
+    "id": 77005,
+    "ilId": 77,
+    "ad": "Merkez"
+  },
+  {
+    "id": 77006,
+    "ilId": 77,
+    "ad": "Termal"
+  },
+  {
+    "id": 78001,
+    "ilId": 78,
+    "ad": "Eflani"
+  },
+  {
+    "id": 78002,
+    "ilId": 78,
+    "ad": "Eskipazar"
+  },
+  {
+    "id": 78003,
+    "ilId": 78,
+    "ad": "Merkez"
+  },
+  {
+    "id": 78004,
+    "ilId": 78,
+    "ad": "Ovacık"
+  },
+  {
+    "id": 78005,
+    "ilId": 78,
+    "ad": "Safranbolu"
+  },
+  {
+    "id": 78006,
+    "ilId": 78,
+    "ad": "Yenice"
+  },
+  {
+    "id": 79001,
+    "ilId": 79,
+    "ad": "Elbeyli"
+  },
+  {
+    "id": 79002,
+    "ilId": 79,
+    "ad": "Merkez"
+  },
+  {
+    "id": 79003,
+    "ilId": 79,
+    "ad": "Musabeyli"
+  },
+  {
+    "id": 79004,
+    "ilId": 79,
+    "ad": "Polateli"
+  },
+  {
+    "id": 80001,
+    "ilId": 80,
+    "ad": "Bahçe"
+  },
+  {
+    "id": 80002,
+    "ilId": 80,
+    "ad": "Düziçi"
+  },
+  {
+    "id": 80003,
+    "ilId": 80,
+    "ad": "Hasanbeyli"
+  },
+  {
+    "id": 80004,
+    "ilId": 80,
+    "ad": "Kadirli"
+  },
+  {
+    "id": 80005,
+    "ilId": 80,
+    "ad": "Merkez"
+  },
+  {
+    "id": 80006,
+    "ilId": 80,
+    "ad": "Sumbas"
+  },
+  {
+    "id": 80007,
+    "ilId": 80,
+    "ad": "Toprakkale"
+  },
+  {
+    "id": 81001,
+    "ilId": 81,
+    "ad": "Akçakoca"
+  },
+  {
+    "id": 81002,
+    "ilId": 81,
+    "ad": "Cumayeri"
+  },
+  {
+    "id": 81003,
+    "ilId": 81,
+    "ad": "Çilimli"
+  },
+  {
+    "id": 81004,
+    "ilId": 81,
+    "ad": "Gölyaka"
+  },
+  {
+    "id": 81005,
+    "ilId": 81,
+    "ad": "Gümüşova"
+  },
+  {
+    "id": 81006,
+    "ilId": 81,
+    "ad": "Kaynaşlı"
+  },
+  {
+    "id": 81007,
+    "ilId": 81,
+    "ad": "Merkez"
+  },
+  {
+    "id": 81008,
+    "ilId": 81,
+    "ad": "Yığılca"
+  }
+]

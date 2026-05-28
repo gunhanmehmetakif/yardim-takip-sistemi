@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Outlet } from 'react-router-dom';
-import { Home, Heart, Settings, Menu, X, LogOut, Building2, ClipboardCheck } from 'lucide-react';
+import { Home, Heart, Settings, Menu, X, LogOut, Building2, ClipboardCheck, AlertTriangle, Gift, MapPin } from 'lucide-react';
 import SidebarNav, { type NavItem } from '../sidebar/SidebarNav';
 import { useAuthContext } from '../../../features/auth/AuthContext';
 import ThemeToggle from '../ThemeToggle';
@@ -9,6 +9,9 @@ const NAV_ITEMS: NavItem[] = [
   { to: '/org-admin', label: 'Ana Sayfa', Icon: Home, end: true },
   { to: '/org-admin/on-basvuru', label: 'Ön Başvurular', Icon: ClipboardCheck },
   { to: '/org-admin/ihtiyac-sahipleri', label: 'İhtiyaç Sahipleri', Icon: Heart },
+  { to: '/org-admin/ihtiyaclar', label: 'İhtiyaçlar', Icon: AlertTriangle },
+  { to: '/org-admin/yardimlar', label: 'Yardımlar', Icon: Gift },
+  { to: '/org-admin/ziyaretler', label: 'Ziyaretler', Icon: MapPin },
   { to: '/org-admin/ayarlar', label: 'Kurum Ayarları', Icon: Settings },
 ];
 

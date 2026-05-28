@@ -15,16 +15,20 @@ import {
   changeDurum,
   addHaneBireyi,
   deleteHaneBireyi,
+  addIhtiyac,
+  deleteIhtiyac,
+  changeIhtiyacDurum,
   addYardim,
   deleteYardim,
   addNot,
   deleteNot,
   type IhtiyacDurum,
+  type IhtiyacKayitDurum,
   type Yakinlik,
   type YardimKategori,
   type HaneBireyiPayload,
+  type IhtiyacPayload,
   type YardimPayload,
-  type YardimTip,
 } from './services/ihtiyacSahibiService';
 import {
   DURUM_LABELS,
@@ -39,7 +43,27 @@ import {
   BIRIM_LABELS,
 } from './constants';
 
-// --- Yardımcı ---
+type ActiveTab = 'IHTIYAC' | 'YARDIM';
+
+const AD_SOYAD_REGEX = /^[a-zA-ZçğıöşüÇĞİÖŞÜ\s\-\.]+$/;
+const KIMLIK_REGEX = /^[a-zA-Z0-9]+$/;
+
+type HaneErrors = { ad_soyad?: string; kimlik_no?: string };
+
+function validateHaneForm(f: HaneBireyiPayload): HaneErrors {
+  const errors: HaneErrors = {};
+  if (f.ad_soyad) {
+    if (f.ad_soyad.length < 2) errors.ad_soyad = 'En az 2 karakter giriniz';
+    else if (f.ad_soyad.length > 100) errors.ad_soyad = 'En fazla 100 karakter girebilirsiniz';
+    else if (!AD_SOYAD_REGEX.test(f.ad_soyad)) errors.ad_soyad = 'Sadece harf, boşluk ve tire kullanınız';
+  }
+  if (f.kimlik_no) {
+    if (f.kimlik_no.length < 5) errors.kimlik_no = 'En az 5 karakter giriniz';
+    else if (f.kimlik_no.length > 20) errors.kimlik_no = 'En fazla 20 karakter girebilirsiniz';
+    else if (!KIMLIK_REGEX.test(f.kimlik_no)) errors.kimlik_no = 'Sadece harf ve rakam kullanınız';
+  }
+  return errors;
+}
 
 function initials(name: string) {
   return name.split(' ').filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
@@ -74,7 +98,7 @@ function kategoriColor(k: YardimKategori) {
   return map[k] ?? map.DIGER;
 }
 
-// --- Ana bileşen ---
+const emptyForm = { kalemId: '', miktar: 1, tarih: new Date().toISOString().slice(0, 10) };
 
 export default function IhtiyacSahibiDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -86,18 +110,19 @@ export default function IhtiyacSahibiDetailPage() {
   const backPath = isOrgAdmin ? '/org-admin/ihtiyac-sahipleri' : '/ihtiyac-sahipleri';
   const perm = usePermission('ihtiyac-sahibi');
 
-  const [activeTab, setActiveTab] = useState<YardimTip>('IHTIYAC');
+  const [activeTab, setActiveTab] = useState<ActiveTab>('IHTIYAC');
   const [showDurumModal, setShowDurumModal] = useState(false);
   const [showHaneModal, setShowHaneModal] = useState(false);
+  const [showIhtiyacModal, setShowIhtiyacModal] = useState(false);
   const [showYardimModal, setShowYardimModal] = useState(false);
   const [notText, setNotText] = useState('');
   const [modalError, setModalError] = useState('');
 
   const emptyHane: HaneBireyiPayload = { ad_soyad: '', kimlik_no: '', yakinlik: undefined, engelli: false };
   const [haneForm, setHaneForm] = useState<HaneBireyiPayload>(emptyHane);
-
-  const emptyYardim: YardimPayload = { kalemId: '', tip: 'IHTIYAC', miktar: 1, tarih: new Date().toISOString().slice(0, 10) };
-  const [yardimForm, setYardimForm] = useState<YardimPayload>(emptyYardim);
+  const [haneErrors, setHaneErrors] = useState<HaneErrors>({});
+  const [ihtiyacForm, setIhtiyacForm] = useState<IhtiyacPayload>(emptyForm);
+  const [yardimForm, setYardimForm] = useState<YardimPayload>(emptyForm);
 
   const { data: detay, isLoading } = useQuery({
     queryKey: ['ihtiyac-sahibi', id],
@@ -119,7 +144,13 @@ export default function IhtiyacSahibiDetailPage() {
 
   const haneMut = useMutation({
     mutationFn: (payload: HaneBireyiPayload) => addHaneBireyi(id!, payload),
-    onSuccess: () => { qc.invalidateQueries({ queryKey: ['ihtiyac-sahibi', id] }); setShowHaneModal(false); setHaneForm(emptyHane); setModalError(''); },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ['ihtiyac-sahibi', id] });
+      setShowHaneModal(false);
+      setHaneForm(emptyHane);
+      setHaneErrors({});
+      setModalError('');
+    },
     onError: (e: any) => setModalError(e.response?.data?.message ?? 'Hata oluştu'),
   });
 
@@ -128,12 +159,42 @@ export default function IhtiyacSahibiDetailPage() {
     onSuccess: () => qc.invalidateQueries({ queryKey: ['ihtiyac-sahibi', id] }),
   });
 
+  // İhtiyaç/yardım değişiklikleri standalone İhtiyaçlar ve Yardımlar listelerini de etkiler
+  const invalidateRelated = () => {
+    qc.invalidateQueries({ queryKey: ['ihtiyac-sahibi', id] });
+    qc.invalidateQueries({ queryKey: ['ihtiyaclar'] });
+    qc.invalidateQueries({ queryKey: ['ihtiyaclar-ozet'] });
+    qc.invalidateQueries({ queryKey: ['yardimlar'] });
+  };
+
+  const ihtiyacMut = useMutation({
+    mutationFn: (payload: IhtiyacPayload) => addIhtiyac(id!, payload),
+    onSuccess: () => {
+      invalidateRelated();
+      setShowIhtiyacModal(false);
+      setIhtiyacForm(emptyForm);
+      setModalError('');
+    },
+    onError: (e: any) => setModalError(e.response?.data?.message ?? 'Hata oluştu'),
+  });
+
+  const changeIhtiyacDurumMut = useMutation({
+    mutationFn: ({ iid, durum }: { iid: string; durum: IhtiyacKayitDurum }) =>
+      changeIhtiyacDurum(id!, iid, durum),
+    onSuccess: invalidateRelated,
+  });
+
+  const deleteIhtiyacMut = useMutation({
+    mutationFn: (iid: string) => deleteIhtiyac(id!, iid),
+    onSuccess: invalidateRelated,
+  });
+
   const yardimMut = useMutation({
     mutationFn: (payload: YardimPayload) => addYardim(id!, payload),
     onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ['ihtiyac-sahibi', id] });
+      invalidateRelated();
       setShowYardimModal(false);
-      setYardimForm(emptyYardim);
+      setYardimForm(emptyForm);
       setModalError('');
     },
     onError: (e: any) => setModalError(e.response?.data?.message ?? 'Hata oluştu'),
@@ -141,7 +202,7 @@ export default function IhtiyacSahibiDetailPage() {
 
   const deleteYardimMut = useMutation({
     mutationFn: (yid: string) => deleteYardim(id!, yid),
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['ihtiyac-sahibi', id] }),
+    onSuccess: invalidateRelated,
   });
 
   const notMut = useMutation({
@@ -168,17 +229,7 @@ export default function IhtiyacSahibiDetailPage() {
   }
   if (!detay) return <div className="p-6 text-sm text-slate-400">Kayıt bulunamadı.</div>;
 
-  const ihtiyaclar = detay.yardimlar.filter((y) => y.tip === 'IHTIYAC');
-  const verilenler = detay.yardimlar.filter((y) => y.tip === 'VERILDI');
   const haneToplamKisi = 1 + detay.haneBireyleri.length;
-  const activeItems = activeTab === 'IHTIYAC' ? ihtiyaclar : verilenler;
-
-  function openYardimModal(tip: YardimTip) {
-    setYardimForm({ ...emptyYardim, tip });
-    setModalError('');
-    setActiveTab(tip);
-    setShowYardimModal(true);
-  }
 
   return (
     <div className="p-6 space-y-5 max-w-6xl mx-auto">
@@ -206,7 +257,7 @@ export default function IhtiyacSahibiDetailPage() {
                 {detay.il && (
                   <span className="flex items-center gap-1 text-xs text-slate-400 dark:text-slate-500">
                     <MapPin size={11} />
-                    {detay.il}{detay.ilce ? ` · ${detay.ilce}` : ''}
+                    {detay.il}{detay.ilce ? ` · ${detay.ilce}` : ''}{detay.mahalle_koy ? ` · ${detay.mahalle_koy}` : ''}
                   </span>
                 )}
                 <span className="text-xs text-slate-400 dark:text-slate-500">{KAYIT_TURU_LABELS[detay.kayit_turu]}</span>
@@ -215,15 +266,15 @@ export default function IhtiyacSahibiDetailPage() {
           </div>
 
           <div className="flex items-center gap-3">
-            <span className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-medium ${DURUM_COLORS[detay.durum]}`}>
-              {DURUM_LABELS[detay.durum]}
+            <span className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-medium ${DURUM_COLORS[detay.oncelik]}`}>
+              {DURUM_LABELS[detay.oncelik]}
             </span>
             {perm.canEdit && (
               <button
                 onClick={() => setShowDurumModal(true)}
                 className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
               >
-                Durum Değiştir
+                Öncelik Değiştir
                 <ChevronDown size={12} />
               </button>
             )}
@@ -233,8 +284,8 @@ export default function IhtiyacSahibiDetailPage() {
         {/* İstatistik satırı */}
         <div className="border-t border-slate-100 dark:border-slate-800 grid grid-cols-3 divide-x divide-slate-100 dark:divide-slate-800">
           <StatCell value={`${haneToplamKisi} kişi`} label="Hane büyüklüğü" />
-          <StatCell value={`${ihtiyaclar.length}`} label="İhtiyaç kaydı" />
-          <StatCell value={`${verilenler.length}`} label="Verilen yardım" />
+          <StatCell value={`${detay.ihtiyaclar.length}`} label="İhtiyaç kaydı" />
+          <StatCell value={`${detay.yardimlar.length}`} label="Verilen yardım" />
         </div>
       </div>
 
@@ -269,6 +320,7 @@ export default function IhtiyacSahibiDetailPage() {
                 <InfoRow label="Aylık Gelir" value={`₺${(detay.aylik_gelir / 100).toFixed(2)}`} icon={<Wallet size={13} />} />
               )}
               {detay.referans && <InfoRow label="Referans" value={detay.referans} icon={<Share2 size={13} />} />}
+              {detay.mahalle_koy && <InfoRow label="Mahalle / Köy" value={detay.mahalle_koy} icon={<MapPin size={13} />} />}
               {detay.adres && <InfoRow label="Adres" value={detay.adres} />}
               {detay.createdBy && (
                 <InfoRow
@@ -288,7 +340,7 @@ export default function IhtiyacSahibiDetailPage() {
 
           {/* Hane Bireyleri */}
           <Panel
-            title={`Hane Bireyleri`}
+            title="Hane Bireyleri"
             badge={detay.haneBireyleri.length}
             action={
               perm.canCreate ? (
@@ -311,12 +363,8 @@ export default function IhtiyacSahibiDetailPage() {
                       <p className="text-sm font-medium text-slate-800 dark:text-slate-200 truncate">{b.ad_soyad ?? '—'}</p>
                       <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-0.5">
                         {b.kimlik_no && <span className="text-xs font-mono text-slate-400">{b.kimlik_no}</span>}
-                        {b.yakinlik && (
-                          <span className="text-xs text-slate-400">{YAKINLIK_LABELS[b.yakinlik]}</span>
-                        )}
-                        {b.dogum_tarihi && (
-                          <span className="text-xs text-slate-400">{calcAge(b.dogum_tarihi)}</span>
-                        )}
+                        {b.yakinlik && <span className="text-xs text-slate-400">{YAKINLIK_LABELS[b.yakinlik]}</span>}
+                        {b.dogum_tarihi && <span className="text-xs text-slate-400">{calcAge(b.dogum_tarihi)}</span>}
                         {b.engelli && (
                           <span className="inline-flex rounded px-1.5 py-0.5 text-[10px] font-medium bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-900/20 dark:text-amber-400 dark:border-amber-800">
                             Engelli
@@ -351,7 +399,17 @@ export default function IhtiyacSahibiDetailPage() {
             action={
               perm.canCreate ? (
                 <button
-                  onClick={() => openYardimModal(activeTab)}
+                  onClick={() => {
+                    if (activeTab === 'IHTIYAC') {
+                      setIhtiyacForm(emptyForm);
+                      setModalError('');
+                      setShowIhtiyacModal(true);
+                    } else {
+                      setYardimForm(emptyForm);
+                      setModalError('');
+                      setShowYardimModal(true);
+                    }
+                  }}
                   className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 px-3 py-1.5 text-xs font-medium text-white transition-colors"
                 >
                   <Plus size={13} />
@@ -367,75 +425,165 @@ export default function IhtiyacSahibiDetailPage() {
                 active={activeTab === 'IHTIYAC'}
                 onClick={() => setActiveTab('IHTIYAC')}
                 label="İhtiyaçlar"
-                count={ihtiyaclar.length}
+                count={detay.ihtiyaclar.length}
               />
               <TabButton
-                active={activeTab === 'VERILDI'}
-                onClick={() => setActiveTab('VERILDI')}
+                active={activeTab === 'YARDIM'}
+                onClick={() => setActiveTab('YARDIM')}
                 label="Verilen Yardımlar"
-                count={verilenler.length}
+                count={detay.yardimlar.length}
               />
             </div>
 
             {/* Tab içeriği */}
             <div className="p-5">
-              {activeItems.length === 0 ? (
-                <div className="py-10 text-center">
-                  <p className="text-sm text-slate-400 dark:text-slate-500">
-                    {activeTab === 'IHTIYAC' ? 'Henüz ihtiyaç kaydı eklenmemiş.' : 'Henüz yardım kaydı eklenmemiş.'}
-                  </p>
-                </div>
-              ) : (
-                <div className="overflow-x-auto -mx-1">
-                  <table className="w-full text-sm">
-                    <thead>
-                      <tr>
-                        <Th>Kalem</Th>
-                        <Th>Kategori</Th>
-                        <Th>Miktar</Th>
-                        <Th>Tarih</Th>
-                        <Th>Ekleyen</Th>
-                        {perm.canDelete && <th />}
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-                      {activeItems.map((y: any) => (
-                        <tr key={y.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
-                          <td className="py-2.5 px-1 font-medium text-slate-800 dark:text-slate-200">{y.kalem.ad}</td>
-                          <td className="py-2.5 px-1">
-                            <span className={`inline-flex rounded px-2 py-0.5 text-[11px] font-medium border ${kategoriColor(y.kalem.kategori)}`}>
-                              {KATEGORI_LABELS[y.kalem.kategori as YardimKategori]}
-                            </span>
-                          </td>
-                          <td className="py-2.5 px-1 text-slate-700 dark:text-slate-300 whitespace-nowrap">
-                            {y.miktar} <span className="text-slate-400 text-xs">{BIRIM_LABELS[y.kalem.birim]}</span>
-                          </td>
-                          <td className="py-2.5 px-1 text-slate-500 dark:text-slate-400 whitespace-nowrap text-xs">
-                            {new Date(y.tarih).toLocaleDateString('tr-TR')}
-                          </td>
-                          <td className="py-2.5 px-1">
-                            <div className="flex items-center gap-1.5">
-                              <span className="h-5 w-5 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-[9px] font-semibold text-slate-600 dark:text-slate-300 flex-shrink-0">
-                                {userInitials(y.ekleyenUser)}
-                              </span>
-                              <span className="text-xs text-slate-500 dark:text-slate-400">{displayUser(y.ekleyenUser)}</span>
-                            </div>
-                          </td>
-                          {perm.canDelete && (
-                            <td className="py-2.5 px-1 text-right">
-                              <button
-                                onClick={() => deleteYardimMut.mutate(y.id)}
-                                className="p-1.5 text-slate-300 dark:text-slate-600 hover:text-red-500 transition-colors"
-                              >
-                                <Trash2 size={13} />
-                              </button>
-                            </td>
-                          )}
+              {activeTab === 'IHTIYAC' && (
+                detay.ihtiyaclar.length === 0 ? (
+                  <div className="py-10 text-center">
+                    <p className="text-sm text-slate-400 dark:text-slate-500">Henüz ihtiyaç kaydı eklenmemiş.</p>
+                  </div>
+                ) : (
+                  <div className="overflow-x-auto -mx-1">
+                    <table className="w-full text-sm">
+                      <thead>
+                        <tr>
+                          <Th>Kalem</Th>
+                          <Th>Kategori</Th>
+                          <Th>Miktar</Th>
+                          <Th>Tarih</Th>
+                          <Th>Durum</Th>
+                          <Th>Ekleyen</Th>
+                          {(perm.canEdit || perm.canDelete) && <th />}
                         </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                        {detay.ihtiyaclar.map((ihtiyac) => (
+                          <tr key={ihtiyac.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+                            <td className="py-2.5 px-1 font-medium text-slate-800 dark:text-slate-200">{ihtiyac.kalem.ad}</td>
+                            <td className="py-2.5 px-1">
+                              <span className={`inline-flex rounded px-2 py-0.5 text-[11px] font-medium border ${kategoriColor(ihtiyac.kalem.kategori)}`}>
+                                {KATEGORI_LABELS[ihtiyac.kalem.kategori]}
+                              </span>
+                            </td>
+                            <td className="py-2.5 px-1 text-slate-700 dark:text-slate-300 whitespace-nowrap">
+                              {ihtiyac.miktar} <span className="text-slate-400 text-xs">{BIRIM_LABELS[ihtiyac.kalem.birim]}</span>
+                            </td>
+                            <td className="py-2.5 px-1 text-slate-500 dark:text-slate-400 whitespace-nowrap text-xs">
+                              {new Date(ihtiyac.tarih).toLocaleDateString('tr-TR')}
+                            </td>
+                            <td className="py-2.5 px-1">
+                              <div className="flex items-center gap-2">
+                                {ihtiyac.durum === 'KARSILANDI' ? (
+                                  <span className="inline-flex rounded px-2 py-0.5 text-[11px] font-medium border bg-green-100 text-green-700 border-green-200 dark:bg-green-900/30 dark:text-green-400 dark:border-green-900">
+                                    Karşılanmıştır
+                                  </span>
+                                ) : (
+                                  <span className="inline-flex rounded px-2 py-0.5 text-[11px] font-medium border bg-yellow-100 text-yellow-700 border-yellow-200 dark:bg-yellow-900/30 dark:text-yellow-400 dark:border-yellow-900">
+                                    Beklemededir
+                                  </span>
+                                )}
+                                {perm.canEdit && (
+                                  ihtiyac.durum === 'KARSILANDI' ? (
+                                    <button
+                                      onClick={() => changeIhtiyacDurumMut.mutate({ iid: ihtiyac.id, durum: 'BEKLEMEDE' })}
+                                      className="rounded border border-slate-200 px-2 py-0.5 text-[11px] font-medium text-slate-500 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800"
+                                    >
+                                      Geri Al
+                                    </button>
+                                  ) : (
+                                    <button
+                                      onClick={() => changeIhtiyacDurumMut.mutate({ iid: ihtiyac.id, durum: 'KARSILANDI' })}
+                                      className="rounded bg-emerald-600 px-2 py-0.5 text-[11px] font-medium text-white hover:bg-emerald-700"
+                                    >
+                                      Verildi
+                                    </button>
+                                  )
+                                )}
+                              </div>
+                            </td>
+                            <td className="py-2.5 px-1">
+                              <div className="flex items-center gap-1.5">
+                                <span className="h-5 w-5 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-[9px] font-semibold text-slate-600 dark:text-slate-300 flex-shrink-0">
+                                  {userInitials(ihtiyac.ekleyenUser)}
+                                </span>
+                                <span className="text-xs text-slate-500 dark:text-slate-400">{displayUser(ihtiyac.ekleyenUser)}</span>
+                              </div>
+                            </td>
+                            {perm.canDelete && (
+                              <td className="py-2.5 px-1 text-right">
+                                <button
+                                  onClick={() => deleteIhtiyacMut.mutate(ihtiyac.id)}
+                                  className="p-1.5 text-slate-300 dark:text-slate-600 hover:text-red-500 transition-colors"
+                                >
+                                  <Trash2 size={13} />
+                                </button>
+                              </td>
+                            )}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )
+              )}
+
+              {activeTab === 'YARDIM' && (
+                detay.yardimlar.length === 0 ? (
+                  <div className="py-10 text-center">
+                    <p className="text-sm text-slate-400 dark:text-slate-500">Henüz yardım kaydı eklenmemiş.</p>
+                  </div>
+                ) : (
+                  <div className="overflow-x-auto -mx-1">
+                    <table className="w-full text-sm">
+                      <thead>
+                        <tr>
+                          <Th>Kalem</Th>
+                          <Th>Kategori</Th>
+                          <Th>Miktar</Th>
+                          <Th>Tarih</Th>
+                          <Th>Ekleyen</Th>
+                          {perm.canDelete && <th />}
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                        {detay.yardimlar.map((yardim) => (
+                          <tr key={yardim.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+                            <td className="py-2.5 px-1 font-medium text-slate-800 dark:text-slate-200">{yardim.kalem.ad}</td>
+                            <td className="py-2.5 px-1">
+                              <span className={`inline-flex rounded px-2 py-0.5 text-[11px] font-medium border ${kategoriColor(yardim.kalem.kategori)}`}>
+                                {KATEGORI_LABELS[yardim.kalem.kategori]}
+                              </span>
+                            </td>
+                            <td className="py-2.5 px-1 text-slate-700 dark:text-slate-300 whitespace-nowrap">
+                              {yardim.miktar} <span className="text-slate-400 text-xs">{BIRIM_LABELS[yardim.kalem.birim]}</span>
+                            </td>
+                            <td className="py-2.5 px-1 text-slate-500 dark:text-slate-400 whitespace-nowrap text-xs">
+                              {new Date(yardim.tarih).toLocaleDateString('tr-TR')}
+                            </td>
+                            <td className="py-2.5 px-1">
+                              <div className="flex items-center gap-1.5">
+                                <span className="h-5 w-5 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-[9px] font-semibold text-slate-600 dark:text-slate-300 flex-shrink-0">
+                                  {userInitials(yardim.ekleyenUser)}
+                                </span>
+                                <span className="text-xs text-slate-500 dark:text-slate-400">{displayUser(yardim.ekleyenUser)}</span>
+                              </div>
+                            </td>
+                            {perm.canDelete && (
+                              <td className="py-2.5 px-1 text-right">
+                                <button
+                                  onClick={() => deleteYardimMut.mutate(yardim.id)}
+                                  className="p-1.5 text-slate-300 dark:text-slate-600 hover:text-red-500 transition-colors"
+                                >
+                                  <Trash2 size={13} />
+                                </button>
+                              </td>
+                            )}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )
               )}
             </div>
           </Panel>
@@ -486,11 +634,12 @@ export default function IhtiyacSahibiDetailPage() {
                   value={notText}
                   onChange={(e) => setNotText(e.target.value)}
                   rows={3}
+                  maxLength={2000}
                   placeholder="Not ekle…"
                   className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 px-3 py-2 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition"
                 />
                 <div className="flex items-center justify-between mt-2">
-                  <span className="text-xs text-slate-400">{notText.length > 0 ? `${notText.length} karakter` : ''}</span>
+                  <span className="text-xs text-slate-400">{notText.length > 0 ? `${notText.length}/2000 karakter` : ''}</span>
                   <button
                     onClick={() => notMut.mutate(notText)}
                     disabled={!notText.trim() || notMut.isPending}
@@ -507,16 +656,16 @@ export default function IhtiyacSahibiDetailPage() {
 
       {/* ── Modallar ── */}
 
-      {/* Durum Değiştir */}
-      <Modal open={showDurumModal} onClose={() => setShowDurumModal(false)} title="Durum Değiştir">
+      {/* Öncelik Değiştir */}
+      <Modal open={showDurumModal} onClose={() => setShowDurumModal(false)} title="Öncelik Değiştir">
         <div className="space-y-2">
-          {(['AKTIF', 'BEKLEMEDE', 'PASIF'] as IhtiyacDurum[]).map((d) => (
+          {(['ACIL', 'NORMAL', 'DUSUK'] as IhtiyacDurum[]).map((d) => (
             <button
               key={d}
-              disabled={detay.durum === d || durumMut.isPending}
+              disabled={detay.oncelik === d || durumMut.isPending}
               onClick={() => durumMut.mutate(d)}
               className={`w-full rounded-lg px-4 py-3 text-left transition-colors ${
-                detay.durum === d
+                detay.oncelik === d
                   ? 'bg-slate-50 dark:bg-slate-800 opacity-50 cursor-default'
                   : 'border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'
               }`}
@@ -525,7 +674,7 @@ export default function IhtiyacSahibiDetailPage() {
                 <span className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium ${DURUM_COLORS[d]}`}>
                   {DURUM_LABELS[d]}
                 </span>
-                {detay.durum === d && <span className="text-xs text-slate-400">Mevcut durum</span>}
+                {detay.oncelik === d && <span className="text-xs text-slate-400">Mevcut öncelik</span>}
               </div>
             </button>
           ))}
@@ -533,23 +682,27 @@ export default function IhtiyacSahibiDetailPage() {
       </Modal>
 
       {/* Hane Bireyi Ekle */}
-      <Modal open={showHaneModal} onClose={() => { setShowHaneModal(false); setModalError(''); }} title="Hane Bireyi Ekle">
+      <Modal open={showHaneModal} onClose={() => { setShowHaneModal(false); setModalError(''); setHaneErrors({}); }} title="Hane Bireyi Ekle">
         <div className="space-y-4">
           {modalError && <ErrorBox message={modalError} />}
           <div className="grid grid-cols-2 gap-3">
             <Field label="Ad Soyad">
               <input
                 value={haneForm.ad_soyad ?? ''}
-                onChange={(e) => setHaneForm((f) => ({ ...f, ad_soyad: e.target.value }))}
-                className={inputCls}
+                onChange={(e) => { setHaneForm((f) => ({ ...f, ad_soyad: e.target.value })); setHaneErrors((err) => ({ ...err, ad_soyad: '' })); }}
+                className={`${inputCls} ${haneErrors.ad_soyad ? 'border-red-400' : ''}`}
+                maxLength={100}
               />
+              {haneErrors.ad_soyad && <p className="mt-1 text-xs text-red-600 dark:text-red-400">{haneErrors.ad_soyad}</p>}
             </Field>
             <Field label="Kimlik No">
               <input
                 value={haneForm.kimlik_no ?? ''}
-                onChange={(e) => setHaneForm((f) => ({ ...f, kimlik_no: e.target.value }))}
-                className={inputCls}
+                onChange={(e) => { setHaneForm((f) => ({ ...f, kimlik_no: e.target.value })); setHaneErrors((err) => ({ ...err, kimlik_no: '' })); }}
+                className={`${inputCls} ${haneErrors.kimlik_no ? 'border-red-400' : ''}`}
+                maxLength={20}
               />
+              {haneErrors.kimlik_no && <p className="mt-1 text-xs text-red-600 dark:text-red-400">{haneErrors.kimlik_no}</p>}
             </Field>
           </div>
           <div className="grid grid-cols-2 gap-3">
@@ -582,19 +735,75 @@ export default function IhtiyacSahibiDetailPage() {
             <span className="text-slate-700 dark:text-slate-300">Engelli bireydir</span>
           </label>
           <ModalActions
-            onCancel={() => { setShowHaneModal(false); setModalError(''); }}
-            onConfirm={() => haneMut.mutate(haneForm)}
+            onCancel={() => { setShowHaneModal(false); setModalError(''); setHaneErrors({}); }}
+            onConfirm={() => {
+              const errors = validateHaneForm(haneForm);
+              if (Object.keys(errors).length > 0) { setHaneErrors(errors); return; }
+              haneMut.mutate(haneForm);
+            }}
             loading={haneMut.isPending}
             confirmLabel="Ekle"
           />
         </div>
       </Modal>
 
-      {/* İhtiyaç / Yardım Ekle */}
+      {/* İhtiyaç Ekle */}
+      <Modal
+        open={showIhtiyacModal}
+        onClose={() => { setShowIhtiyacModal(false); setModalError(''); }}
+        title="İhtiyaç Ekle"
+      >
+        <div className="space-y-4">
+          {modalError && <ErrorBox message={modalError} />}
+          <Field label="Yardım Kalemi *">
+            <select
+              value={ihtiyacForm.kalemId}
+              onChange={(e) => setIhtiyacForm((f) => ({ ...f, kalemId: e.target.value }))}
+              className={inputCls}
+            >
+              <option value="">Seçiniz</option>
+              {aktifKalemler.map((k) => (
+                <option key={k.id} value={k.id}>
+                  {KATEGORI_LABELS[k.kategori]} — {k.ad} ({BIRIM_LABELS[k.birim]})
+                </option>
+              ))}
+            </select>
+          </Field>
+          <div className="grid grid-cols-2 gap-3">
+            <Field label="Miktar *">
+              <input
+                type="number"
+                min="0.01"
+                step="0.01"
+                value={ihtiyacForm.miktar}
+                onChange={(e) => setIhtiyacForm((f) => ({ ...f, miktar: parseFloat(e.target.value) || 0 }))}
+                className={inputCls}
+              />
+            </Field>
+            <Field label="Tarih *">
+              <input
+                type="date"
+                value={ihtiyacForm.tarih}
+                onChange={(e) => setIhtiyacForm((f) => ({ ...f, tarih: e.target.value }))}
+                className={inputCls}
+              />
+            </Field>
+          </div>
+          <ModalActions
+            onCancel={() => { setShowIhtiyacModal(false); setModalError(''); }}
+            onConfirm={() => ihtiyacMut.mutate(ihtiyacForm)}
+            loading={ihtiyacMut.isPending}
+            confirmLabel="Kaydet"
+            confirmDisabled={!ihtiyacForm.kalemId || !ihtiyacForm.miktar}
+          />
+        </div>
+      </Modal>
+
+      {/* Yardım Kaydet */}
       <Modal
         open={showYardimModal}
         onClose={() => { setShowYardimModal(false); setModalError(''); }}
-        title={yardimForm.tip === 'IHTIYAC' ? 'İhtiyaç Ekle' : 'Yardım Verildi Olarak Kaydet'}
+        title="Yardım Verildi Olarak Kaydet"
       >
         <div className="space-y-4">
           {modalError && <ErrorBox message={modalError} />}

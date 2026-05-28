@@ -1,15 +1,15 @@
-import type { IhtiyacDurum, KayitTuru, MedeniDurum, Cinsiyet, CalismaDurumu, KonutDurumu, Yakinlik, YardimKategori, YardimBirim, YardimTip } from './services/ihtiyacSahibiService';
+import type { IhtiyacDurum, KayitTuru, MedeniDurum, Cinsiyet, CalismaDurumu, KonutDurumu, Yakinlik, YardimKategori, YardimBirim, IhtiyacKayitDurum } from './services/ihtiyacSahibiService';
 
 export const DURUM_LABELS: Record<IhtiyacDurum, string> = {
-  AKTIF: 'Aktif',
-  PASIF: 'Pasif',
-  BEKLEMEDE: 'Beklemede',
+  ACIL: 'Acil',
+  NORMAL: 'Normal',
+  DUSUK: 'Düşük',
 };
 
 export const DURUM_COLORS: Record<IhtiyacDurum, string> = {
-  AKTIF: 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400',
-  PASIF: 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400',
-  BEKLEMEDE: 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400',
+  ACIL: 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400',
+  NORMAL: 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400',
+  DUSUK: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400',
 };
 
 export const KAYIT_TURU_LABELS: Record<KayitTuru, string> = {
@@ -66,7 +66,14 @@ export const BIRIM_LABELS: Record<YardimBirim, string> = {
   PAKET: 'Paket',
 };
 
-export const YARDIM_TIP_LABELS: Record<YardimTip, string> = {
-  IHTIYAC: 'İhtiyaç',
-  VERILDI: 'Verildi',
+export const IHTIYAC_KAYIT_DURUM_LABELS: Record<IhtiyacKayitDurum, string> = {
+  BEKLEMEDE: 'Beklemede',
+  KARSILANDI: 'Karşılandı',
+  KISMI: 'Kısmen Karşılandı',
+};
+
+export const IHTIYAC_KAYIT_DURUM_COLORS: Record<IhtiyacKayitDurum, string> = {
+  BEKLEMEDE: 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400',
+  KARSILANDI: 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400',
+  KISMI: 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400',
 };

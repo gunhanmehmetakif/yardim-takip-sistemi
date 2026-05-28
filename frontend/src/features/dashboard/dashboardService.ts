@@ -8,8 +8,8 @@ export interface DashboardStats {
   };
   ihtiyacSahibi: {
     toplam: number;
-    aktif: number;
-    beklemede: number;
+    acil: number;
+    normal: number;
     bugun: number;
   };
   sonEklenenBasvurular: Array<{
@@ -25,7 +25,7 @@ export interface DashboardStats {
     ad_soyad: string;
     il: string;
     ilce: string;
-    durum: string;
+    oncelik: string;
     createdAt: string;
   }>;
 }

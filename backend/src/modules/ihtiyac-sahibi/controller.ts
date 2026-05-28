@@ -7,6 +7,8 @@ import {
   listIhtiyacSahipleriSchema,
   createHaneBireyiSchema,
   updateHaneBireyiSchema,
+  createIhtiyacSchema,
+  changeIhtiyacDurumSchema,
   createYardimSchema,
   createNotSchema,
 } from './schema';
@@ -70,6 +72,37 @@ export async function updateHaneBireyiHandler(req: Request, res: Response, next:
 export async function deleteHaneBireyiHandler(req: Request, res: Response, next: NextFunction) {
   try {
     await service.deleteHaneBireyi(req.user!, req.params.id, req.params.bid);
+    res.status(204).send();
+  } catch (err) { next(err); }
+}
+
+// İhtiyaçlar
+export async function listIhtiyaclarHandler(req: Request, res: Response, next: NextFunction) {
+  try {
+    const ihtiyaclar = await service.listIhtiyaclar(req.user!, req.params.id);
+    res.json({ ihtiyaclar });
+  } catch (err) { next(err); }
+}
+
+export async function addIhtiyacHandler(req: Request, res: Response, next: NextFunction) {
+  try {
+    const input = createIhtiyacSchema.parse(req.body);
+    const ihtiyac = await service.addIhtiyac(req.user!, req.params.id, input);
+    res.status(201).json({ ihtiyac });
+  } catch (err) { next(err); }
+}
+
+export async function changeIhtiyacDurumHandler(req: Request, res: Response, next: NextFunction) {
+  try {
+    const input = changeIhtiyacDurumSchema.parse(req.body);
+    const ihtiyac = await service.changeIhtiyacDurum(req.user!, req.params.id, req.params.iid, input);
+    res.json({ ihtiyac });
+  } catch (err) { next(err); }
+}
+
+export async function deleteIhtiyacHandler(req: Request, res: Response, next: NextFunction) {
+  try {
+    await service.deleteIhtiyac(req.user!, req.params.id, req.params.iid);
     res.status(204).send();
   } catch (err) { next(err); }
 }

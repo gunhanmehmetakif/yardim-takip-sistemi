@@ -21,15 +21,15 @@ const SCOPE_COLOR = {
 } as const;
 
 const IHTIYAC_DURUM_COLORS: Record<string, string> = {
-  AKTIF: 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400',
-  PASIF: 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400',
-  BEKLEMEDE: 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400',
+  ACIL: 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400',
+  NORMAL: 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400',
+  DUSUK: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400',
 };
 
 const IHTIYAC_DURUM_LABELS: Record<string, string> = {
-  AKTIF: 'Aktif',
-  PASIF: 'Pasif',
-  BEKLEMEDE: 'Beklemede',
+  ACIL: 'Acil',
+  NORMAL: 'Normal',
+  DUSUK: 'Düşük',
 };
 
 function timeAgo(dateStr: string) {
@@ -204,15 +204,15 @@ export default function DashboardPage() {
                   onClick={() => navigate('/ihtiyac-sahibi')}
                 />
                 <StatCard
-                  label="Aktif"
-                  value={data?.ihtiyacSahibi.aktif ?? 0}
+                  label="Acil"
+                  value={data?.ihtiyacSahibi.acil ?? 0}
                   Icon={UserCheck}
-                  color="bg-emerald-600"
+                  color="bg-red-600"
                   onClick={() => navigate('/ihtiyac-sahibi')}
                 />
                 <StatCard
-                  label="Değerlendiriliyor"
-                  value={data?.ihtiyacSahibi.beklemede ?? 0}
+                  label="Normal"
+                  value={data?.ihtiyacSahibi.normal ?? 0}
                   Icon={Clock}
                   color="bg-amber-500"
                   onClick={() => navigate('/ihtiyac-sahibi')}
@@ -311,8 +311,8 @@ export default function DashboardPage() {
                         <p className="text-xs text-muted-foreground">{k.il}{k.ilce ? ` / ${k.ilce}` : ''}</p>
                       </div>
                       <div className="flex items-center gap-3">
-                        <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${IHTIYAC_DURUM_COLORS[k.durum] ?? ''}`}>
-                          {IHTIYAC_DURUM_LABELS[k.durum] ?? k.durum}
+                        <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${IHTIYAC_DURUM_COLORS[k.oncelik] ?? ''}`}>
+                          {IHTIYAC_DURUM_LABELS[k.oncelik] ?? k.oncelik}
                         </span>
                         <span className="text-xs text-muted-foreground">{timeAgo(k.createdAt)}</span>
                         <ChevronRight size={14} className="text-muted-foreground" />

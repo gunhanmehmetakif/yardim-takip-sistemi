@@ -1,13 +1,18 @@
 import { z } from 'zod';
 import { GeoScope } from '@prisma/client';
 
+const passwordSchema = z.string()
+  .min(8, 'Şifre en az 8 karakter olmalıdır')
+  .regex(/[a-zA-ZçğıöşüÇĞİÖŞÜ]/, 'Şifre en az bir harf içermelidir')
+  .regex(/[0-9]/, 'Şifre en az bir rakam içermelidir');
+
 export const createOrgSchema = z.object({
-  name: z.string().min(1, 'Kurum adı zorunludur'),
+  name: z.string().min(1, 'Kurum adı zorunludur').max(200, 'Kurum adı en fazla 200 karakter olabilir'),
   slug: z.string().min(2).max(50).regex(/^[a-z0-9-]+$/, 'Slug sadece küçük harf, rakam ve tire içerebilir'),
 });
 
 export const updateOrgSchema = z.object({
-  name: z.string().min(1).optional(),
+  name: z.string().min(1).max(200).optional(),
   isActive: z.boolean().optional(),
 });
 
@@ -19,8 +24,8 @@ export const listOrgSchema = z.object({
 });
 
 export const createOrgAdminSchema = z.object({
-  name: z.string().min(1, 'İsim zorunludur'),
-  password: z.string().min(8, 'Şifre en az 8 karakter olmalıdır'),
+  name: z.string().min(1, 'İsim zorunludur').max(100, 'İsim en fazla 100 karakter olabilir'),
+  password: passwordSchema,
 });
 
 export type CreateOrgInput = z.infer<typeof createOrgSchema>;

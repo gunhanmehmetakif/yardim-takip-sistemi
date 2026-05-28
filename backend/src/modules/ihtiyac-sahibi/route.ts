@@ -11,6 +11,10 @@ import {
   addHaneBireyiHandler,
   updateHaneBireyiHandler,
   deleteHaneBireyiHandler,
+  listIhtiyaclarHandler,
+  addIhtiyacHandler,
+  changeIhtiyacDurumHandler,
+  deleteIhtiyacHandler,
   listYardimlarHandler,
   addYardimHandler,
   deleteYardimHandler,
@@ -34,6 +38,12 @@ router.patch('/:id/durum', requirePermission('ihtiyac-sahibi', 'canEdit'), chang
 router.post('/:id/hane', requirePermission('ihtiyac-sahibi', 'canCreate'), addHaneBireyiHandler);
 router.patch('/:id/hane/:bid', requirePermission('ihtiyac-sahibi', 'canEdit'), updateHaneBireyiHandler);
 router.delete('/:id/hane/:bid', requirePermission('ihtiyac-sahibi', 'canDelete'), deleteHaneBireyiHandler);
+
+// İhtiyaçlar
+router.get('/:id/ihtiyaclar', requirePermission('ihtiyac-sahibi', 'canView'), listIhtiyaclarHandler);
+router.post('/:id/ihtiyaclar', requirePermission('ihtiyac-sahibi', 'canCreate'), addIhtiyacHandler);
+router.patch('/:id/ihtiyaclar/:iid/durum', requirePermission('ihtiyac-sahibi', 'canEdit'), changeIhtiyacDurumHandler);
+router.delete('/:id/ihtiyaclar/:iid', requirePermission('ihtiyac-sahibi', 'canDelete'), deleteIhtiyacHandler);
 
 // Yardımlar
 router.get('/:id/yardimlar', requirePermission('ihtiyac-sahibi', 'canView'), listYardimlarHandler);

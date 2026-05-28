@@ -1,28 +1,36 @@
 import { Prisma } from '@prisma/client';
 import prisma from '../../config/prisma';
 import { AppError } from '../../utils/AppError';
-import { geoWhere } from '../../utils/geoFilter';
+import { geoWhere, assertGeoScope } from '../../utils/geoFilter';
 import type { AuthPayload } from '../../middlewares/auth';
 import type {
   CreateIhtiyacSahibiInput,
   UpdateIhtiyacSahibiInput,
-  ChangeDurumInput,
+  ChangeOncelikInput,
   ListIhtiyacSahipleriInput,
   CreateHaneBireyiInput,
   UpdateHaneBireyiInput,
+  CreateIhtiyacInput,
+  ChangeIhtiyacDurumInput,
   CreateYardimInput,
   CreateNotInput,
 } from './schema';
 
+const ekleyenUserSelect = { select: { id: true, name: true, userCode: true } };
+
 const detailInclude = {
   createdBy: { select: { id: true, name: true, userCode: true } },
   haneBireyleri: { orderBy: { createdAt: 'asc' as const } },
+  ihtiyaclar: {
+    include: { kalem: true, ekleyenUser: ekleyenUserSelect },
+    orderBy: { tarih: 'desc' as const },
+  },
   yardimlar: {
-    include: { kalem: true, ekleyenUser: { select: { id: true, name: true, userCode: true } } },
+    include: { kalem: true, ekleyenUser: ekleyenUserSelect },
     orderBy: { tarih: 'desc' as const },
   },
   notlar: {
-    include: { user: { select: { id: true, name: true, userCode: true } } },
+    include: { user: ekleyenUserSelect },
     orderBy: { createdAt: 'desc' as const },
   },
 };
@@ -40,9 +48,10 @@ async function assertOwnership(id: string, caller: AuthPayload) {
 
 export async function listIhtiyacSahipleri(caller: AuthPayload, input: ListIhtiyacSahipleriInput) {
   assertOrgMember(caller);
-  const { page, limit, search, durum, kayit_turu } = input;
+  const { page, limit, search, oncelik, kayit_turu, il, ilce, mahalle_koy } = input;
   const skip = (page - 1) * limit;
 
+  // Konum filtreleri geoWhere baseline'ının üzerine biner — kapsamı daraltır, genişletemez.
   const where: Prisma.IhtiyacSahibiWhereInput = {
     ...geoWhere(caller),
     ...(search
@@ -53,8 +62,11 @@ export async function listIhtiyacSahipleri(caller: AuthPayload, input: ListIhtiy
           ],
         }
       : {}),
-    ...(durum ? { durum } : {}),
+    ...(oncelik ? { oncelik } : {}),
     ...(kayit_turu ? { kayit_turu } : {}),
+    ...(il ? { il } : {}),
+    ...(ilce ? { ilce } : {}),
+    ...(mahalle_koy ? { mahalle_koy } : {}),
   };
 
   const [items, total] = await Promise.all([
@@ -69,9 +81,10 @@ export async function listIhtiyacSahipleri(caller: AuthPayload, input: ListIhtiy
         ad_soyad: true,
         telefon: true,
         kayit_turu: true,
-        durum: true,
+        oncelik: true,
         il: true,
         ilce: true,
+        mahalle_koy: true,
         createdAt: true,
       },
     }),
@@ -83,6 +96,7 @@ export async function listIhtiyacSahipleri(caller: AuthPayload, input: ListIhtiy
 
 export async function createIhtiyacSahibi(caller: AuthPayload, input: CreateIhtiyacSahibiInput) {
   assertOrgMember(caller);
+  assertGeoScope(caller, { il: input.il, ilce: input.ilce });
   return prisma.ihtiyacSahibi.create({
     data: { ...input, organizationId: caller.organizationId!, createdByUserId: caller.sub },
   });
@@ -100,10 +114,10 @@ export async function updateIhtiyacSahibi(caller: AuthPayload, id: string, input
   return prisma.ihtiyacSahibi.update({ where: { id }, data: input });
 }
 
-export async function changeDurum(caller: AuthPayload, id: string, input: ChangeDurumInput) {
+export async function changeDurum(caller: AuthPayload, id: string, input: ChangeOncelikInput) {
   assertOrgMember(caller);
   await assertOwnership(id, caller);
-  return prisma.ihtiyacSahibi.update({ where: { id }, data: { durum: input.durum } });
+  return prisma.ihtiyacSahibi.update({ where: { id }, data: { oncelik: input.oncelik } });
 }
 
 // Hane bireyleri
@@ -129,13 +143,82 @@ export async function deleteHaneBireyi(caller: AuthPayload, ihtiyacSahibiId: str
   await prisma.haneBireyi.delete({ where: { id: bireyId } });
 }
 
+// İhtiyaçlar
+export async function listIhtiyaclar(caller: AuthPayload, ihtiyacSahibiId: string) {
+  assertOrgMember(caller);
+  await assertOwnership(ihtiyacSahibiId, caller);
+  return prisma.ihtiyac.findMany({
+    where: { ihtiyacSahibiId },
+    include: { kalem: true, ekleyenUser: ekleyenUserSelect },
+    orderBy: { tarih: 'desc' },
+  });
+}
+
+export async function addIhtiyac(caller: AuthPayload, ihtiyacSahibiId: string, input: CreateIhtiyacInput) {
+  assertOrgMember(caller);
+  await assertOwnership(ihtiyacSahibiId, caller);
+  const kalem = await prisma.yardimKalemi.findUnique({ where: { id: input.kalemId } });
+  if (!kalem || kalem.organizationId !== caller.organizationId) throw new AppError(404, 'Yardım kalemi bulunamadı');
+  if (!kalem.aktif) throw new AppError(400, 'Bu yardım kalemi artık aktif değil');
+  return prisma.ihtiyac.create({
+    data: {
+      ihtiyacSahibiId,
+      kalemId: input.kalemId,
+      miktar: input.miktar,
+      tarih: input.tarih,
+      ekleyenUserId: caller.sub,
+    },
+    include: { kalem: true, ekleyenUser: ekleyenUserSelect },
+  });
+}
+
+export async function changeIhtiyacDurum(caller: AuthPayload, ihtiyacSahibiId: string, ihtiyacId: string, input: ChangeIhtiyacDurumInput) {
+  assertOrgMember(caller);
+  await assertOwnership(ihtiyacSahibiId, caller);
+  const ihtiyac = await prisma.ihtiyac.findUnique({ where: { id: ihtiyacId } });
+  if (!ihtiyac || ihtiyac.ihtiyacSahibiId !== ihtiyacSahibiId) throw new AppError(404, 'İhtiyaç kaydı bulunamadı');
+
+  // KARSILANDI: ihtiyacı karşıla + ona bağlı bir Yardım kaydı oluştur
+  if (input.durum === 'KARSILANDI') {
+    const [updatedIhtiyac] = await prisma.$transaction([
+      prisma.ihtiyac.update({ where: { id: ihtiyacId }, data: { durum: input.durum } }),
+      prisma.yardim.create({
+        data: {
+          ihtiyacSahibiId: ihtiyac.ihtiyacSahibiId,
+          kalemId: ihtiyac.kalemId,
+          miktar: ihtiyac.miktar,
+          tarih: new Date(),
+          ekleyenUserId: caller.sub,
+          ihtiyacId,
+        },
+      }),
+    ]);
+    return updatedIhtiyac;
+  }
+
+  // BEKLEMEDE / KISMI (geri alma): bağlı yardım kaydını sil
+  const [updatedIhtiyac] = await prisma.$transaction([
+    prisma.ihtiyac.update({ where: { id: ihtiyacId }, data: { durum: input.durum } }),
+    prisma.yardim.deleteMany({ where: { ihtiyacId } }),
+  ]);
+  return updatedIhtiyac;
+}
+
+export async function deleteIhtiyac(caller: AuthPayload, ihtiyacSahibiId: string, ihtiyacId: string) {
+  assertOrgMember(caller);
+  await assertOwnership(ihtiyacSahibiId, caller);
+  const ihtiyac = await prisma.ihtiyac.findUnique({ where: { id: ihtiyacId } });
+  if (!ihtiyac || ihtiyac.ihtiyacSahibiId !== ihtiyacSahibiId) throw new AppError(404, 'İhtiyaç kaydı bulunamadı');
+  await prisma.ihtiyac.delete({ where: { id: ihtiyacId } });
+}
+
 // Yardımlar
 export async function listYardimlar(caller: AuthPayload, ihtiyacSahibiId: string) {
   assertOrgMember(caller);
   await assertOwnership(ihtiyacSahibiId, caller);
   return prisma.yardim.findMany({
     where: { ihtiyacSahibiId },
-    include: { kalem: true, ekleyenUser: { select: { id: true, name: true, userCode: true } } },
+    include: { kalem: true, ekleyenUser: ekleyenUserSelect },
     orderBy: { tarih: 'desc' },
   });
 }
@@ -146,16 +229,41 @@ export async function addYardim(caller: AuthPayload, ihtiyacSahibiId: string, in
   const kalem = await prisma.yardimKalemi.findUnique({ where: { id: input.kalemId } });
   if (!kalem || kalem.organizationId !== caller.organizationId) throw new AppError(404, 'Yardım kalemi bulunamadı');
   if (!kalem.aktif) throw new AppError(400, 'Bu yardım kalemi artık aktif değil');
+
+  // Aynı kalemden bekleyen en eski ihtiyaç varsa yardımı ona bağla ve karşılandı yap
+  const eslesenIhtiyac = await prisma.ihtiyac.findFirst({
+    where: { ihtiyacSahibiId, kalemId: input.kalemId, durum: 'BEKLEMEDE', yardim: { is: null } },
+    orderBy: { tarih: 'asc' },
+    select: { id: true },
+  });
+
+  if (eslesenIhtiyac) {
+    const [yardim] = await prisma.$transaction([
+      prisma.yardim.create({
+        data: {
+          ihtiyacSahibiId,
+          kalemId: input.kalemId,
+          miktar: input.miktar,
+          tarih: input.tarih,
+          ekleyenUserId: caller.sub,
+          ihtiyacId: eslesenIhtiyac.id,
+        },
+        include: { kalem: true, ekleyenUser: ekleyenUserSelect },
+      }),
+      prisma.ihtiyac.update({ where: { id: eslesenIhtiyac.id }, data: { durum: 'KARSILANDI' } }),
+    ]);
+    return yardim;
+  }
+
   return prisma.yardim.create({
     data: {
       ihtiyacSahibiId,
       kalemId: input.kalemId,
-      tip: input.tip,
       miktar: input.miktar,
       tarih: input.tarih,
       ekleyenUserId: caller.sub,
     },
-    include: { kalem: true, ekleyenUser: { select: { id: true, name: true, userCode: true } } },
+    include: { kalem: true, ekleyenUser: ekleyenUserSelect },
   });
 }
 
@@ -164,6 +272,16 @@ export async function deleteYardim(caller: AuthPayload, ihtiyacSahibiId: string,
   await assertOwnership(ihtiyacSahibiId, caller);
   const yardim = await prisma.yardim.findUnique({ where: { id: yardimId } });
   if (!yardim || yardim.ihtiyacSahibiId !== ihtiyacSahibiId) throw new AppError(404, 'Yardım kaydı bulunamadı');
+
+  // Bu yardım bir ihtiyacı karşılıyorsa, silinince o ihtiyaç tekrar beklemeye döner
+  if (yardim.ihtiyacId) {
+    await prisma.$transaction([
+      prisma.ihtiyac.update({ where: { id: yardim.ihtiyacId }, data: { durum: 'BEKLEMEDE' } }),
+      prisma.yardim.delete({ where: { id: yardimId } }),
+    ]);
+    return;
+  }
+
   await prisma.yardim.delete({ where: { id: yardimId } });
 }
 
@@ -173,7 +291,7 @@ export async function listNotlar(caller: AuthPayload, ihtiyacSahibiId: string) {
   await assertOwnership(ihtiyacSahibiId, caller);
   return prisma.ihtiyacNotu.findMany({
     where: { ihtiyacSahibiId },
-    include: { user: { select: { id: true, name: true, userCode: true } } },
+    include: { user: ekleyenUserSelect },
     orderBy: { createdAt: 'desc' },
   });
 }
@@ -183,7 +301,7 @@ export async function addNot(caller: AuthPayload, ihtiyacSahibiId: string, input
   await assertOwnership(ihtiyacSahibiId, caller);
   return prisma.ihtiyacNotu.create({
     data: { ihtiyacSahibiId, userId: caller.sub, icerik: input.icerik },
-    include: { user: { select: { id: true, name: true, userCode: true } } },
+    include: { user: ekleyenUserSelect },
   });
 }
 

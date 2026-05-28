@@ -6,6 +6,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
 import type { User } from '../../types';
 import {
   login as apiLogin,
@@ -30,6 +31,7 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const queryClient = useQueryClient();
 
   useEffect(() => {
     const refreshToken = localStorage.getItem('refreshToken');
@@ -53,10 +55,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const login = useCallback(async (userCode: string, password: string): Promise<User> => {
     const res = await apiLogin({ userCode, password });
+    // Önceki kullanıcının query cache'i kullanıcı arası sızıntı yapmasın
+    queryClient.clear();
     saveTokens({ accessToken: res.accessToken, refreshToken: res.refreshToken });
     setUser(res.user);
     return res.user;
-  }, []);
+  }, [queryClient]);
 
   const updateUser = useCallback((updated: User) => {
     setUser(updated);
@@ -73,7 +77,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
     clearTokens();
     setUser(null);
-  }, []);
+    // Query cache'i temizle — sonraki kullanıcıya eski verinin sızmaması için
+    queryClient.clear();
+  }, [queryClient]);
 
   return (
     <AuthContext.Provider
