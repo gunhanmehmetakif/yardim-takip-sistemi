@@ -4,7 +4,7 @@ Yardım derneklerinin ihtiyaç sahiplerini, ön başvuruları, verilen yardımla
 
 ![React 19](https://img.shields.io/badge/React-19-61DAFB) ![TypeScript](https://img.shields.io/badge/TypeScript-blue) ![Express](https://img.shields.io/badge/Express-4-black) ![Prisma](https://img.shields.io/badge/Prisma-5-2D3748) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1) ![Lisans MIT](https://img.shields.io/badge/Lisans-MIT-green)
 
-![Yardım Takip Sistemi](docs/vitrin/kapak.jpg)
+![Yardım Takip Sistemi](docs/vitrin/kapak.png)
 
 ## Ne işe yarar
 
@@ -27,36 +27,23 @@ Dernek yöneticisi kurumun bütün kayıtlarını görür, gönüllüleri ekler 
 
 Görüntülerdeki dernek, kişi, kimlik numarası ve telefonların hepsi uydurmadır.
 
-### Dernek yöneticisi özeti
-![Dernek yöneticisi özeti](docs/screenshots/02-yonetici-ozet.png)
+![Dernek yönetimi: özet, ihtiyaç sahipleri, kişi ayrıntısı, kullanıcılar](docs/vitrin/yonetim.png)
 
-### İhtiyaç sahipleri
-![İhtiyaç sahipleri](docs/screenshots/03-ihtiyac-sahipleri.png)
-
-### İhtiyaç sahibi ayrıntısı
-![İhtiyaç sahibi ayrıntısı](docs/screenshots/04-ihtiyac-sahibi-detay.png)
-
-### Gönüllünün ziyaret listesi
-![Ziyaretler](docs/screenshots/10-ziyaretler.png)
-
-### Kullanıcılar ve bölge yetkileri
-![Kullanıcılar](docs/screenshots/08-kullanicilar.png)
-
-### Koyu tema
-![Koyu tema](docs/screenshots/15-koyu-ihtiyac-sahipleri.png)
-
-### Sahada, telefonda
-![Sahada telefonda ziyaret listesi](docs/vitrin/saha.jpg)
-
-<p>
-  <img src="docs/screenshots/13-mobil-ana-sayfa.png" alt="Telefonda gönüllü ana sayfası" width="260">
-  <img src="docs/screenshots/12-mobil-ziyaretler.png" alt="Telefonda ziyaret listesi" width="260">
-</p>
+![Sahada, telefonda: gönüllünün ziyaret listesi ve ana sayfası](docs/vitrin/saha.png)
 
 <details>
-<summary>Bütün ham ekran görüntüleri</summary>
+<summary>Bütün ekran görüntüleri (16)</summary>
 
-Giriş, ihtiyaçlar, yardımlar, ön başvurular, gönüllü ana sayfası ve platform yöneticisinin kurum listesi dahil: [docs/screenshots](docs/screenshots)
+| | |
+|---|---|
+| ![Giriş](docs/screenshots/01-giris.png) Giriş | ![Yönetici özeti](docs/screenshots/02-yonetici-ozet.png) Yönetici özeti |
+| ![İhtiyaç sahipleri](docs/screenshots/03-ihtiyac-sahipleri.png) İhtiyaç sahipleri | ![Kişi ayrıntısı](docs/screenshots/04-ihtiyac-sahibi-detay.png) Kişi ayrıntısı |
+| ![İhtiyaçlar](docs/screenshots/05-ihtiyaclar.png) İhtiyaçlar | ![Yardımlar](docs/screenshots/06-yardimlar.png) Yardımlar |
+| ![Ön başvurular](docs/screenshots/07-on-basvurular.png) Ön başvurular | ![Kullanıcılar](docs/screenshots/08-kullanicilar.png) Kullanıcılar |
+| ![Gönüllü ana sayfası](docs/screenshots/09-gonullu-ana-sayfa.png) Gönüllü ana sayfası | ![Ziyaretler](docs/screenshots/10-ziyaretler.png) Ziyaretler |
+| ![Ön başvuru ayrıntısı](docs/screenshots/11-on-basvuru-detay.png) Ön başvuru ayrıntısı | ![Platform: kurumlar](docs/screenshots/16-platform-kurumlar.png) Platform yöneticisi: kurumlar |
+| ![Koyu tema özet](docs/screenshots/14-koyu-ozet.png) Koyu tema | ![Koyu tema liste](docs/screenshots/15-koyu-ihtiyac-sahipleri.png) Koyu tema |
+| ![Telefon ziyaretler](docs/screenshots/12-mobil-ziyaretler.png) Telefon: ziyaretler | ![Telefon ana sayfa](docs/screenshots/13-mobil-ana-sayfa.png) Telefon: ana sayfa |
 
 </details>
 
