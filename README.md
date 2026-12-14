@@ -56,6 +56,8 @@ Görüntülerdeki dernek, kişi, kimlik numarası ve telefonların hepsi uydurma
 | Veritabanı | PostgreSQL, Prisma 5 |
 | Oturum | JWT (kısa ömürlü erişim + yenileme anahtarı), bcrypt |
 
+Uygulama, [saas-sablonu](https://github.com/gunhanmehmetakif/saas-sablonu) başlangıç şablonunun üstüne kuruldu: giriş, roller ve yönetim paneli şablondan gelir, dernek modülleri onun üzerine yazıldı.
+
 ## Kurulum
 
 Gereksinimler: Node.js 20 veya üstü, PostgreSQL 14 veya üstü (ya da Docker).
