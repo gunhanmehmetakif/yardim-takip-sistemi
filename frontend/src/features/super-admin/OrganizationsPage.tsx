@@ -175,7 +175,7 @@ export default function OrganizationsPage() {
               value={orgName}
               onChange={(e) => setOrgName(e.target.value)}
               className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-ring"
-              placeholder="Türkiye Diyanet Vakfı"
+              placeholder="Örnek Yardımlaşma Derneği"
             />
           </div>
           {orgName && (
